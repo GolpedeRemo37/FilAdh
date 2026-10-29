@@ -1,6 +1,0 @@
-MEMORY twenty-image-train,14599680,468860928,759988224,0,33,0
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 56.34 s -- in org.filadh.fiji.v41.NativeStressTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
-[INFO] Total time:  01:35 min
-[INFO] Finished at: 2026-10-27T20:11:47+01:00

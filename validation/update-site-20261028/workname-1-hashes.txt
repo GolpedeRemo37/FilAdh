@@ -1,9 +1,0 @@
-
-Algorithm : SHA256
-Hash      : 19288DCE6425F1277B6EF7D796FCE59B1123A1203F552089FE5D36DD3C210A9E
-Path      : C:\Users\Guill\Documents\Codex\2026-10-22\c-users-guill-downloads-deepfiladh-filadh\outputs\FilAdh-4.2.0\target\FilAdh_Fiji.jar
-
-Algorithm : SHA256
-Hash      : 2D0D2500007D1E52A27645C438ED0FF5E4467FA3FE93BD3A9404F39FC958A716
-Path      : C:\Users\Guill\Documents\Codex\2026-10-22\c-users-guill-downloads-deepfiladh-filadh\outputs\FilAdh-4.2.0\target\FilAdh_Fiji-sources.jar
-

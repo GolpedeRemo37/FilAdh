@@ -1,8 +1,0 @@
-[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.034 s -- in org.filadh.fiji.v41.CoreParityTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.243 s -- in org.filadh.fiji.v41.LifecycleTest
-[WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0 s -- in org.filadh.fiji.v41.NativeStressTest
-[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s -- in org.filadh.fiji.v41.NativeWorkflowTest
-[WARNING] Tests run: 9, Failures: 0, Errors: 0, Skipped: 4
-[INFO] BUILD SUCCESS
-[INFO] Total time:  01:00 min
-[INFO] Finished at: 2026-10-27T20:18:00+01:00

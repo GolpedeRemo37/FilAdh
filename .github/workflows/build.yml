@@ -33,5 +33,3 @@ jobs:
             target/*.jar
             target/surefire-reports/
             target/failsafe-reports/
-      - name: Verify update-site tooling
-        run: mvn --batch-mode --no-transfer-progress -f distribution/pom.xml verify

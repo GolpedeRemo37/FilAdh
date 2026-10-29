@@ -2,47 +2,34 @@
 
 **Find adhesions. Trace and classify actin.**
 
-FilAdh is a Fiji/ImageJ plugin for segmenting focal adhesions and actin filaments in fluorescence microscopy images, and classifying filaments as dorsal, ventral or peripheral. It combines model inference, image review and quantitative measurements in Fiji.
+FilAdh is a Fiji/ImageJ plugin for focal adhesion and actin filament segmentation, filament classification and quantitative analysis of fluorescence microscopy images.
 
-![FilAdh interface with two image viewers](docs/assets/current/filadh-window-4120.png)
+## Commands
 
-## Two workflows
-
-| Command | Inputs | Purpose |
+| Command | Inputs | Analysis |
 | --- | --- | --- |
-| **FilAdh** | Fluorescence images | Segment focal adhesions and/or actin filaments, then classify filaments. |
-| **FilAdh Classifier** | Actin images, filament object masks and focal adhesion masks | Classify filaments using existing segmentations. |
+| **FilAdh** | Fluorescence images | Segment focal adhesions and/or actin filaments; classify filaments as dorsal, ventral or peripheral. |
+| **FilAdh Classifier** | Actin images, filament object masks and focal adhesion masks | Classify existing filament segmentations. |
 
-Load an image or folder directly into a viewer, or use an image already open in Fiji. A multichannel acquisition can supply both FilAdh viewers; separate channels can also be loaded from separate folders. Check the displayed channels before running. The classifier provides three viewers for its image and mask inputs.
+Load an image or folder in the viewers, or use an image open in Fiji. A multichannel acquisition can supply both segmentation viewers. Separate channel folders can be loaded independently. Check the selected channels before running.
 
-Use the C, Z and T controls to inspect the input. **Analysis settings** selects the displayed image or a loaded collection, with current-plane, all-plane, inclusive-range and individual-plane selections. Folder processing runs in the background and saves results as it proceeds. Run, Pause and Stop control processing.
+Use **Analysis settings** to process the displayed image or a collection, and select Z slices, time frames and positions. Range limits are inclusive. Run, Pause and Stop control processing; progress and messages appear below the viewers.
 
-## Sampling and measurements
+The training sampling is approximately **0.108 µm/pixel**. Finer images can be downsampled for inference, with labels restored to the original image grid. Check calibration before processing. Upsampling coarsely sampled images cannot recover missing detail.
 
-The model training sampling is approximately **0.108 µm/pixel**. FilAdh can downsample more finely sampled images for inference and map the predicted masks back to the original image grid. This does not add information to coarsely sampled images. Check image calibration before processing; see [pixel size and calibration](docs/guide/calibration.md).
+Results include object labels, CSV measurements, ROI archives and processing metadata. Jobs use `Work_YYYYMMDD` directories with numbered suffixes when needed. Review ROIs against the original images and use Undo/Redo for corrections. Select the reported measurements through **CSV metrics**.
 
-Review the results against the original image, inspect ROIs, and correct filament classes with Undo/Redo support. CSV measurements, label images and ROI archives form a result bundle for each input image or position. Jobs are stored under `Work_YYYYMMDD`, with a numbered suffix when needed. Choose the reported measurements through **CSV metrics**. See [reviewing results](docs/guide/review.md) and [output files](docs/guide/outputs.md).
-
-For classification, use filament **object labels** (`SF_labels.tif`), which identify individual filaments. A class map (`SF_classes.tif`) represents filament categories and is not an object-label mask.
+For the classifier, supply filament object labels (`SF_labels.tif`). Class maps (`SF_classes.tif`) encode categories rather than individual objects.
 
 ## Installation
 
-The intended distribution is the **FilAdh ImageJ Update Site**, at `https://sites.imagej.net/FilAdh/`. Publication is being prepared; the site is not yet available for installation.
+FilAdh requires Fiji with Java 21–25. The intended Update Site is `https://sites.imagej.net/FilAdh/`; publication is in preparation. Once published, enable **FilAdh** in **Help → Update… → Manage update sites**, apply changes and restart Fiji. Both commands appear under **Plugins → FilAdh**.
 
-Once published, enable FilAdh in **Help → Update… → Manage update sites**, apply the changes and restart Fiji. Both commands appear under **Plugins → FilAdh**. The site supplies the plugin, model weights and platform engine. End users do not need Maven or Python.
+The runtime requires the model weights and matching JDLL/PyTorch engine in addition to the plugin JAR. These are distributed through the Update Site. Windows x86-64 CPU has been tested for this distribution. End users do not need Maven or Python.
 
-Use Fiji with **Java 21 or later**; the build is checked on JDK 21 and 25. Runtime validation for this distribution has been performed on Windows x86-64 CPU. Other packaged platforms and first-use native downloads are described in the [installation guide](docs/getting-started/installation.md).
+## Build
 
-## Documentation
-
-- [User guide](docs/index.md): loading images, channel selection, batch processing, calibration and review.
-- [FilAdh Classifier](docs/classifier/index.md): image/mask inputs and paired collections.
-- [Measurement reference](docs/reference/measurements.md): CSV columns and their definitions.
-- [Algorithms and models](docs/algorithms/index.md): processing and classification methods.
-
-## Build from source
-
-The repository contains the Java sources for both plugins and a Maven build using the SciJava parent POM. Use a JDK from 21 through 25:
+Use JDK 21–25. The Maven wrapper selects Maven 3.9.11 and the POM inherits Fiji dependency versions from SciJava.
 
 ```powershell
 # Windows
@@ -54,19 +41,26 @@ The repository contains the Java sources for both plugins and a Maven build usin
 ./mvnw clean verify
 ```
 
-The wrapper uses Maven 3.9.11. Build outputs are `target/FilAdh_Fiji.jar` and `target/FilAdh_Fiji-sources.jar`. Model weights and native engines are runtime assets, distributed separately from source control.
+The build produces `target/FilAdh_Fiji.jar` and `target/FilAdh_Fiji-sources.jar`. The default source tests do not require weights or a local Fiji installation. Native integration tests are opt-in; provide weights and engines using `-Dfiladh.nativeTests=true`, `-Dfiladh.models=/path/to/models/FilAdhExact` and `-Dfiladh.engines=/path/to/engines`.
 
-| Resource | Location |
-| --- | --- |
-| Java sources and menu registration | `src/main/java/`, `src/main/resources/` |
-| Tests | `src/test/java/` |
-| Maven configuration | `pom.xml`, `.mvn/`, `mvnw`, `mvnw.cmd` |
-| User and developer documentation | `docs/`, `mkdocs.yml` |
-| Update Site packaging and installation checks | `distribution/` |
-| Build and Fiji compatibility workflows | `.github/workflows/` |
+## Repository layout
 
-See [building and testing](docs/developer/build.md), the [dependency inventory](docs/developer/dependencies.md), [model assets](docs/developer/model-assets.md), [compatibility checks](docs/developer/continuous-integration.md), and [Update Site publication](docs/developer/update-site.md).
+```text
+.github/workflows/        Source build checks on Java 21 and 25
+.mvn/                    Maven wrapper configuration
+src/main/java/           Plugin source code
+src/main/resources/      Fiji menu registration
+src/test/java/           Source and integration tests
+models/FilAdhExact/      Model manifest, checksums and download instructions
+pom.xml                  SciJava Maven build
+mvnw, mvnw.cmd           Maven wrapper scripts
+LICENSING.md             Code, dependency and model licensing status
+```
 
-## Licensing
+The four weights are separate [GitHub Release assets](https://github.com/GolpedeRemo37/FilAdh/releases), not build dependencies. See [model instructions](models/FilAdhExact/README.md). Release assets must be attached before they are available for download. Compiled plugins, engine binaries, acquisition data and generated results are excluded from source control.
 
-Licensing and redistribution terms for the code and model weights require confirmation by the authors before public distribution. See [LICENSING.md](LICENSING.md).
+## License
+
+FilAdh plugin code is licensed under **GPL-3.0-or-later**: you may redistribute and modify it under GNU GPL version 3 or, at your option, any later version. See [LICENSE.txt](LICENSE.txt).
+
+The four FilAdh model weights are licensed under **CC-BY-4.0**. Credit the FilAdh authors, link to the license and indicate changes when sharing adapted weights. See the [model license and attribution](models/FilAdhExact/README.md). Third-party components retain their own licenses; see [LICENSING.md](LICENSING.md).

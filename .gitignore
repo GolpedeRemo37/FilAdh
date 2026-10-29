@@ -7,7 +7,6 @@
 *.tiff
 *.nd2
 *.pt
-/models/
 /engines/
 /profile-output/
 .idea/

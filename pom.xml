@@ -8,8 +8,13 @@
   <name>FilAdh</name>
   <description>Segmentation of focal adhesions and classification of actin filaments in Fiji.</description>
   <inceptionYear>2026</inceptionYear>
-  <!-- Override the parent's license metadata: no FilAdh license was supplied. -->
-  <licenses><license><name>NOASSERTION - see LICENSING.md</name><distribution>manual</distribution></license></licenses>
+  <licenses>
+    <license>
+      <name>GNU General Public License v3.0 or later</name>
+      <url>https://www.gnu.org/licenses/gpl-3.0.html</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
   <properties>
     <scijava.jvm.version>21</scijava.jvm.version>
     <maven.compiler.release>21</maven.compiler.release>
@@ -34,6 +39,14 @@
     <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter-engine</artifactId><scope>test</scope></dependency>
   </dependencies>
   <build>
+    <resources>
+      <resource><directory>src/main/resources</directory></resource>
+      <resource>
+        <directory>${project.basedir}</directory>
+        <targetPath>META-INF</targetPath>
+        <includes><include>LICENSE.txt</include><include>LICENSING.md</include></includes>
+      </resource>
+    </resources>
     <directory>${filadh.buildDirectory}</directory>
     <finalName>FilAdh_Fiji</finalName>
     <plugins>
