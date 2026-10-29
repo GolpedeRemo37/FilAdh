@@ -2,11 +2,11 @@
 
 FilAdh 4.2 requires Fiji running on **Java 21–25**. In Fiji, use Help → About Plugins → Java Properties to check the running Java version. A Fiji installation bundled with Java 8 cannot load these classes. Use the current Fiji distribution and update its core libraries before installing this release.
 
-The build baseline is Fiji 2.18.0: ImageJ 1.54p, ImgLib2 8.0.0 and Bio-Formats 8.5.0. The supplied local Fiji used for earlier releases has ImgLib2 7.1.4 and Bio-Formats 8.0.0-SNAPSHOT, so its Java runtime and library set should not be treated as the baseline for this release.
+The build baseline is Fiji 2.18.0: ImageJ 1.54p, ImgLib2 8.0.0 and Bio-Formats 8.5.0. Use the current Fiji distribution and update its libraries through the ImageJ Updater.
 
 ## Install from the Update Site
 
-The 4.2.0 package is prepared and has passed a local Updater installation test. **It has not been uploaded.** The following steps apply after the maintainer publishes the release:
+The FilAdh Update Site is being prepared for publication. Once available, install it as follows:
 
 1. In Fiji, choose **Help → Update…** and then **Manage update sites**.
 2. Enable **FilAdh**. If it is not listed, choose **Add unlisted site**, enter the name `FilAdh` and URL `https://sites.imagej.net/FilAdh/`, and enable it. End users do not need an upload account or password.

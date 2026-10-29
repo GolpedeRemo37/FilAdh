@@ -135,6 +135,7 @@ nav:
       - developer/index.md
       - Building and testing: developer/build.md
       - Preparing the Update Site: developer/update-site.md
+      - Model release assets: developer/model-assets.md
       - Dependency versions: developer/dependencies.md
       - Maven build plugins: developer/build-plugins.md
       - Architecture: developer/architecture.md
