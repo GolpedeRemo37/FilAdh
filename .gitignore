@@ -1,0 +1,15 @@
+/target/
+**/target/
+*.class
+*.jar
+*.zip
+*.tif
+*.tiff
+*.nd2
+*.pt
+/models/
+/engines/
+/profile-output/
+.idea/
+.vscode/
+*.log

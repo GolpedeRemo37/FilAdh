@@ -1,0 +1,28 @@
+{
+  "weights": [
+    {
+      "file": "fa_enhancement_jdll.pt",
+      "sha256": "e5d21dd37b09702395e8aab62dead656c8bf36ca62112f81db2a9ec98cefd20b",
+      "bytes": 30485338
+    },
+    {
+      "file": "fa_segmentation_jdll.pt",
+      "sha256": "c71222910385a4add9d74b531e7cba22056885dd2cafc312cd920a69bfa22007",
+      "bytes": 10110519
+    },
+    {
+      "file": "filament_classifier_jdll.pt",
+      "sha256": "b9899c230fe7d3f616760d9aea582b5d9fe1890bf40db15f177fa476f4f652e6",
+      "bytes": 9768292
+    },
+    {
+      "file": "sf_mask_tangent_jdll.pt",
+      "sha256": "bce87060cf57898de04b2ec0a751970fd93278a83f5f4efd0bfed60cf9f6568a",
+      "bytes": 9797388
+    }
+  ],
+  "engine_identifier": "pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu",
+  "validated_djl_version": "0.22.1",
+  "validated_libtorch_cache": "1.13.1-cpu-win-x86_64",
+  "redistribution_license": "must be confirmed by the copyright holders"
+}

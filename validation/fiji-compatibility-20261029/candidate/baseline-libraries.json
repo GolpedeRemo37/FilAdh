@@ -1,0 +1,3564 @@
+{
+  "java": "21.0.12.1",
+  "javaVendor": "Eclipse Adoptium",
+  "os": "Windows 11",
+  "architecture": "amd64",
+  "libraries": [
+    {
+      "version": "",
+      "sha256": "6f65b0c103a9e460297cc775c7b89d9c44a5ecb61565ec9d3d9f9d2cbd949944",
+      "path": "jars/ahocorasick-0.2.4.jar"
+    },
+    {
+      "version": "2.0.3",
+      "sha256": "b86bb66f610079e0bf790d62e2ff68853eb0dc4748a6d68ae28bce92b68094aa",
+      "path": "jars/aircompressor-2.0.3.jar"
+    },
+    {
+      "version": "",
+      "sha256": "57c958c16d15a9d9b874eff4b1ef9dafd57cae4b1b305c01057fa20018040087",
+      "path": "jars/alphanumeric-comparator-1.4.1.jar"
+    },
+    {
+      "version": "1.27",
+      "sha256": "cfd7e51a828fe6b98bc0dbb99e34900c9e9012322cb9ddd57fd8dd0b02da5e27",
+      "path": "jars/animal-sniffer-annotations-1.27.jar"
+    },
+    {
+      "version": "",
+      "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+      "path": "jars/annotations-13.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "763acda4a69588c9ea8817a952851ff0c2fc4bffa1d081c2565dc407f29d5794",
+      "path": "jars/ant-1.10.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "5c8551990307a032336d98ddaed549a39a689f07d4d4c6b950601bf22b3d6a1b",
+      "path": "jars/ant-launcher-1.10.15.jar"
+    },
+    {
+      "version": "3.5.3",
+      "sha256": "d0a819afddbd837b278649eb7ff17b15259d5acc49c58af614f03468a291bd7c",
+      "path": "jars/antlr-3.5.3.jar"
+    },
+    {
+      "version": "3.5.3",
+      "sha256": "68bf9f5a33dfcb34033495c587e6236bef4e37aa6612919f5b1e843b90669fb9",
+      "path": "jars/antlr-runtime-3.5.3.jar"
+    },
+    {
+      "version": "",
+      "sha256": "88fbda4b912596b9f56e8e12e580cc954bacfb51776ecfddd3e18fc1cf56dc4c",
+      "path": "jars/antlr.antlr-2.7.7.jar"
+    },
+    {
+      "version": "",
+      "sha256": "fb090097378eab7c8c708ed8003c1c470bd384f5db05f66265710c433c094a94",
+      "path": "jars/apache5-client-2.46.15.jar"
+    },
+    {
+      "version": "1.10.1",
+      "sha256": "a1480f560f37355f6c0458c523bda46658da4cd3e23cc64e309fedcd7b0782ba",
+      "path": "jars/apfloat-1.10.1.jar"
+    },
+    {
+      "version": "2.53.1",
+      "sha256": "3f5e6185f3e83806ac260d19ada0f7cf26f44c7b9e3bfd2e4cd112b7fe9f9029",
+      "path": "jars/api-common-2.53.1.jar"
+    },
+    {
+      "version": "2.3.1",
+      "sha256": "9bab5a5275da2070804ea72b8f5b965e1533b9a14b31c607683f8fb8d0ef0c68",
+      "path": "jars/app-launcher-2.3.1.jar"
+    },
+    {
+      "version": "0.12.0",
+      "sha256": "d8f68f0523a6da936d7ee9f500334d1771d35d8ef3f40dceb24d82c67b90d736",
+      "path": "jars/appose-0.12.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "91ddeaba0b24adce72291c618c00bbdce1c884755f6c4dba9c5c46e871c69ed6",
+      "path": "jars/args4j-2.33.jar"
+    },
+    {
+      "version": "",
+      "sha256": "aced16f4b1d598c33c7c693cb0555cdd93ca80527aa2d4e60eb1aa447595a519",
+      "path": "jars/arns-2.46.15.jar"
+    },
+    {
+      "version": "9.8",
+      "sha256": "876eab6a83daecad5ca67eb9fcabb063c97b5aeb8cf1fca7a989ecde17522051",
+      "path": "jars/asm-9.8.jar"
+    },
+    {
+      "version": "9.8",
+      "sha256": "e640732fbcd3c6271925a504f125e38384688f4dfbbf92c8622dfcee0d09edb9",
+      "path": "jars/asm-analysis-9.8.jar"
+    },
+    {
+      "version": "9.8",
+      "sha256": "3301a1c1cb4c59fcc5292648dac1d7c5aed4c0f067dfbe88873b8cdfe77404f4",
+      "path": "jars/asm-commons-9.8.jar"
+    },
+    {
+      "version": "9.8",
+      "sha256": "14b7880cb7c85eed101e2710432fc3ffb83275532a6a894dc4c4095d49ad59f1",
+      "path": "jars/asm-tree-9.8.jar"
+    },
+    {
+      "version": "9.8",
+      "sha256": "8ba0460ecb28fd0e2980e5f3ef3433a513a457bc077f81a53bdc75b587a08d15",
+      "path": "jars/asm-util-9.8.jar"
+    },
+    {
+      "version": "",
+      "sha256": "cdbf3d383f97e2653246758982e46f0f26051b1cd8b12aeadf5c79a20ad7857a",
+      "path": "jars/auth-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "5a055ce4255333b3346e1a8703da5bf8ff049532286fdcd31712d624abe111dd",
+      "path": "jars/auto-value-annotations-1.11.0.jar"
+    },
+    {
+      "version": "3.3.2",
+      "sha256": "6e7fb86d3f55f69f13a200a4daa6a04e1b753f8fd369da057b4d792adc694350",
+      "path": "jars/autocomplete-3.3.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f029bd9212e9371980dded01f47d9f51a65b3169ab2ace4e030dd0afaaf5bfde",
+      "path": "jars/aws-core-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e897410eeb713c26090e3b8616ba9a631f81bcccdcb3911d03fa42115ab1d710",
+      "path": "jars/aws-query-protocol-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a3e9e22f2ae4caf98a05511618db483e2d91434ba3115579051cbb90f9aed5e2",
+      "path": "jars/aws-xml-protocol-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c73d01ffb427e5b7008003b4eaf9303c1febd883100bf81752ba71f41c701148",
+      "path": "jars/base-18.09.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "bbf41fda22877a538f6bc2d5ad0aa372a7ddf4a756af3386aa09d3d4eea84f7f",
+      "path": "jars/base64-2.3.8.jar"
+    },
+    {
+      "version": "0.4.2",
+      "sha256": "5865ffb7b7760cacd24f01377cadb5cc4dabaf14e46ed3f3feecbc88c3b2364e",
+      "path": "jars/batch-processor-0.4.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9b3f6f8c84c0efd88174012a8fbac4427697e5854aef194d57c5f0910c15280a",
+      "path": "jars/batik-anim-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c9ac9ed24e0b20984e7c65ce2fbe4915003c67f9ae96177bc32bef901b557a9a",
+      "path": "jars/batik-awt-util-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9ae79c592efbab0804923de85363d524a2cb36ebdc1f27faeec10c1907427e26",
+      "path": "jars/batik-bridge-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e1d42c4da56dd8b7a3a794285fe3ed05f932d0a2b5ce3face198f02cc501331f",
+      "path": "jars/batik-constants-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c66afd6ac61d630e62e859db03670fa7a4f7241daaee29b531614e6900b9c6a9",
+      "path": "jars/batik-css-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "1dabf83687b2ec5a4ccd4a55e3520f7cd8863a4c23ba7f5e54ef3f882819997a",
+      "path": "jars/batik-dom-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e6264faa65d00d187eed932dff96e40da80e17fea66a1d92af4776ddb7811256",
+      "path": "jars/batik-ext-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c8b1ea700d1c26dffe3a08a543efcaadc5fb77d5949e6a9a300c5e35c289c915",
+      "path": "jars/batik-gvt-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "eb95e07c29feb276cf91aca9cf5362b43fe17601395aab5d8a6147a6d0859716",
+      "path": "jars/batik-i18n-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "602e331c1c79de4a04525d75266dadbaf969524841155105d31ad54a7731de20",
+      "path": "jars/batik-parser-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "1aacf6445f85d1e029c5691d55505ca1ba140414cba2c9620d7f82fc6aee55f3",
+      "path": "jars/batik-script-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e2dad47cfeff5c7d686e97787996accf85a5b19f602acb30b83fce9c247deecd",
+      "path": "jars/batik-shared-resources-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f5cc6730ce1b6c552e9ccc0c41b4e4c233cc6260b6c3a10038ad41ea21364c2a",
+      "path": "jars/batik-svg-dom-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "6bf89ede81483da574b25d8645e512e030965e8fbe5605e2938bccaa87ebb6a6",
+      "path": "jars/batik-svggen-1.19.jar"
+    },
+    {
+      "version": "1.19",
+      "sha256": "3f1389bbdbed3c4659a58a50ce12166fd31e3d066994dd63b5144d9245fd3db6",
+      "path": "jars/batik-util-1.19.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9b9364f7dec75c41c4a611596bd4dcbf08b51b753b6726573b542998addec6a5",
+      "path": "jars/batik-xml-1.19.jar"
+    },
+    {
+      "version": "1.62.0.0",
+      "sha256": "a3f033b5d761974e865ead3473656bb2e1a4049e3ef4eb0742225b1e1f4032db",
+      "path": "jars/bcpkix-jdk15on-1.62.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4b48ea084e5232b9d79ebca1887b9de037b124931807cd60710748c2aee08cc9",
+      "path": "jars/bcpkix-jdk18on-1.78.1.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "2fa0ab71b154da29ac134097bc6bbacd90987dd4c4005516159e6494d1d52ea2",
+      "path": "jars/bcprov-jdk15on-1.62.jar"
+    },
+    {
+      "version": "",
+      "sha256": "add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7",
+      "path": "jars/bcprov-jdk18on-1.78.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "d9fa56f97b0f761ce3bc8d9d74c5d7137a987bf5bd3abfe1003f9bafa45a1d2f",
+      "path": "jars/bcutil-jdk18on-1.78.1.jar"
+    },
+    {
+      "version": "10.6.11",
+      "sha256": "198dcaae943a6bd04282a522a77ad0b8ae3858f29e1163362d4268cc49013896",
+      "path": "jars/bigdataviewer-core-10.6.11.jar"
+    },
+    {
+      "version": "1.0.2",
+      "sha256": "cbfdb2d24a080aaa6ccf2b3dec80cbfb82e2b5b238671d4e69486ede06e692a3",
+      "path": "jars/bigdataviewer-n5-1.0.2.jar"
+    },
+    {
+      "version": "6.4.1",
+      "sha256": "368f2adb2a14944c9f26d1e9710630ec6e29809e5f2736c6259fa3f9bc8411db",
+      "path": "jars/bigdataviewer_fiji-6.4.1.jar"
+    },
+    {
+      "version": "3.0.8",
+      "sha256": "c901ab0a16b217fdaadbedc025f2fdebb42ffbbf6da3d0c6f81d3d7e81ba2e6c",
+      "path": "jars/BigStitcher-3.0.8.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "126a5533275ee16d17236e7e8c5804814166987089bb74323161d7b1f3ee508b",
+      "path": "jars/bij-1.0.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "df923f1dd4edcea75c394e5f984fe87767de781b5aabc77fbc4eb0186dd31be3",
+      "path": "jars/blas-0.8.jar"
+    },
+    {
+      "version": "",
+      "sha256": "bffff1505335c02256b7ab2ccffbe4aa4d3ac9fe14c17557809b7c9d99d666ca",
+      "path": "jars/bounce-0.18.jar"
+    },
+    {
+      "version": "2.1.1 2022-12-02 01:54:08",
+      "sha256": "71192cbbe49e7a269cfcba05dc5cb959c33b9b26dafcd6266ca3288b461f86a3",
+      "path": "jars/bsh-2.1.1.jar"
+    },
+    {
+      "version": "1.0.1",
+      "sha256": "0269ba1bfa8243e420332183028428b992626cbb1bfb9de0de0bfff546116b3a",
+      "path": "jars/bytelist-1.0.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "1e0a7bbef1dd791653143f3f05d0e489934bf5481e58a87c9e619cd46b68729b",
+      "path": "jars/caffeine-2.9.3.jar"
+    },
+    {
+      "version": "5.6.0",
+      "sha256": "4bb5af83727fe54ebe864cfec73bbeee3306debb158c7747d5750df88518c273",
+      "path": "jars/cdm-core-5.6.0.jar"
+    },
+    {
+      "version": "3.50.0",
+      "sha256": "e268d1d5cb6029f06cfdff8fb638383ff22556039da25386a00c287da6a52dbe",
+      "path": "jars/checker-qual-3.50.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "1d5e2685ff52876e6cc4c2398ed7073b5728992e0db648055cebeb7433eecf76",
+      "path": "jars/checksums-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b9bab26d0bdfa8129a865e4c4a5c896f7be577102c64c7ce6ffc7f96620fbad5",
+      "path": "jars/checksums-spi-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "62a6436d69710ef5fab6ec243781ce4c5b299047ed1841b5f92746ae852ce545",
+      "path": "jars/classgraph-4.8.181.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c45333006441a059ea9fdb1341fc6c1f40b921a10dccd82665311e48a0384763",
+      "path": "jars/clojure-1.12.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "2735816d68f85adca141179951889653ce355ae7e7ab4eb92a322ea0ef671767",
+      "path": "jars/codemodel-2.6.jar"
+    },
+    {
+      "version": "4.01",
+      "sha256": "cf3d652dd439b3d70cab12c325764b1e5edd648acfb22889f6f2184881bec1f0",
+      "path": "jars/collections-generic-4.01.jar"
+    },
+    {
+      "version": "",
+      "sha256": "ba734e1e84c09d615af6a09d33034b4f0442f8772dec120efb376d86a565ae15",
+      "path": "jars/com.google.android.annotations-4.1.1.4.jar"
+    },
+    {
+      "version": "1.11.0",
+      "sha256": "9e44ba68ec9a3f21286fa2a8bbb003b735c0f69101bb43144b79f4f8aaa74709",
+      "path": "jars/commons-beanutils-1.11.0.jar"
+    },
+    {
+      "version": "1.19.0",
+      "sha256": "5c3881e4f556855e9c532927ee0c9dfde94cc66760d5805c031a59887070af5f",
+      "path": "jars/commons-codec-1.19.0.jar"
+    },
+    {
+      "version": "3.2.2",
+      "sha256": "eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8",
+      "path": "jars/commons-collections-3.2.2.jar"
+    },
+    {
+      "version": "4.5.0",
+      "sha256": "00f93263c267be201b8ae521b44a7137271b16688435340bf629db1bac0a5845",
+      "path": "jars/commons-collections4-4.5.0.jar"
+    },
+    {
+      "version": "1.28.0",
+      "sha256": "e1522945218456f3649a39bc4afd70ce4bd466221519dba7d378f2141a4642ca",
+      "path": "jars/commons-compress-1.28.0.jar"
+    },
+    {
+      "version": "2.20.0",
+      "sha256": "df90bba0fe3cb586b7f164e78fe8f8f4da3f2dd5c27fa645f888100ccc25dd72",
+      "path": "jars/commons-io-2.20.0.jar"
+    },
+    {
+      "version": "2.6",
+      "sha256": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c",
+      "path": "jars/commons-lang-2.6.jar"
+    },
+    {
+      "version": "3.18.0",
+      "sha256": "4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720",
+      "path": "jars/commons-lang3-3.18.0.jar"
+    },
+    {
+      "version": "1.3.5",
+      "sha256": "6d7a744e4027649fbb50895df9497d109f98c766a637062fe8d2eabbb3140ba4",
+      "path": "jars/commons-logging-1.3.5.jar"
+    },
+    {
+      "version": "2.2",
+      "sha256": "15993bb2a3cf50f3291b40fc980a3166a0984e7b5f1abbe5232151fd94954584",
+      "path": "jars/commons-math-2.2.jar"
+    },
+    {
+      "version": "3.6.1",
+      "sha256": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308",
+      "path": "jars/commons-math3-3.6.1.jar"
+    },
+    {
+      "version": "2.12.1",
+      "sha256": "5273c8bc8c0dca2211175c0d27efbd7228efae99689aac001a8e1ef8e872e9ef",
+      "path": "jars/commons-pool2-2.12.1.jar"
+    },
+    {
+      "version": "1.14.0",
+      "sha256": "121fce2282910c8f0c3ba793a5436b31beb710423cbe2d574a3fb7a73c508e92",
+      "path": "jars/commons-text-1.14.0.jar"
+    },
+    {
+      "version": "2.0",
+      "sha256": "5af37bc47f6bcce94e740b9793115ff135dda54f9ccf98e057938c2c98765f4d",
+      "path": "jars/commons-vfs2-2.0.jar"
+    },
+    {
+      "version": "1.3.5",
+      "sha256": "df5d1931595b670769e98285cbdac71c849f37a1573d4c1acdac4d2bd64cd689",
+      "path": "jars/compiler-interface-1.3.5.jar"
+    },
+    {
+      "version": "2.5.2",
+      "sha256": "eaf537d98e033d0f0451cd1b8cc74e02d7b55ec882da63c88060d806ba89c348",
+      "path": "jars/conscrypt-openjdk-uber-2.5.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "eb73ac08cf49ba840c88ba67beef11336ca554333d9408808d78946e0feb9ddb",
+      "path": "jars/core.specs.alpha-0.4.74.jar"
+    },
+    {
+      "version": "1.0.7",
+      "sha256": "ea86a4a75deda05fb2f704e78182fc40c33875cb206d58a63104ddd043752c6d",
+      "path": "jars/Correct_3D_Drift-1.0.7.jar"
+    },
+    {
+      "version": "",
+      "sha256": "40221f834e4b67aabf389dadf8d43d9919cf414126d07b723f077d7186d40431",
+      "path": "jars/crt-core-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "dac48a22e7c466d34a571595932a28310e14b190875e9a36d4ac733bb6c97b83",
+      "path": "jars/datasets-0.8.1906.jar"
+    },
+    {
+      "version": "",
+      "sha256": "94b0def27754083ceaa67b56a4d483d294e9f17066493df3ef7e81ec5c3bb2c0",
+      "path": "jars/detector-resources-support-0.33.0.jar"
+    },
+    {
+      "version": "26",
+      "sha256": "6d18fe25aa30b7e08b908cd21151d8f96e22965c640acd7751add9bbfe6137d4",
+      "path": "jars/directories-26.jar"
+    },
+    {
+      "version": "0.1",
+      "sha256": "9ee2b48dcdfe0f6261200b81852a3f8c02af702269457c82f485d36d6e078360",
+      "path": "jars/dirgra-0.3.jar"
+    },
+    {
+      "version": "",
+      "sha256": "75172c94331a214677d12dd6fbd1ff8bf24120f383da8eea4926e7739b62e50a",
+      "path": "jars/ejml-all-0.41.jar"
+    },
+    {
+      "version": "",
+      "sha256": "ad06ef87a0e1b4b8152ebcbf8fa204a17a394b7cb0625c9b36f78181590ff907",
+      "path": "jars/ejml-cdense-0.41.jar"
+    },
+    {
+      "version": "",
+      "sha256": "8d36469e8414d79c875defc0af3b980525d384761c9471d15a4f365b936dd1d5",
+      "path": "jars/ejml-core-0.41.jar"
+    },
+    {
+      "version": "",
+      "sha256": "355347e9cac7e96d5d724d331a9b04bb14a8a02e1d111f1ac51c79f25d937123",
+      "path": "jars/ejml-ddense-0.41.jar"
+    },
+    {
+      "version": "",
+      "sha256": "278dbe323a3218697d687243da1a2ff0c88800825ebba02388274542519641ed",
+      "path": "jars/ejml-dsparse-0.41.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0ec25b3bcd950c2ce1c7d5389f958e5507ebf9f4c7a209a2b4236a73740aa98e",
+      "path": "jars/ejml-fdense-0.41.jar"
+    },
+    {
+      "version": "",
+      "sha256": "8ddb3bfa0de174c16e57b7b08b60d0f324a4f99e574033c4fc77508e2516ce41",
+      "path": "jars/ejml-fsparse-0.41.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f8989a6df897b32789d2bc590c7ddc020c8e269180150322c1e812522fce96a7",
+      "path": "jars/ejml-simple-0.41.jar"
+    },
+    {
+      "version": "",
+      "sha256": "5d44c52c24e2d6e702c2f5f775707f62a71055fdbc655da21389beca4427c3f9",
+      "path": "jars/ejml-zdense-0.41.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4ef1f9c60b2a53ce0eb65e9c18c6eb5f4b79e794b7e05abfc24a0aaeba7d2794",
+      "path": "jars/endpoints-spi-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc",
+      "path": "jars/error_prone_annotations-2.41.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0c37d8e696117f02c302191b8110b0d0eb20fa412fce34c3a269ec73c16ce822",
+      "path": "jars/eventstream-1.0.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "7a9ab87683a97357a95389ff3cec9684785648076f9b158d44da3becb93bb036",
+      "path": "jars/exporter-metrics-0.33.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4c274946ea96150cc927e5cdd92533ab02de0760f82286b6aac3a01600835572",
+      "path": "jars/f2jutil-0.8.jar"
+    },
+    {
+      "version": "",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "path": "jars/failureaccess-1.0.3.jar"
+    },
+    {
+      "version": "6.1.1-1.5.10",
+      "sha256": "d73f0c2c0ac2f54c6963b125e06ad83c3ecc6c1083f98641296cd2c648bad27e",
+      "path": "jars/ffmpeg-6.1.1-1.5.10.jar"
+    },
+    {
+      "version": "2.18.1-SNAPSHOT",
+      "sha256": "2a0a53ce32f38ea9cf0c9bc02dd2dc4638a5ad796282c2dd42c161d6785d823c",
+      "path": "jars/fiji-2.18.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "2.1.3",
+      "sha256": "35eeb0174b29db972b826c82e93482a88ea13f0a931597ab1ddc7222b36707c3",
+      "path": "jars/fiji-lib-2.1.3.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "a92325f27558eca27371ca6fc0da6f1f173668e6a6e17bbdc192ac3ebc789956",
+      "path": "jars/fiji-links-1.0.0.jar"
+    },
+    {
+      "version": "3.0.0",
+      "sha256": "ddd69573461ff327f906d81db6308c4440dbd385a49bae54bb0c0d0419acb908",
+      "path": "jars/FilamentDetector-3.0.0.jar"
+    },
+    {
+      "version": "2.0.235",
+      "sha256": "be6a1d54ebb043495e31e25e72b440f69156a5624cdd7e1c55c47e30d4fae308",
+      "path": "jars/filters-2.0.235.jar"
+    },
+    {
+      "version": "3.6.1",
+      "sha256": "687be33e1e3eface1681fd194732d16e008126a47b6116b4301e7070c918c4c9",
+      "path": "jars/flatlaf-3.6.1.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "9d550b20acbb76aed76a186833e9c3bd9544b3cd4e2729f808f65261dd76d5f4",
+      "path": "jars/flimlib-2.1.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "eddae45b8203846083d0cd996ccdf2c25c48c2ea8d585baa8e970e8333e966b3",
+      "path": "jars/fontchooser-2.5.2.jar"
+    },
+    {
+      "version": "8.5.0",
+      "sha256": "5a8b0844fcad85f026f5b9bc9aaff15692d61c2dd9c9c222adc4982db70e0d8f",
+      "path": "jars/formats-api-8.5.0.jar"
+    },
+    {
+      "version": "8.5.0",
+      "sha256": "d5587499fda886771ceccdf63d7ce0b2f5f89d1815db35e57c31d0fcb95212a2",
+      "path": "jars/formats-bsd-8.5.0.jar"
+    },
+    {
+      "version": "8.5.0",
+      "sha256": "5f1fca2cb236123a03cfdefd3495afd8385894470c225c5bca350698daa83b47",
+      "path": "jars/formats-gpl-8.5.0.jar"
+    },
+    {
+      "version": "2.70.0",
+      "sha256": "74e5140c1f0d35932c52c3f880607f20d3a2c1542c7f98f2c57ead63a45a2e97",
+      "path": "jars/gapic-google-cloud-storage-v2-2.70.0.jar"
+    },
+    {
+      "version": "2.70.1",
+      "sha256": "f1ba0314100ab7b351894d7383d88ae9004cf73c3205df1e3fe910a19f890bf9",
+      "path": "jars/gax-2.70.1.jar"
+    },
+    {
+      "version": "2.70.1",
+      "sha256": "ccd2fd2a36e097d4cc8c357a4cd6a78c94419ecfe492359c7e33fde541c20d56",
+      "path": "jars/gax-grpc-2.70.1.jar"
+    },
+    {
+      "version": "2.70.1",
+      "sha256": "95d29fe909326d8ae95dea488b97b68b8b38d64bf83b03785743aacf63d4ed31",
+      "path": "jars/gax-httpjson-2.70.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0f096d253d814d2485a51468a7a6dd6cbeb289ede45fa22550d1d8faa851c4bd",
+      "path": "jars/gcc-runtime-0.8.1906.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "465bbc8d410b872a76b5b901cdb9c2c07905edd5e61a7120dc6a4d007880ec2f",
+      "path": "jars/gluegen-rt-2.6.0.jar"
+    },
+    {
+      "version": "2.8.1",
+      "sha256": "f19a438e0ccec1d2f05f3a1d9272dac0cd7fca30ba6d4259bbe81559bd44f170",
+      "path": "jars/google-api-client-2.8.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "145f42cb10d29af334228081029419bdf0660894715fed4a17e4bee185c8e0fd",
+      "path": "jars/google-api-services-cloudresourcemanager-v1-rev20250606-2.0.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a00a1466c80f21318d134d77382082f2ffbad3fef537d1cb22ff9a913c9d95d9",
+      "path": "jars/google-api-services-storage-v1-rev20260524-2.0.0.jar"
+    },
+    {
+      "version": "1.39.0",
+      "sha256": "b1c352654c15440afe6d72cc53a2e96737a877c586e81db3eb24035a882a45b1",
+      "path": "jars/google-auth-library-credentials-1.39.0.jar"
+    },
+    {
+      "version": "1.39.0",
+      "sha256": "649a4802e83d710f874660b555b328af23bf5ea72a8e95fd433025ea3af8d707",
+      "path": "jars/google-auth-library-oauth2-http-1.39.0.jar"
+    },
+    {
+      "version": "2.72.0",
+      "sha256": "34d9f37eb5aafa5839fc66530199c6e342d0e1d8b20141ca444448183400a513",
+      "path": "jars/google-cloud-core-2.72.0.jar"
+    },
+    {
+      "version": "2.72.0",
+      "sha256": "ca89b63b4b91883c2504dbe1d4e1a875afe99c84cb648338a8c6d3e2134ec6af",
+      "path": "jars/google-cloud-core-grpc-2.72.0.jar"
+    },
+    {
+      "version": "2.72.0",
+      "sha256": "c591162b093ec5f4502afcedd23e5465907b84c6b06bf7192f737203e01df04f",
+      "path": "jars/google-cloud-core-http-2.72.0.jar"
+    },
+    {
+      "version": "3.52.0",
+      "sha256": "9727aa7d94d8dd036bffccf9abc5d18970b1e5e9827896f9907f7450ed10f5e6",
+      "path": "jars/google-cloud-monitoring-3.52.0.jar"
+    },
+    {
+      "version": "1.96.0",
+      "sha256": "41910f7bf75878c8bbb6b0f5e1afe9f245cd7cce8895c861a7ed0e28dadebf76",
+      "path": "jars/google-cloud-resourcemanager-1.96.0.jar"
+    },
+    {
+      "version": "2.70.0",
+      "sha256": "8b43636591c53c5acf1e87682cd9c2a555789b0ddacb557b8bc0fbda9d547152",
+      "path": "jars/google-cloud-storage-2.70.0.jar"
+    },
+    {
+      "version": "1.47.1",
+      "sha256": "22447fde9f2e33e27a23a25953b1c622ead6c055c761fde6ca50573c9473457a",
+      "path": "jars/google-http-client-1.47.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e6a8be28ce3b8dd4296ac05770d9e532727272f2666a4a3d25639cc8e11157d5",
+      "path": "jars/google-http-client-apache-v2-1.47.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "33300e8ca0c8ce1d36bd775e414a3dc883aa2aa6de604ad2c3d85e18a3e805ac",
+      "path": "jars/google-http-client-appengine-1.47.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "64ac2b1313dca6b6fc9bd14128ab186528fe992b094f5371fa7f828eed8903bd",
+      "path": "jars/google-http-client-gson-1.47.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4e7ea8229221369b3a777e9ec1a7e1595e02fa1490f09772d1f9e29333c6d2ac",
+      "path": "jars/google-http-client-jackson2-1.47.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "072c44d54e57c4285b797dc4a0f0c4fb273a0912b95d896adece4f7525636627",
+      "path": "jars/google-http-client-xml-1.47.1.jar"
+    },
+    {
+      "version": "1.39.0",
+      "sha256": "27fc61ee2d526e33d31350b5ea383091c0879345e261f9b2e6fcc97a20c86f88",
+      "path": "jars/google-oauth-client-1.39.0.jar"
+    },
+    {
+      "version": "1.2.1",
+      "sha256": "f9e08bf964f34d129344404c01666276ec43c6704dd74e8d4ca32dcd1d2fb4a8",
+      "path": "jars/gpars-1.2.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "d978df89317959d2cb855aea6355416776c73387ff20fa92cff73dddc78cd0f3",
+      "path": "jars/graphics-0.8.1906.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9b6c359a5e5938655c015f929c0284162c39e90780c2c6985fedc04d1e86c931",
+      "path": "jars/grDevices-0.8.1906.jar"
+    },
+    {
+      "version": "4.0.28",
+      "sha256": "d77164a44ab994837e61eecead64721bdb1794fa2bc6704ac6fe70cd32ef9dd3",
+      "path": "jars/groovy-4.0.28.jar"
+    },
+    {
+      "version": "4.0.28",
+      "sha256": "ed61455aabbc702c742507b8efda187c2f875bf11030cf6521f00ac4ab40d3e1",
+      "path": "jars/groovy-dateutil-4.0.28.jar"
+    },
+    {
+      "version": "4.0.28",
+      "sha256": "edec45c85ff811f9a9baacdf5b020e34593a0055ac63c92fbf1233c3b2cc9cc6",
+      "path": "jars/groovy-json-4.0.28.jar"
+    },
+    {
+      "version": "4.0.28",
+      "sha256": "21a825951142f938e4159cdafc8c56cb5ea2c95f64a0ef362e32311bb3692c7d",
+      "path": "jars/groovy-jsr223-4.0.28.jar"
+    },
+    {
+      "version": "4.0.28",
+      "sha256": "f42a02dc8e163e935f09dad09c5177ff809473f8d82f0059b3b178d390755098",
+      "path": "jars/groovy-swing-4.0.28.jar"
+    },
+    {
+      "version": "4.0.28",
+      "sha256": "5a6a1ce206405255e4275ebb3af5fcbe724c4d13b0de98f3823a444412c90d97",
+      "path": "jars/groovy-templates-4.0.28.jar"
+    },
+    {
+      "version": "4.0.28",
+      "sha256": "68d230a8a1f7a171eb60ce1e5fb005a41940f27b8b421bf55fdbe3a5c2888ea0",
+      "path": "jars/groovy-xml-4.0.28.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "61a0536d9cc1fda8b98a9bbeab2bb3c33438f1184337666fd8940e9bb3e13abe",
+      "path": "jars/grpc-alts-1.75.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "7f309616691fa655d02512762049ed18bf4ab2b52ced424cab2f527d0bb8e3fc",
+      "path": "jars/grpc-api-1.75.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "216e551be78b4c080edd6ed43aef63af21019a2bd92a81f3c31d4cadb4185520",
+      "path": "jars/grpc-auth-1.75.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "7e1de7847ea621a9ec7cb988a8baa947748d0eaef94bfe457d04d9b57105079f",
+      "path": "jars/grpc-context-1.75.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "f10cdbe558378494e4ffc6b1bb328b8a137f3201d46c8b24f0154eb9e51191a1",
+      "path": "jars/grpc-core-1.75.0.jar"
+    },
+    {
+      "version": "2.70.0",
+      "sha256": "3ae2d8a5efcd3a255018ae903304f56f88d0d4ad30f77d302f8b907c1a64e11d",
+      "path": "jars/grpc-google-cloud-storage-v2-2.70.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "e5c5237ad23f989c61c410db7a717b69c3adb5d78961c814e5b1d328d8e2ef80",
+      "path": "jars/grpc-googleapis-1.75.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "f6bed322a9512ad5c3802213744fc31e3c3839ad6f206925a4f10850b34cbe98",
+      "path": "jars/grpc-grpclb-1.75.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "d2953165a5bf6d236bbd84c5f9c6abd344cc722ad0cf13de24c82883477e983e",
+      "path": "jars/grpc-inprocess-1.75.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "d33d47a9720a392512c4e4ceaa17a458a0e3ed6188d17e98d6c4faf0679374d7",
+      "path": "jars/grpc-netty-shaded-1.75.0.jar"
+    },
+    {
+      "version": "1.81.0",
+      "sha256": "6e0f541346c86906f7f5cc74f98eb621aaba112a3e58ceacc0006be2128a6a77",
+      "path": "jars/grpc-opentelemetry-1.81.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "f52b53c349b0776815e437636dff3d3844e9b10cbb25be419a786bf3d6f20269",
+      "path": "jars/grpc-protobuf-1.75.0.jar"
+    },
+    {
+      "version": "1.81.0",
+      "sha256": "1bf6294b09925cc6aa82b1fd8750650010e45e0c88972670bdc3135c74aaab4c",
+      "path": "jars/grpc-protobuf-lite-1.81.0.jar"
+    },
+    {
+      "version": "1.81.0",
+      "sha256": "a48f263303e2655a542b096fa77783b69b16d31da65e250464ab2ad781e829d6",
+      "path": "jars/grpc-rls-1.81.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "b6b3db6fecf14220db17d085eb2143f7c68879f6072f2159692c24c607e9391f",
+      "path": "jars/grpc-services-1.75.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "dc98fe18654206948666e6657e13fe301ad0754751f28c6c10961e1e6c457997",
+      "path": "jars/grpc-stub-1.75.0.jar"
+    },
+    {
+      "version": "1.81.0",
+      "sha256": "5ef3f554329ebc18b7ca65de15289acf723a26b8c0bd4e502f41e41abe5a347f",
+      "path": "jars/grpc-util-1.81.0.jar"
+    },
+    {
+      "version": "1.75.0",
+      "sha256": "8b4b01d75e7f52c3c78180b14e45002142bfc7156b8d906950ef4ba3b4fda0e6",
+      "path": "jars/grpc-xds-1.75.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f",
+      "path": "jars/gson-2.14.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f3d7f57f67fd622f4d468dfdd692b3a5e3909246c28017ac3263405f0fe617ed",
+      "path": "jars/guava-33.4.8-jre.jar"
+    },
+    {
+      "version": "",
+      "sha256": "207d2151c20122bc7c61a124231951faef2cd82f07936d68791557db2d043892",
+      "path": "jars/http-auth-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0e6da7b42ef6815bd533b4e8adfbe1d68527edb92a3e45d6c5a51f7f5a514055",
+      "path": "jars/http-auth-aws-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "2a4b8960e3103710dfdc263aa23c53af26dd4ca6a879abe589d733bfead65e7d",
+      "path": "jars/http-auth-aws-eventstream-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0347c6edf602c33aca67028b4661ff9ef1d88c9e9ac694295464e5f59536e28f",
+      "path": "jars/http-auth-spi-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "76fe1deceb6e501f2a7b02b36bb4a6d65d459e4c40a40392a19e071603fb46ef",
+      "path": "jars/http-client-spi-2.46.15.jar"
+    },
+    {
+      "version": "4.5.14",
+      "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6",
+      "path": "jars/httpclient-4.5.14.jar"
+    },
+    {
+      "version": "5.6.1",
+      "sha256": "1e3d8444c3c27772e4b9d42a790f06b3345a8ece4fd16d00981f2f2460e1e772",
+      "path": "jars/httpclient5-5.6.1.jar"
+    },
+    {
+      "version": "4.4.16",
+      "sha256": "6c9b3dd142a09dc468e23ad39aad6f75a0f2b85125104469f026e52a474e464f",
+      "path": "jars/httpcore-4.4.16.jar"
+    },
+    {
+      "version": "5.4.2",
+      "sha256": "7c34a25506e7207b6748cef9e91163ed03081bee805cef930d82e1d8761d62f1",
+      "path": "jars/httpcore5-5.4.2.jar"
+    },
+    {
+      "version": "5.4",
+      "sha256": "2e0f4ace15db2d1609c2b06eca6012e7582afe4a99ad8d15073f62dd8edb3460",
+      "path": "jars/httpcore5-h2-5.4.jar"
+    },
+    {
+      "version": "4.5.14",
+      "sha256": "d401243d5c6eae928a37121b6e819158c8c32ea0584793e7285bb489ab2a3d17",
+      "path": "jars/httpmime-4.5.14.jar"
+    },
+    {
+      "version": "5.6.0",
+      "sha256": "2a8130e5b261adcfea052f02f84dd737b7d53dc3f497982535c8dbfbe801ea07",
+      "path": "jars/httpservices-5.6.0.jar"
+    },
+    {
+      "version": "77.1",
+      "sha256": "b3640b9f416a4411fd33c59abbeea8fd57d024c23e1819bf9673220a97499fe3",
+      "path": "jars/icu4j-77.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "caa4ec4f0c17d34f2a48949b7c3acec6d5c9a94d7fde74cada17c2877f4c5456",
+      "path": "jars/identity-spi-2.46.15.jar"
+    },
+    {
+      "version": "1.54p",
+      "sha256": "2e1a09961dfb41cee66ddc821b2577a41a072566ce45a49bae69267099741e20",
+      "path": "jars/ij-1.54p.jar"
+    },
+    {
+      "version": "2.0.0",
+      "sha256": "b68810263f9521ddb34bac272816613ebb71607775c1fc337079a0476c2b581a",
+      "path": "jars/ij1-patcher-2.0.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "017c1dcd7b0bafbe5f6d3204f43454e1e53421fff3c06b078b4216177ffc369b",
+      "path": "jars/image4j-0.7.jar"
+    },
+    {
+      "version": "2.18.0",
+      "sha256": "8264976157162eba0f961c8da86bd027944777c5e1fbf833ab5c39bf4a90addd",
+      "path": "jars/imagej-2.18.0.jar"
+    },
+    {
+      "version": "2.1.2",
+      "sha256": "43c1a612a71b18a60993c6b5270b99db79dccf4f1bb6d05d27bacd8b305ad0e2",
+      "path": "jars/imagej-common-2.1.2.jar"
+    },
+    {
+      "version": "0.2.0",
+      "sha256": "629cda90503c0367348c6ee425c7d0128618de32ed15570f7fe9676784909768",
+      "path": "jars/imagej-deprecated-0.2.0.jar"
+    },
+    {
+      "version": "3.0.0",
+      "sha256": "043c29282782f490f0197b7ece4e59241751aefee6db1f6b85faa955fd680639",
+      "path": "jars/imagej-legacy-3.0.0.jar"
+    },
+    {
+      "version": "0.8.2",
+      "sha256": "e13327c7c64310ce01fee612ffe1ae144e10729adcce570614aff67b124f2f8e",
+      "path": "jars/imagej-mesh-0.8.2.jar"
+    },
+    {
+      "version": "0.1.2",
+      "sha256": "76155f15394127a4ccf0043552de1176d5bac217b5ff606adcee93abab944ae7",
+      "path": "jars/imagej-mesh-io-0.1.2.jar"
+    },
+    {
+      "version": "0.7.1",
+      "sha256": "7757011a794146f55cea5e6ea601d54018252dd0f22dee590af103a0c0c36bd4",
+      "path": "jars/imagej-notebook-0.7.1.jar"
+    },
+    {
+      "version": "0.1.4",
+      "sha256": "afde7783f8fd9ea07b56b08ba08f72df88621f1a87c42095f2407e4b15e4e969",
+      "path": "jars/imagej-opencv-0.1.4.jar"
+    },
+    {
+      "version": "2.2.0",
+      "sha256": "3f98a7a7defc127715829936bcf3fc898ddc68530795588cfe360546991e5b13",
+      "path": "jars/imagej-ops-2.2.0.jar"
+    },
+    {
+      "version": "0.1.1",
+      "sha256": "09e2426828b20e752db29057f1748f97aa6059b05020be336e973fda78a1a649",
+      "path": "jars/imagej-plugins-batch-0.1.1.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "6434c82054800cd529be1c12b145910fdf7044ff48ebfa0a89f96e3b59b02fe0",
+      "path": "jars/imagej-plugins-commands-1.0.0.jar"
+    },
+    {
+      "version": "0.3.1",
+      "sha256": "249569e354b19393301d00b1386f0dc2235bdf30f841ff00b85ca4f3dd195487",
+      "path": "jars/imagej-plugins-tools-0.3.1.jar"
+    },
+    {
+      "version": "0.3.2",
+      "sha256": "10e1c503d8b535dae1694a006ddfd40a50800684a87cd075e34416a14462d213",
+      "path": "jars/imagej-plugins-uploader-ssh-0.3.2.jar"
+    },
+    {
+      "version": "0.3.3",
+      "sha256": "a3df9811689794eaccf6f2c8015691b33b27f0363b2c194733d3143c93e1d61c",
+      "path": "jars/imagej-plugins-uploader-webdav-0.3.3.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "310bdc535d2c5d114dc5dd30068fb28462f92acffdae6539482430364dc8245a",
+      "path": "jars/imagej-scripting-1.0.0.jar"
+    },
+    {
+      "version": "0.3.1",
+      "sha256": "0bbce867265e91d59a9a0bac6dcb41f40c96b09e9e8e8eb6c6f27454eb1cf682",
+      "path": "jars/imagej-ui-awt-0.3.1.jar"
+    },
+    {
+      "version": "1.2.2",
+      "sha256": "5833e4e2f831c451538fa321c3ea058b4153eae1b8645ddd518c575d515c9225",
+      "path": "jars/imagej-ui-swing-1.2.2.jar"
+    },
+    {
+      "version": "2.0.3",
+      "sha256": "21bb17cfd4d45a941cec294d3739000a0ee12bc6859486367817fa23bd38ceb6",
+      "path": "jars/imagej-updater-2.0.3.jar"
+    },
+    {
+      "version": "8.0.0",
+      "sha256": "e48e487a307f4ca798d33ef6f413bafd2fb2357147e88d39c9ad4cda79e84f80",
+      "path": "jars/imglib2-8.0.0.jar"
+    },
+    {
+      "version": "0.18.3",
+      "sha256": "ecfcd3fed8ba8783995378491c2bebb58288e86c87d8c91e3c1ed8956a0351fa",
+      "path": "jars/imglib2-algorithm-0.18.3.jar"
+    },
+    {
+      "version": "0.2.1",
+      "sha256": "42aa56c680d9f579b781dbba4a9175118ca255cf7abf558acf74c6366f22d672",
+      "path": "jars/imglib2-algorithm-fft-0.2.1.jar"
+    },
+    {
+      "version": "0.3.1",
+      "sha256": "ceefc9c31fb41d71e121261703867106215175580c3a45190d7d3258de96a27a",
+      "path": "jars/imglib2-algorithm-gpl-0.3.1.jar"
+    },
+    {
+      "version": "0.5.0",
+      "sha256": "b6c5f91bd271214dfe7e9ce8993bf95c7559dfd8d8b6c4daa445c78276c530fa",
+      "path": "jars/imglib2-appose-0.5.0-ctr.jar"
+    },
+    {
+      "version": "1.0.0-beta-20",
+      "sha256": "81e27d849b77690bf7a0394c70c38f1aa0cea02ff8b89672d1cafc4dfa1c6487",
+      "path": "jars/imglib2-cache-1.0.0-beta-20.jar"
+    },
+    {
+      "version": "2.0.3",
+      "sha256": "80ba903bbc58ce6a428fc96f0146276483266be465fe33d4550fc093b4db684f",
+      "path": "jars/imglib2-ij-2.0.3.jar"
+    },
+    {
+      "version": "0.15.2",
+      "sha256": "c781cb2af47475ad1ba4e4cbe73c87b51305e121ae98f4ccc74390b0f5ef6c95",
+      "path": "jars/imglib2-label-multisets-0.15.2.jar"
+    },
+    {
+      "version": "1.1.0",
+      "sha256": "142670924959a088ae7455ef4d4c1d7d0902d4474bcc23452a66b3e7f131f015",
+      "path": "jars/imglib2-mesh-1.1.0.jar"
+    },
+    {
+      "version": "4.0.5",
+      "sha256": "c0395feade4e05f69f4dfca97b4671a48cff8993bd657680dca8cd71cf6fc1ad",
+      "path": "jars/imglib2-realtransform-4.0.5.jar"
+    },
+    {
+      "version": "0.15.2",
+      "sha256": "3cccfa047c049eeb7170ef621926b320b1f57208a586cb3f9867d30ac05ef81f",
+      "path": "jars/imglib2-roi-0.15.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f64f3f2727e64dbbbee20a1bd949e81aa517a8e342d0e77b3267351dda20fa8a",
+      "path": "jars/invokebinder-1.10.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0d127b205a1fce0abc2a3757a041748651bc66c15cf4c059bac5833b27d471a5",
+      "path": "jars/ion-java-1.0.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "27d85fc134c9271d5c79d3300fc4669668f017e72409727c428f54f2417f04cd",
+      "path": "jars/istack-commons-runtime-3.0.12.jar"
+    },
+    {
+      "version": "5.5.13.4",
+      "sha256": "6504ed81b34d1b4913d6cf16964b131cd8b10f54fc6c18390bb6dc5f64ea5079",
+      "path": "jars/itextpdf-5.5.13.4.jar"
+    },
+    {
+      "version": "2.5.2",
+      "sha256": "98428d545ea63cd9a0aaf255caf42cb8cb64fe430dbb5e709aed536d4daeed04",
+      "path": "jars/ivy-2.5.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
+      "path": "jars/j2objc-annotations-3.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "53055934810716391f87fe5c0c9c73b9d5633baf3304a44a138d449a58908262",
+      "path": "jars/j3dcore-1.6.0-scijava-2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "95ccfcea340debcbd0e519dd65d556e36aba2e97cf8474c83fd2b1d03324a8f1",
+      "path": "jars/j3dutils-1.6.0-scijava-2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "6fb689223f230f387574a5939c3b9a471b606f23053d2745a632b3c169b3a727",
+      "path": "jars/jackrabbit-webdav-2.21.22.jar"
+    },
+    {
+      "version": "2.19.2",
+      "sha256": "e516743a316dcf83c572ffc9cb6e8c5e8c134880c8c5155b02f7b34e9c5dc3cf",
+      "path": "jars/jackson-annotations-2.19.2.jar"
+    },
+    {
+      "version": "2.19.2",
+      "sha256": "aa77eaf29293a868c47372194f7c5287d77d9370b04ea25d3fffc1e4904b5880",
+      "path": "jars/jackson-core-2.19.2.jar"
+    },
+    {
+      "version": "2.19.2",
+      "sha256": "0a1bd4e9b0d670e632d40ee8c625ad376233502f03c2f5889baea95d025b47a7",
+      "path": "jars/jackson-databind-2.19.2.jar"
+    },
+    {
+      "version": "2.18.0",
+      "sha256": "f015cdf06d22fa6c06bbcb2f79047bc260f586d6ade01dae1c619f4bb76fad21",
+      "path": "jars/jackson-dataformat-cbor-2.18.0.jar"
+    },
+    {
+      "version": "2.19.2",
+      "sha256": "74ec2f9c4404a7b8fc1e236d94be8e4ed8aaba93623153a57595cc081c1a9ec1",
+      "path": "jars/jackson-dataformat-toml-2.19.2.jar"
+    },
+    {
+      "version": "2.18.3",
+      "sha256": "0181c2e9f3d3ce8e03fd1ce240d202d129b2e53a3fed1aed2b69be4f29b1fb51",
+      "path": "jars/jackson-dataformat-xml-2.18.3.jar"
+    },
+    {
+      "version": "2.19.2",
+      "sha256": "80a213e7d998244922ab7bcf0938ea03eb7868e88e2d05a8407c6228c885a37e",
+      "path": "jars/jackson-dataformat-yaml-2.19.2.jar"
+    },
+    {
+      "version": "2.18.3",
+      "sha256": "2e1df2feb93683d379969ceaf78b76a0ac115c67d04671958fddf4eed6e6401d",
+      "path": "jars/jackson-datatype-jsr310-2.18.3.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e436726a7dfc5cded20fb6a4dcfdffc7274f2816489a200fa33323727a7be3b6",
+      "path": "jars/jackson-jq-1.0.0-preview.20191208.jar"
+    },
+    {
+      "version": "1.1.3",
+      "sha256": "6d7824d972c0b6e10daa95f430f917d2256954535e62def9d287e79bf7824200",
+      "path": "jars/jai-codec-1.1.3.jar"
+    },
+    {
+      "version": "1.1.3",
+      "sha256": "8b696cf067533545f44c2f68339e24ab1a2669153ed2081aa5be8749f4d592bf",
+      "path": "jars/jai-core-1.1.3.jar"
+    },
+    {
+      "version": "1.2.2",
+      "sha256": "a187a939103aef5849a7af84bd7e27be2d120c410af291437375ffe061f4f09d",
+      "path": "jars/jakarta.activation-api-1.2.2.jar"
+    },
+    {
+      "version": "2.3.3",
+      "sha256": "c04539f472e9a6dd0c7685ea82d677282269ab8e7baca2e14500e381e0c6cec5",
+      "path": "jars/jakarta.xml.bind-api-2.3.3.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c7325ee29be1aac1287ddac690f73671f1cd911ca9eca7c619990e86310556fd",
+      "path": "jars/jama-1.0.3.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b6b27727d80f563950b20b3b6b5062ae7ce78a1b61a0f3113f42164ce0b31d5f",
+      "path": "jars/java-cup-11b-20160615.jar"
+    },
+    {
+      "version": "",
+      "sha256": "3061a3a8178da337314aa05f0e03adfab6db10b53e826366cb5a3d6ecf41418a",
+      "path": "jars/java-sizeof-0.0.5.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a73bdac94fef81091a8b0b972f9a3d222ae27ed96dc988b09fb2dba7e1c32662",
+      "path": "jars/java3d-core-1.7.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e50203e77f7832310a917bbdab018a81bc74096cb330575f9abfeb20f0e135c1",
+      "path": "jars/java3d-utils-1.7.2.jar"
+    },
+    {
+      "version": "1.5.10",
+      "sha256": "7783dd969b51d9bbec02d1711ad5830785da88aad61f18eda93b7937d949dff1",
+      "path": "jars/javacpp-1.5.10.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9a12c46e92d617785fc296251754ae4b406494110d44cbc2a0a018cabe189c5c",
+      "path": "jars/javafx-base-23.0.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c83957342e7d3bc858ace6219a091e324fbde29f48f47a785ba313685c17f0e4",
+      "path": "jars/javafx-controls-23.0.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "3fb45f728e30a64202c08e72da2e2718659f8712b42eee601e658740482a897e",
+      "path": "jars/javafx-graphics-23.0.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "ae41210fe09b7e6e775273dd7440680d370a7f1bed2e58e2e2010b7445fb6fc1",
+      "path": "jars/javafx-media-23.0.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "bffff8ab8eb8b76a0c38a7b00c16be05492aae2358cdc2d5d45d4f2104a7fa9f",
+      "path": "jars/javaGeom-0.11.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "eba37290994b5e4868f3af98ff113f6244a6b099385d9ad46881307d3cb01aaf",
+      "path": "jars/javassist-3.30.2-GA.jar"
+    },
+    {
+      "version": "3.1.0",
+      "sha256": "af456b2dd41c4e82cf54f3e743bc678973d9fe35bd4d3071fa05c7e5333b8482",
+      "path": "jars/javax.servlet-api-3.1.0.jar"
+    },
+    {
+      "version": "2.3.5",
+      "sha256": "4a25453756d08be89c6537cc26fea237677ab99eea857ce1bcb84346715cfae4",
+      "path": "jars/jaxb-runtime-2.3.5.jar"
+    },
+    {
+      "version": "",
+      "sha256": "dc2a694beab39f17283c0d2efa5277f67b3a2ccb0c96ed6ae5a0f4b820802aa5",
+      "path": "jars/jblosc-1.0.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "eecc85ec16abf300dccbdd72245c2bcb8bb471a516673bac9d512734d217704f",
+      "path": "jars/jclipboardhelper-0.1.0.jar"
+    },
+    {
+      "version": "1.0.7",
+      "sha256": "ef11e1741a65160c5619cd2c3c79c40ee0affda847062f012616034b9d10e719",
+      "path": "jars/jcodings-1.0.63.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a7313fcfde070930e40ec79edf3c5948cf34e4f0d25cb3a09f9963d8bdd84113",
+      "path": "jars/jcommander-1.48.jar"
+    },
+    {
+      "version": "",
+      "sha256": "13e2596044935f76694cce65a22d1df908907ddcba0da2b49ff030930262d417",
+      "path": "jars/jcommon-1.0.24.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e2b8f768f0ee996083d01d192bf6f239122d7e2e8c2c44f0d15dcd13a53474d5",
+      "path": "jars/jdatepicker-1.3.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0b20f45e3a0fd8f0d12cdc5316b06776e902b1365db00118876f9175c60f302c",
+      "path": "jars/jdom2-2.0.6.1.jar"
+    },
+    {
+      "version": "2.4.2",
+      "sha256": "8c0fc6ec8645cb2bf9351cf76be17674dadf57579cd20da31df145bbbe63457c",
+      "path": "jars/jep-2.4.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a38dd049951a27f7a423389fecf0195a5bd414f418e90f5ac9992652c22a5b8e",
+      "path": "jars/jffi-1.3.13-native.jar"
+    },
+    {
+      "version": "",
+      "sha256": "78df5fb05d7e2541b867bedc538b18840245a601bb2160fa26824bb67ed93878",
+      "path": "jars/jffi-1.3.13.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9b4c0b75e9e0d1f2f64d3ec241b628afe8635fc5e2e578fa4a247ebcbe2695a5",
+      "path": "jars/jfilechooser-bookmarks-0.1.6.jar"
+    },
+    {
+      "version": "",
+      "sha256": "be7ae6310ca005ac98eceb74fa514af88cad098c808845786f762ca08a5b4bb3",
+      "path": "jars/jfreechart-1.5.6.jar"
+    },
+    {
+      "version": "",
+      "sha256": "2c02ebf810ed164a3e51c1bfd2705827aeb6816d71ce3ed54f21bb0ba60d2305",
+      "path": "jars/jfreesvg-3.4.4.jar"
+    },
+    {
+      "version": "1.7.0 2013-11-13 09:46:30",
+      "sha256": "a17480c628e17dbe5fc1f5d866fa5db038a8b52359072c6076debeb07eef8bc9",
+      "path": "jars/jgoodies-common-1.7.0.jar"
+    },
+    {
+      "version": "1.7.2 2013-11-13 09:48:14",
+      "sha256": "8b45de231624622f1889c18167f2a67c3ad793daa169cac38c817a91a5f45ce4",
+      "path": "jars/jgoodies-forms-1.7.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "dfa596e9f0d0838f1b5e81dd0cd60e3a76c2c290ac25a0a029ffde58cf5e4c14",
+      "path": "jars/jgrapht-core-1.5.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "8030369bdcaf8f46545c317ae84cd2bc832da54fdb615e48b0a8862280882a82",
+      "path": "jars/jgraphx-4.2.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0c20636d3388ebaa3c941f6a2c867fc0420ebbc2a5768c14f008f87069e6cecc",
+      "path": "jars/jhdf5-19.04.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "49a9898da3758659388f1333c53ccadb6fbd142a7d18aa7b1a33577090684279",
+      "path": "jars/jheaps-0.14.jar"
+    },
+    {
+      "version": "",
+      "sha256": "89656586326e5cb7930044f26d502cd8e5a2c226267c62dbd565f6625fa7c00b",
+      "path": "jars/jhotdraw-7.6.0.jar"
+    },
+    {
+      "version": "3.0.4",
+      "sha256": "929058aaf12151f563a25470f1bb218c736ee994ec676bb298746e10b91b3930",
+      "path": "jars/jitk-tps-3.0.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "97d1acaac82409be42e622d7a54d3ae9d08517e8aefdea3d2ba9791150c2f02d",
+      "path": "jars/jline-2.14.6.jar"
+    },
+    {
+      "version": "",
+      "sha256": "cd1eba2f366b695cb39294538433a946bb9c662685ed4f134c78b5ba0cacca74",
+      "path": "jars/jline-native-3.30.5.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e023c683023c7e5692530364fde63d20c4597cf5ef7dcd7c6f6541e5aeb81c16",
+      "path": "jars/jline-reader-3.30.5.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4e871b40d2ce03bbb1f8713d6a3a268bf66c82164529756e8223f0e311a8ed96",
+      "path": "jars/jline-terminal-3.30.5.jar"
+    },
+    {
+      "version": "",
+      "sha256": "60e8720d7fc866fa51f01256771a6daae79cd622e097f838caec1e2dbce3cf31",
+      "path": "jars/jline-terminal-jna-3.30.5.jar"
+    },
+    {
+      "version": "5.14.0 (b0)",
+      "sha256": "34ed1e1f27fa896bca50dbc4e99cf3732967cec387a7a0d5e3486c09673fe8c6",
+      "path": "jars/jna-5.14.0.jar"
+    },
+    {
+      "version": "5.14.0 (b0)",
+      "sha256": "ae4caceb3840730c2537f9b7fb55a01baba580286b4122951488bcee558c2449",
+      "path": "jars/jna-platform-5.14.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "53ae5ea7fa5c284e8279aa348e7b9de4548b0cae10bfd058fa217c791875e4cf",
+      "path": "jars/jnr-a64asm-1.0.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9a5b8cf9798d9d0331b8d8966c5235a22c4307676e35803a24659e6d76096f78",
+      "path": "jars/jnr-constants-0.10.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "675001ce11e8cfc8859d4dd72bc8de88d09d097989f6352dbbd08c0d55f23df0",
+      "path": "jars/jnr-enxio-0.16.jar"
+    },
+    {
+      "version": "",
+      "sha256": "37b494600b956a7932e799d4a7284bbf1ad0b0b23b4df62d0c01f55f1d3ee681",
+      "path": "jars/jnr-ffi-2.2.17.jar"
+    },
+    {
+      "version": "",
+      "sha256": "24f54abd859979b6caabf4918b022c57fc0d3247def4bfe68e5a30172409fc3c",
+      "path": "jars/jnr-netdb-1.2.0.jar"
+    },
+    {
+      "version": "0.5",
+      "sha256": "e4f28d47be66a8710950425c037318442af2b8021708de0b7871ff65fab8cd86",
+      "path": "jars/jnr-posix-3.1.20.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9faf96cb7291af5caffdd51bc84daa91fbf68056c7bd9dec3a1010bd316fea3b",
+      "path": "jars/jnr-unixsocket-0.17.jar"
+    },
+    {
+      "version": "",
+      "sha256": "39f3675b910e6e9b93825f8284bec9f4ad3044cd20a6f7c8ff9e2f8695ebf21e",
+      "path": "jars/jnr-x86asm-1.0.2.jar"
+    },
+    {
+      "version": "2.14.0",
+      "sha256": "1e2da6f9eb65f20a25d9a3186831ed2b3fb14f7a48e1ef8206135ee58cb143d3",
+      "path": "jars/joda-time-2.14.0.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "34c919bc6073c2d9e73cbe7558c4e9de6b5c58146f3658e2bcc5f23ec3fccc9f",
+      "path": "jars/jogl-all-2.6.0.jar"
+    },
+    {
+      "version": "1.10.8",
+      "sha256": "bf19510145178df82cd3bd37edd514c13f411531ec5545299fd3abcbc98fe7c2",
+      "path": "jars/joml-1.10.8.jar"
+    },
+    {
+      "version": "2.2.6",
+      "sha256": "fb33f60ab43e38653317bbf41a1fec89cbee270c48e53b0b56d1165c00de0e07",
+      "path": "jars/joni-2.2.6.jar"
+    },
+    {
+      "version": "",
+      "sha256": "fa3e70497f8b1c8d439843b79b7ccf62800d4f72a2e53cb954c6c342f8fc335b",
+      "path": "jars/jpedalSTD-2.80b11.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c62398ff7279dbab239127185316cbf654546dc3e025dc35257a02303dc23e51",
+      "path": "jars/jply-0.2.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0ee45099644690809fad8031942cb06e0455260187be2d27581634f8c72882b9",
+      "path": "jars/jruby-core-9.1.17.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "efb56bc918fc426b98086e8b0a25015c61858dd2ad9b066c24921c6cb60cf63e",
+      "path": "jars/jruby-stdlib-9.4.12.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "d492b15a6d2ea3f1cc39c422c953c40c12289073dbe8360d98c0f6f9ec74fc44",
+      "path": "jars/jsch-0.1.55.jar"
+    },
+    {
+      "version": "",
+      "sha256": "3ea61b2a06e31edf1c91134fe9106b0ebb16628be169f3db75bc7a2b06b45796",
+      "path": "jars/json-20250517.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4e69696892b88b41c55d49ab2fdcc21eead92bf54acc588c0050596c3b75199c",
+      "path": "jars/json-simple-1.1.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "785d3454f45893cd0356f07c7d2a9819d6678d71768bd1a758543a906db13869",
+      "path": "jars/json-utils-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "bdd2f2b281dae829915fbd1802c09269f7f5add5a886242eaa0d1ae362d329cc",
+      "path": "jars/jsoup-1.7.2.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+      "path": "jars/jspecify-1.0.0.jar"
+    },
+    {
+      "version": "1.7.0",
+      "sha256": "4d4e74532e81bc6a54e4cbda865999f4ab29885e850f0b835ea374800b84d0b2",
+      "path": "jars/jsr166y-1.7.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+      "path": "jars/jsr305-3.0.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "deaeb28fcb0df7e4401afdcf445254c77167ab0488d0c3e0de67266bddd22640",
+      "path": "jars/jtransforms-2.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f5dca2c6a8e313a467a67c8131ad709f550799698cdd33bec26f32979a209550",
+      "path": "jars/jung-api-2.0.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9426fe626020aae1391a03a8976e6db670e523a8c2e971b3855fae523a7bc2bf",
+      "path": "jars/jung-graph-impl-2.0.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0662cfe9600c24cbef591e17f0bfbbbebbae8b0e8d83098735454a999166410f",
+      "path": "jars/JWlz-1.4.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c5677ff87125def275cc996c982682a917dbef5a3bf0aa614a2081c68769a346",
+      "path": "jars/jxrlib-all-0.2.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c59a72c5d9b25a8630a6b476ede342988ea296731ba2e86ec3115106c649e6b9",
+      "path": "jars/jython-slim-2.7.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "89b1360f407381bf61fde411019d8cbd009ebb10cff715f3669017a031027560",
+      "path": "jars/jzlib-1.1.3.jar"
+    },
+    {
+      "version": "2.0.0",
+      "sha256": "735492fc23f35b1db30b40bfc8c895b9002eec780824d5d35ab872f74265f644",
+      "path": "jars/Kappa-2.0.0.jar"
+    },
+    {
+      "version": "1.9.22-release-704",
+      "sha256": "6abe146c27864138b874ccccfe5f534e3eb923c99a1b7b5d45494ee5694f3e0a",
+      "path": "jars/kotlin-stdlib-1.9.22.jar"
+    },
+    {
+      "version": "1.8.22-release-407(1.8.22)",
+      "sha256": "d0c2365e2437ef70f34586d50f055743f79716bcfe65e4bc7239cdd2669ef7c5",
+      "path": "jars/kotlin-stdlib-common-1.8.22.jar"
+    },
+    {
+      "version": "1.9.22-release-704",
+      "sha256": "f91f24cfad3a756688a35129e5f335480d0eb408f1568a17f707c289f8769bdd",
+      "path": "jars/kotlin-stdlib-jdk7-1.9.22.jar"
+    },
+    {
+      "version": "1.9.22-release-704",
+      "sha256": "47046c3edc32fe0db1a36bfe3d3822958bb5be4411c5ba80f3ae895a3ec27291",
+      "path": "jars/kotlin-stdlib-jdk8-1.9.22.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4e8b1d2f4977187af8a51a957329722dc1cdc56a7c94fbb5a791e82897629cff",
+      "path": "jars/kryo-5.6.2.jar"
+    },
+    {
+      "version": "3.0.2",
+      "sha256": "e91df9605fadd5d0dead96aeb193001533de7b0966f76f98feac99e4d1e71219",
+      "path": "jars/KymographBuilder-3.0.2.jar"
+    },
+    {
+      "version": "0.1.18",
+      "sha256": "7a8bd1f6a270d6ea8f4675167d76abf8eeabd54d680aec38cffd5327da868252",
+      "path": "jars/labkit-pixel-classification-0.1.18.jar"
+    },
+    {
+      "version": "0.4.0",
+      "sha256": "5d3b774e9f2b94432131bd10887b5e1e307fa8013bf683ee02c88abc57e27127",
+      "path": "jars/labkit-ui-0.4.0.jar"
+    },
+    {
+      "version": "3.3.0",
+      "sha256": "939c332d88e11b9d8364a6dbdd791de26a467e70e01ffd5f420f4909e76f7608",
+      "path": "jars/languagesupport-3.3.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f01804debd3c87820daefcea3d6f33d660b331ab1793061966e2da45d0d6c33e",
+      "path": "jars/lapack-0.8.jar"
+    },
+    {
+      "version": "1.1.11",
+      "sha256": "fe01ae0a24a7f69922e246880830421037c49875ffc4797eeadbaccf5b417f7b",
+      "path": "jars/legacy-imglib1-1.1.11.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "68e4f1150a5704cb2a720ef36a6766da1c2e8fb793c391e41259f59b6c318fd1",
+      "path": "jars/linux-arm64/gluegen-rt-2.6.0-natives-linux-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "795cf65dd7ad05fac9e7b3812fb212b9acb8f791d7a94c8893ecd828d29c1f2b",
+      "path": "jars/linux-arm64/javafx-base-23.0.2-linux-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "5a8bbe316abad3bde0173ba0a7ca5a72d9117786696c21e8809bf958cad48238",
+      "path": "jars/linux-arm64/javafx-controls-23.0.2-linux-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "096999c7353bcd777feb0a36ecfad383d6ba4b7ff7bad17fe8597d420ca0abb3",
+      "path": "jars/linux-arm64/javafx-fxml-23.0.2-linux-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b379010b2933a57a3a277f87111dfffa99af37a43250029916dc8d331599ae96",
+      "path": "jars/linux-arm64/javafx-graphics-23.0.2-linux-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "7dc01f692c66c68e005e8ca0e37e0581df5db2abb3c7f0bab041b13bf3e69bf6",
+      "path": "jars/linux-arm64/javafx-media-23.0.2-linux-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "6eafc71a8db3bd7ca4cbae25dc69cd34fa8e91208ed4681f89d7585eed5e4bdc",
+      "path": "jars/linux-arm64/javafx-swing-23.0.2-linux-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "5546532623239a4cd5a5f45053f78caf19fa3922055e14b77f3f72ddf0899309",
+      "path": "jars/linux-arm64/javafx-web-23.0.2-linux-aarch64.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "c4887a831abf07eebc2128f7ba9879d8a0a7975371fe6bdc463669ec71cd124b",
+      "path": "jars/linux-arm64/jogl-all-2.6.0-natives-linux-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "85411748d62d26cba51c14d74cb09221e9d513692fb18f462013f098456cefa3",
+      "path": "jars/linux-arm64/openblas-0.3.26-1.5.10-linux-arm64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "7c984f622650a69ced1e970fdc2bc5375e52ee18ec19d39f3b927409d85e7ea4",
+      "path": "jars/linux-arm64/opencv-4.9.0-1.5.10-linux-arm64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "fba80d4007014f8879766e969172b85a5adad9eba217a2b360f416fce275d379",
+      "path": "jars/linux64/ffmpeg-6.1.1-1.5.10-linux-x86_64.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "358d7080c7f42bd1428f381058b9e441e3dfb0dbb19e1fb732c215596a1ca0b6",
+      "path": "jars/linux64/flimlib-2.1.1-natives-linux_64.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "d500a38dedcbd6dfa89c5ae943a22d1051b1dbf1502f8544337bbe57d118f2c5",
+      "path": "jars/linux64/gluegen-rt-2.6.0-natives-linux-amd64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "93cf67fe6f0e2c0b6f6b3134aa218b576b144cb5e114d210651b2594a9d15640",
+      "path": "jars/linux64/javafx-base-23.0.2-linux.jar"
+    },
+    {
+      "version": "",
+      "sha256": "2c10d1e7e9354e1cd573bde2e47a16c72cfb8e86604830ac29cd2b65523fd1ec",
+      "path": "jars/linux64/javafx-controls-23.0.2-linux.jar"
+    },
+    {
+      "version": "",
+      "sha256": "cf467394213bdc7669cb17e67ab4f5a16586ba3275d4488b9c0fb5056b496e90",
+      "path": "jars/linux64/javafx-fxml-23.0.2-linux.jar"
+    },
+    {
+      "version": "",
+      "sha256": "809376faff637c5bbbacbdff710e2e1f9d523c1e344020124a2735aca04daa28",
+      "path": "jars/linux64/javafx-graphics-23.0.2-linux.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b842a02e08221793615bac8bc3bfeb1be5e079474fbf6e815b45571fdf0c4a34",
+      "path": "jars/linux64/javafx-media-23.0.2-linux.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c55286b39f996e53390920a9839293c74eb360650ed38bbe6ecc7fb74ea5160c",
+      "path": "jars/linux64/javafx-swing-23.0.2-linux.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c06f091ee6413efe1deb707f0487c99a254661ded162dc13a96b3f36ef578605",
+      "path": "jars/linux64/javafx-web-23.0.2-linux.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "3d0ed2674059fc207166ce1351de8d30e0b6102af12ca8b84fbf1bc3f246038a",
+      "path": "jars/linux64/jogl-all-2.6.0-natives-linux-amd64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "7a8eb64c8a0ae43de9c0742b861e1ec31575bd4b0e4108014d4261b45353a34c",
+      "path": "jars/linux64/openblas-0.3.26-1.5.10-linux-x86_64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4059a3f74fab828f9c513f14d28ac5a0ad542353d972f9c1e03c33b34bf51970",
+      "path": "jars/linux64/opencv-4.9.0-1.5.10-linux-x86_64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+      "path": "jars/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+    },
+    {
+      "version": "1.3.16",
+      "sha256": "3f63cbc593b91670f75890ab256aa47c123a9b125185939a272c720ca1417c2c",
+      "path": "jars/logback-classic-1.3.16.jar"
+    },
+    {
+      "version": "1.3.16",
+      "sha256": "f153c7d582ad19219c906dd728df335232790663f5b3d2db187ac83d9e5a3b8b",
+      "path": "jars/logback-core-1.3.16.jar"
+    },
+    {
+      "version": "",
+      "sha256": "fbecf1b00eeba64806c23f99a9e4a00c2946a3220978bd14a716104f1f9afaad",
+      "path": "jars/lz4-java-1.9-inv.jar"
+    },
+    {
+      "version": "",
+      "sha256": "386dac8a99af483c1044bca2d46d4159f4289cb28e045138d6007e432e32c97f",
+      "path": "jars/macos-arm64/ffmpeg-6.1.1-1.5.10-macosx-arm64.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "b68de9ef772694ae1ea0aaf2213e878c3bea3eb67d06660ecc515d0f83713931",
+      "path": "jars/macos-arm64/flimlib-2.1.1-natives-osx_arm64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "1e0b22c5a79239df71f7658379d896acc6f37411ce78d1235d6c3839defdfbeb",
+      "path": "jars/macos-arm64/javafx-base-23.0.2-mac-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "39d923ab76f456784f189ff022a5437994726c79f40680540060a16cb259631f",
+      "path": "jars/macos-arm64/javafx-controls-23.0.2-mac-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "7f3c4c8e18dffa10aad345b931cf69e3d009a761c4beecf3aa9fbf4d6bb3dd88",
+      "path": "jars/macos-arm64/javafx-fxml-23.0.2-mac-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "774f9d4980980730573e5b56f335203507522b7961953d8ed9a7a32b064c201e",
+      "path": "jars/macos-arm64/javafx-graphics-23.0.2-mac-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "3f7499c1551d873cadaa94e7f4445bbe71ca4326d7578d8aeea9ceccb395b1de",
+      "path": "jars/macos-arm64/javafx-media-23.0.2-mac-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "660c433d078bcf86b3f08110558c6e727529ef666e82f87802673a2ef9c5aee1",
+      "path": "jars/macos-arm64/javafx-swing-23.0.2-mac-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e837a157aa0cb6874818f09d9dbb32faa7affd03c247c537f9340c26e419325a",
+      "path": "jars/macos-arm64/javafx-web-23.0.2-mac-aarch64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e7f4e89ba4dbb63bfe0de99056f1da730028842abd31671abae29c00f2c010d5",
+      "path": "jars/macos-arm64/openblas-0.3.26-1.5.10-macosx-arm64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "879b1b3e88e2e0836602a5aab5cf4973cf6c739af3db4dbda2022ad2ec40bf74",
+      "path": "jars/macos-arm64/opencv-4.9.0-1.5.10-macosx-arm64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b42dc1199956d8754ae961842b568850fdb2b6764303a5a0d166cbee80d5787b",
+      "path": "jars/macos64/ffmpeg-6.1.1-1.5.10-macosx-x86_64.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "51ba17f708294b7e8365fc23e698d77e7429dc43caf775df431b48b787f3c663",
+      "path": "jars/macos64/flimlib-2.1.1-natives-osx_64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a1296803c18445df196cca1a54608a99f5a85f5d69971e6d55cb891f67932ee8",
+      "path": "jars/macos64/javafx-base-23.0.2-mac.jar"
+    },
+    {
+      "version": "",
+      "sha256": "48d3bc4c260cc59f34dbd589df347d002416ac6835b2d5dda6d8453924de645e",
+      "path": "jars/macos64/javafx-controls-23.0.2-mac.jar"
+    },
+    {
+      "version": "",
+      "sha256": "301a348ac9fd55f0e9cd4a624a9bb75c6b045fa00ab0d375c5b17d0db98ce754",
+      "path": "jars/macos64/javafx-fxml-23.0.2-mac.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b7e1185342dc9a32df7a5ebe9bdee3f4172b619653eb744a3271f64faa1202dc",
+      "path": "jars/macos64/javafx-graphics-23.0.2-mac.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b76e2a3b1f09b05ed1b1841e31aa8a7c77d7a5a3a9b835aae8dc1e9349e354b5",
+      "path": "jars/macos64/javafx-media-23.0.2-mac.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f6f510dcd080addbeb7e294b80d05b45341001f36df032204285d00ec5845fba",
+      "path": "jars/macos64/javafx-swing-23.0.2-mac.jar"
+    },
+    {
+      "version": "",
+      "sha256": "1458af5b9eda13628bd68fcbdd5bbbb0269cf6c85eb8c54160ab4d2537b8c60d",
+      "path": "jars/macos64/javafx-web-23.0.2-mac.jar"
+    },
+    {
+      "version": "",
+      "sha256": "6b95828cbb7b767fd158b199d4bcc21975c5fd3a1f19c648b1b66c1fa57f9e5c",
+      "path": "jars/macos64/openblas-0.3.26-1.5.10-macosx-x86_64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "6377855669a4727bbf218a2cc5ac0e9c1aab7631058912721484972907550b57",
+      "path": "jars/macos64/opencv-4.9.0-1.5.10-macosx-x86_64.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "e543d5e81bc8b8f63e5dc365ac47da009f82175b2c6eba16a24ce3b2eb031773",
+      "path": "jars/macosx/gluegen-rt-2.6.0-natives-macosx-universal.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "81db6a2b50f3803d4307a8bd7570a4f78c41ae0d44361208d0885a5cdf289dfa",
+      "path": "jars/macosx/jogl-all-2.6.0-natives-macosx-universal.jar"
+    },
+    {
+      "version": "",
+      "sha256": "bf6fc818fd33723fd6ca7125d985b970b046f32d3fbdb13b621c7220c2699987",
+      "path": "jars/markdownj-0.3.0-1.0.2b4.jar"
+    },
+    {
+      "version": "1.4",
+      "sha256": "8603b43b7f6cd3d11785acd9f2d507ab6bdccda5cbd2c316a23979e7822fe64f",
+      "path": "jars/maven-scm-api-1.4.jar"
+    },
+    {
+      "version": "1.4",
+      "sha256": "dfce4e5f3e5273df241f1848eaa7c18d73de766f127d4a6b5727193c4c30d40d",
+      "path": "jars/maven-scm-provider-svn-commons-1.4.jar"
+    },
+    {
+      "version": "1.4",
+      "sha256": "03580d8d7f8c0061bc784aaccdb9460c3dbd8a31c1944453fa30a98e2bd7d36d",
+      "path": "jars/maven-scm-provider-svnexe-1.4.jar"
+    },
+    {
+      "version": "2.19.0",
+      "sha256": "e51bb454ed08ea2bfcc3ad147d088ad1aa73a999e0072563f8ae50021a2fcadb",
+      "path": "jars/metadata-extractor-2.19.0.jar"
+    },
+    {
+      "version": "5.3.10",
+      "sha256": "74070aa42e2144a717f6f9942b62a91858c0af39e0d639de4c4251c5c89cfc1a",
+      "path": "jars/metakit-5.3.10.jar"
+    },
+    {
+      "version": "",
+      "sha256": "71c188bff73e8874e1f594f1e3279495b2ae3fd700812f551b5ca92a6d20d5ea",
+      "path": "jars/methods-0.8.1906.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e6e87369eacb507be9636c5260a75399c1fbd8d96cad8452eeadb2c644e9adcb",
+      "path": "jars/metrics-spi-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "cf3cb12d94b76c2f80c113977d0372d037784002943e566fcdac6b92d076935e",
+      "path": "jars/miglayout-core-5.3.jar"
+    },
+    {
+      "version": "",
+      "sha256": "ae384b680242234170de6b939bebf56effa40dd483477e13cd898104ba1e1de1",
+      "path": "jars/miglayout-swing-5.3.jar"
+    },
+    {
+      "version": "",
+      "sha256": "21c7c16001b2360d42b8332775a5b621b8c66cafbc30f93a988864da8f059841",
+      "path": "jars/mines-jtk-20151125.jar"
+    },
+    {
+      "version": "2.2.3",
+      "sha256": "cf4c81c4a27f5c4c45a8b90c60b45f92bcf2e966e1eeec07088572d4f6245237",
+      "path": "jars/minimaven-2.2.3.jar"
+    },
+    {
+      "version": "5.0.2",
+      "sha256": "5932993ea00702ae8baf0b54f6e068a81005467acf9223611006f75baa143dd1",
+      "path": "jars/minio-5.0.2.jar"
+    },
+    {
+      "version": "1.3.1",
+      "sha256": "5d4d632cfbebfe0a7644501cc303570b691406181bee65e9916b921c767d7c72",
+      "path": "jars/minlog-1.3.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "027520bb2fe031b10bf4760c4d71255089419b6d2bc29addadcfa7155db93767",
+      "path": "jars/modulator-1.0.jar"
+    },
+    {
+      "version": "1.6.6",
+      "sha256": "43605b945958c6e675f3b0ec2090fd3f4e328ba6fffef9aacfc96fc1ebfee3d8",
+      "path": "jars/mpicbg-1.6.6.jar"
+    },
+    {
+      "version": "",
+      "sha256": "27a53db335bc6af524b30f97ec3fb4b6df65e7648d70e752447c7dd9bc4697c8",
+      "path": "jars/mtj-1.0.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c54398f0228054b7fae65227433ae9da87e5b2a96eba824e66a924912d10fc50",
+      "path": "jars/multiverse-core-0.7.0.jar"
+    },
+    {
+      "version": "9.0.11",
+      "sha256": "307bacb3b9d698b73a19f24146eeabf5da8000cabf5ffbe2ea4527df692ad18d",
+      "path": "jars/multiview-reconstruction-9.0.11.jar"
+    },
+    {
+      "version": "0.3.1",
+      "sha256": "ab72a57ef9c52d913412c780978637b7300193a464003d91b6b2677d6b5c50ec",
+      "path": "jars/multiview-simulation-0.3.1.jar"
+    },
+    {
+      "version": "4.0.1",
+      "sha256": "1970555bb1b49d98393d05b76501df9a5728fe0d89b341b08383524bd5d1c2d4",
+      "path": "jars/n5-4.0.1.jar"
+    },
+    {
+      "version": "5.0.1",
+      "sha256": "cafdc4ef4be265c9930f148badf2516931c5dc8c7f308941c0f7a83a6c97e0e1",
+      "path": "jars/n5-aws-s3-5.0.1.jar"
+    },
+    {
+      "version": "2.0.0",
+      "sha256": "7daf5c0e12c5bc4bcfaf1044af487fed443c5fcfdca46705b93fca13b95479b1",
+      "path": "jars/n5-blosc-2.0.0.jar"
+    },
+    {
+      "version": "6.0.1",
+      "sha256": "1cd63aa18b5b2ffbb2be324464c38470e43b2ff9e1bce58f304fbc886cca23a0",
+      "path": "jars/n5-google-cloud-6.0.1.jar"
+    },
+    {
+      "version": "3.0.0",
+      "sha256": "f2fbfdf82126d43ed81878cc1055dc32cfcea4c4196c57a72d726ef3b18a6e02",
+      "path": "jars/n5-hdf5-3.0.0.jar"
+    },
+    {
+      "version": "5.0.0",
+      "sha256": "3ebf9eff2ce6ab762510cc2965314192c079f5a12725a1e394bd222b39f53a84",
+      "path": "jars/n5-ij-5.0.0.jar"
+    },
+    {
+      "version": "8.0.0",
+      "sha256": "bf75322c3fc91bc78ff21cd4f2b2172f080c2075ba55210a0177d9cff26d4a3a",
+      "path": "jars/n5-imglib2-8.0.0.jar"
+    },
+    {
+      "version": "3.0.2",
+      "sha256": "49ce6c9e36ae083d0863df82676bf9b9617db091df78fac826a51c05f4bb206b",
+      "path": "jars/n5-universe-3.0.2.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "f9ff44c24cd1f181f12822d5b9669fe4307ff201d86f1f86cb3eac1d70918f09",
+      "path": "jars/n5-zarr-2.0.1.jar"
+    },
+    {
+      "version": "2.0.0",
+      "sha256": "e3277b6b730fc5c7fefad5d44460cbd4427adb66c5668b6a3f15d7ddcc2990d0",
+      "path": "jars/n5-zstandard-2.0.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4518faa6bf4bd26fccdc4d85e1625dc679381a08d56872d8ad12151dda9cef25",
+      "path": "jars/nailgun-server-0.9.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c7fc8ee4a5ac3a2d8ed9c0369439e457c675631307055704fcb8406bb1bf677b",
+      "path": "jars/nashorn-core-15.6.jar"
+    },
+    {
+      "version": "2.5.0",
+      "sha256": "7ec0dcf847cabdd6487c4724c3cede107a46bdb6585a9dcb63f54c0276b04b40",
+      "path": "jars/native-lib-loader-2.5.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e041719896d27542f396ded1a9c216bf61002bb4d5eeb5a74089e32fa93de95b",
+      "path": "jars/netlib-java-0.9.3-renjin-patched-2.jar"
+    },
+    {
+      "version": "4.1.73.Final",
+      "sha256": "4e0db7b30fc07e2c0560f3cf561512f61f4e9ca14914a8a22966e2f563fdf3f2",
+      "path": "jars/netty-buffer-4.1.73.Final.jar"
+    },
+    {
+      "version": "4.1.73.Final",
+      "sha256": "b4bfca6b2411d3aa691069aa0971122ba091baaa6d26e0c8b060627436a1e04f",
+      "path": "jars/netty-codec-4.1.73.Final.jar"
+    },
+    {
+      "version": "4.1.135.Final",
+      "sha256": "4018529d3d6aecf4044b98c75d9a90c91839ddf49c7aa484c5ac81c90a15da02",
+      "path": "jars/netty-codec-http-4.1.135.Final.jar"
+    },
+    {
+      "version": "4.1.135.Final",
+      "sha256": "aa4e81ab5fa3b7b243eb3e814aa582ab26c073d31b0abffdbb58ee150fa49c16",
+      "path": "jars/netty-codec-http2-4.1.135.Final.jar"
+    },
+    {
+      "version": "4.1.73.Final",
+      "sha256": "1e141f7673269234316778f1ff8934e8c118827896f106e2c3324b9cd099484f",
+      "path": "jars/netty-common-4.1.73.Final.jar"
+    },
+    {
+      "version": "4.1.73.Final",
+      "sha256": "ad376f5a4aaf9da2e483a15c83d3f3a6b2ec5db5579fa0a7e0769be650533d8f",
+      "path": "jars/netty-handler-4.1.73.Final.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e06405d5f6c741bd20881ed6737cecf33e52a577385eaab79031a5c227b4e0f1",
+      "path": "jars/netty-nio-client-2.46.15.jar"
+    },
+    {
+      "version": "4.1.73.Final",
+      "sha256": "e9a2ec622b9d968a564b13c11e647540eb8ce60851049abd0e60795e79b58a0a",
+      "path": "jars/netty-resolver-4.1.73.Final.jar"
+    },
+    {
+      "version": "2.0.46.Final",
+      "sha256": "d3ec888dcc4ac7915bf88b417c5e04fd354f4311032a748a6882df09347eed9a",
+      "path": "jars/netty-tcnative-classes-2.0.46.Final.jar"
+    },
+    {
+      "version": "4.1.73.Final",
+      "sha256": "26e2208b0dcdf7a4d321d18c342fe16835c368c2b4dcf7c3c93891cd8c394499",
+      "path": "jars/netty-transport-4.1.73.Final.jar"
+    },
+    {
+      "version": "4.1.135.Final",
+      "sha256": "9d9537ab9e15164c9f0dc0748884c148814a18d78ac6dfa65cf4b3d06068ce01",
+      "path": "jars/netty-transport-classes-epoll-4.1.135.Final.jar"
+    },
+    {
+      "version": "4.1.135.Final",
+      "sha256": "a7895075f112611d1640a596c2678a28aab92d5681c1c14755b109b8998f995e",
+      "path": "jars/netty-transport-native-unix-common-4.1.135.Final.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a3a40398ee86a602a88cd5d5c702973443ebce48c22630f7aa850e9a9a3b17b8",
+      "path": "jars/object-inspector-0.1.jar"
+    },
+    {
+      "version": "3.4",
+      "sha256": "95488102feaf2e2858adf6b299353677dac6c15294006f8ed1c5556f8e3cd251",
+      "path": "jars/objenesis-3.4.jar"
+    },
+    {
+      "version": "45.1.1",
+      "sha256": "c7f075bae9585283eb6408cfc9fe724edc8013d28772b803dbd7a5a3488665f8",
+      "path": "jars/ojalgo-45.1.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b1050081b14bb7a3a7e55a4d3ef01b5dcfabc453b4573a4fc019767191d5f4e0",
+      "path": "jars/okhttp-4.12.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e1710de2b36b3bbc6e610623db8062a7fbfd0659d7ec83a07a71b63ed1e43337",
+      "path": "jars/okio-3.16.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "c737c035ca675187bf11a67ddb9581954bf0d5ca9f3e048e838b3267cf32b5c3",
+      "path": "jars/okio-jvm-3.16.0.jar"
+    },
+    {
+      "version": "1.1.3",
+      "sha256": "b5211fe1e97ae5535ab6edf625a0a89d4b20c842e4b8b537bd6054280b07cb1c",
+      "path": "jars/ome-codecs-1.1.3.jar"
+    },
+    {
+      "version": "6.2.1",
+      "sha256": "8f0c60b8239baf3cdd28034ade4b216c7d9488e380cc391be057a33506543f0c",
+      "path": "jars/ome-common-6.2.1.jar"
+    },
+    {
+      "version": "0.2.0",
+      "sha256": "65c0e9f1c0209185b3e5dd2c6aea15889324f6b4eae71fe472dbe075903f8b39",
+      "path": "jars/ome-jai-0.2.0.jar"
+    },
+    {
+      "version": "5.3.4",
+      "sha256": "fad80deb3662e23b7a1860ba2d8a84fcf68aff8df9ad371063a7b66c0f27e63b",
+      "path": "jars/ome-mdbtools-5.3.4.jar"
+    },
+    {
+      "version": "5.3.11",
+      "sha256": "d749a4fe140399664de1d3dd762bd990aa8737c73db0f806cf552d35ffde4ecd",
+      "path": "jars/ome-poi-5.3.11.jar"
+    },
+    {
+      "version": "6.5.3",
+      "sha256": "e2da731b8b22d953453fd198b85102a7ceba878e1ef72e5fb3c7ffcdc2364dab",
+      "path": "jars/ome-xml-6.5.3.jar"
+    },
+    {
+      "version": "3.0.0",
+      "sha256": "5c36b9b6f8c357ee4a8d9a481326e6d8e1234c6a56a59bfa8816e8eb2c93e727",
+      "path": "jars/OMEVisual-3.0.0.jar"
+    },
+    {
+      "version": "0.1.4",
+      "sha256": "63e959c5676b8cb246c6450ab29d4fbd8c8e39be3774c056a0465232ad9c4ea3",
+      "path": "jars/op-finder-0.1.4.jar"
+    },
+    {
+      "version": "0.3.26-1.5.10",
+      "sha256": "190ac4de8e3a1769f26ae9a1bfa7b1e63e119bec36563f59d269ebb7d55f7458",
+      "path": "jars/openblas-0.3.26-1.5.10.jar"
+    },
+    {
+      "version": "0.31.1",
+      "sha256": "f1474d47f4b6b001558ad27b952e35eda5cc7146788877fc52938c6eba24b382",
+      "path": "jars/opencensus-api-0.31.1.jar"
+    },
+    {
+      "version": "0.31.1",
+      "sha256": "3ea995b55a4068be22989b70cc29a4d788c2d328d1d50613a7a9afd13fdd2d0a",
+      "path": "jars/opencensus-contrib-http-util-0.31.1.jar"
+    },
+    {
+      "version": "0.2.0",
+      "sha256": "0c192d451e9dd74e98721b27d02f0e2b6bca44b51563b5dabf2e211f7a3ebf13",
+      "path": "jars/opencensus-proto-0.2.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f1c55d80a92c8ecfe3f15fb71785d5b156f3674cb5b9ad55dcfd378ffeed2960",
+      "path": "jars/opencsv-5.12.0.jar"
+    },
+    {
+      "version": "4.9.0-1.5.10",
+      "sha256": "1c02418aaf324aca1b3e882243ff35252bb5c1ab1eb5a1e58ee7f31f359536e1",
+      "path": "jars/opencv-4.9.0-1.5.10.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "d58143928c049233653e6bf1282ff8a767ebdd5e6a82b3f336158c30e40b431d",
+      "path": "jars/opentelemetry-api-1.62.0.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "d6310bebde67d65c1519696728d8604005315ed08ab14071956fc0826fd71815",
+      "path": "jars/opentelemetry-common-1.62.0.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "8ec86c3609222b9b6307bf40154c1f1c288d1f18ada0155409e7797adbdbe517",
+      "path": "jars/opentelemetry-context-1.62.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f7b6baddfbbe57f0e3e1e3cc08eb68bb61c29ef6c17898ce7ce35b1f3029d3e6",
+      "path": "jars/opentelemetry-gcp-resources-1.37.0-alpha.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "99d421ea0e5a1ca8e45cb67f1d5db7f0e8a718dd55eeb86c1323597e1f10aed3",
+      "path": "jars/opentelemetry-sdk-1.62.0.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "bf9d13df9a50e49a5db664ba8ebfad79f73f03219d2ac6f6709d432f6896eba0",
+      "path": "jars/opentelemetry-sdk-common-1.62.0.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "220c22bcf420faae59b7225c789f572eaa22e7af2304d55508aaf2a3efcfecf8",
+      "path": "jars/opentelemetry-sdk-extension-autoconfigure-spi-1.62.0.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "51c94329bc8e335ed79027d29d49c075c11b91b39e48679edf590e784a392406",
+      "path": "jars/opentelemetry-sdk-logs-1.62.0.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "50b057fbf063f6801f623212f4b51b6a3fefc77837314a1316b2f54894c8b5d4",
+      "path": "jars/opentelemetry-sdk-metrics-1.62.0.jar"
+    },
+    {
+      "version": "1.62.0",
+      "sha256": "fb6c0953b229a6da1db813135ae11a621bf9da56b7356c1e93049ed4b088c232",
+      "path": "jars/opentelemetry-sdk-trace-1.62.0.jar"
+    },
+    {
+      "version": "1.29.0-alpha",
+      "sha256": "a95f1aed7e3f64353ec625c6def72a0caaf06b6c53970f578fdd513dafd995fd",
+      "path": "jars/opentelemetry-semconv-1.29.0-alpha.jar"
+    },
+    {
+      "version": "",
+      "sha256": "7e1ac7036b75c9d66e5ae1931ca80724d3b49e93b8639d96ba5844b619984413",
+      "path": "jars/options-1.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "7e0910e7130aa21b6b437abc50adcfb4e2ff74e49e013133c7443f7e4471b435",
+      "path": "jars/org.renjin.utils-0.8.1906.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "c50f73d30ea7b4b1bd991fb23c8096b2bb551c997b35c585300bf2423d06b3f1",
+      "path": "jars/pal-optimization-2.0.1.jar"
+    },
+    {
+      "version": "3.1.0",
+      "sha256": "7943c91a1e62918ea47d0a08f6b5989a8b388e019216441002236528f769c72a",
+      "path": "jars/parsington-3.1.0.jar"
+    },
+    {
+      "version": "0.9.16",
+      "sha256": "74f3cd5a0ea1cf3c150a8cfe7f76f844babbab16630ab731b805543827b83841",
+      "path": "jars/perf4j-0.9.16.jar"
+    },
+    {
+      "version": "0.27.0",
+      "sha256": "c7b478503ec524e55df19b424d46d27c8a68aeb801664fadd4f069b71f52d0f6",
+      "path": "jars/perfmark-api-0.27.0.jar"
+    },
+    {
+      "version": "4.7.7",
+      "sha256": "f86e30fffd10d2b13b8caa8d4b237a7ee61f2ffccf5b1941de718b765d235bf8",
+      "path": "jars/picocli-4.7.7.jar"
+    },
+    {
+      "version": "4.0.2",
+      "sha256": "8957274e75fe2c278b1428dd16a0daeee1dd38152cb6eff816177ac28fccb697",
+      "path": "jars/plexus-utils-4.0.2.jar"
+    },
+    {
+      "version": "42.7.7",
+      "sha256": "157963d60ae66d607e09466e8c0cdf8087e9cb20d0159899ffca96bca2528460",
+      "path": "jars/postgresql-42.7.7.jar"
+    },
+    {
+      "version": "",
+      "sha256": "ef7098d973ae78b57d1a22dc37d3b8a771bf030301300e24055d676b6cdc5e75",
+      "path": "jars/prettytime-4.0.1.Final.jar"
+    },
+    {
+      "version": "",
+      "sha256": "00e1f176e669ef79f4388b049153a20d1e029b7a069e27ae5be5e21a0c7a7100",
+      "path": "jars/profiles-2.46.15.jar"
+    },
+    {
+      "version": "3.52.0",
+      "sha256": "8238b3216aa59ffeed9a157833d7fcc844a7dc9f101b23d728f1cdec6c5c3ba2",
+      "path": "jars/proto-google-cloud-monitoring-v3-3.52.0.jar"
+    },
+    {
+      "version": "1.96.0",
+      "sha256": "ee1d1035a3eda9c24e47a36846ef660a039f03a6e57f92d4112152f6d30e1826",
+      "path": "jars/proto-google-cloud-resourcemanager-v3-1.96.0.jar"
+    },
+    {
+      "version": "2.70.0",
+      "sha256": "5178ff547e7c64c0b50555dd545e30e69115290f0d461c3b14b444ae8e8f9f4a",
+      "path": "jars/proto-google-cloud-storage-v2-2.70.0.jar"
+    },
+    {
+      "version": "2.61.1",
+      "sha256": "dd8f29e813d2b27a4d5e9ae34c90dd17af3e98af3f445556815516b39eeaf366",
+      "path": "jars/proto-google-common-protos-2.61.1.jar"
+    },
+    {
+      "version": "1.56.1",
+      "sha256": "8d70957543b642ba6707084c5ba7ce83c29726e791d20918bfa0e73ab532b287",
+      "path": "jars/proto-google-iam-v1-1.56.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e902c91b454812b7d056b8d303a572733bf0587576ff157c1049116c9626241d",
+      "path": "jars/protobuf-java-4.32.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "22b146afd08e92493402e992f5ea1f1f6300a9d5545b479d7ed1a08fb34555e1",
+      "path": "jars/protobuf-java-util-4.32.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e3d447b1fd05361c45eb897a15b6921216c44cafe69d0cfbad47dcdc9750327d",
+      "path": "jars/protocol-core-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "7b52c72156dd7f98b3237a5b35c1d34fba381b21048c89208913ad80a45dfbd7",
+      "path": "jars/re2j-1.8.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28",
+      "path": "jars/reactive-streams-1.0.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "712b44da79a5b7f47a28cbfcb3d8ecfc872fae349c48aa4d3e38a5d69956afce",
+      "path": "jars/reflectasm-1.11.9.jar"
+    },
+    {
+      "version": "",
+      "sha256": "27998732ecd5745924644f891f41adaf73736fe259a0a20843979452574f0385",
+      "path": "jars/regexp-1.3.jar"
+    },
+    {
+      "version": "",
+      "sha256": "3c1773be3f40d95a563511f97dac8f15b8a68d2a0de4550df37854c5c7af652b",
+      "path": "jars/regions-2.46.15.jar"
+    },
+    {
+      "version": "1.2.26",
+      "sha256": "a7e86ae144541d04d24d1b7123d7425415477d50f387bb868e5c955aeaedd96f",
+      "path": "jars/reload4j-1.2.26.jar"
+    },
+    {
+      "version": "",
+      "sha256": "4661bbb7333fbb14d2fea50de3ecc8d04746769db053431986ae8ad3d6a60e29",
+      "path": "jars/renjin-appl-0.8.1906.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a57553f420381905c4aee2ca6ba23d2e61e4d937e0e6a32057eb5e847397ef56",
+      "path": "jars/renjin-core-0.8.1906.jar"
+    },
+    {
+      "version": "",
+      "sha256": "d6f51b50237fbcfd6426b8605865d886d5e80a43a76eb776599e645e719573db",
+      "path": "jars/renjin-gnur-runtime-0.8.1906.jar"
+    },
+    {
+      "version": "",
+      "sha256": "cb8329d721d9583a176840427efdb6e77fed8765a1350eb233b6d6eea2a67477",
+      "path": "jars/renjin-script-engine-0.8.1906.jar"
+    },
+    {
+      "version": "",
+      "sha256": "ed9722eea14a6905ecab64d1b7959d30214257cd49e0faee79fd709d7e2cbd6c",
+      "path": "jars/retries-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a13e1029f76bb043bfe326243428e28b0228fb4e37d6c706af1930fd8f48c2f7",
+      "path": "jars/retries-spi-2.46.15.jar"
+    },
+    {
+      "version": "1.7.14",
+      "sha256": "c9290b0d801bf0dbbbc44338e0f769b7650a0c5d04e6bb1aeb85775c0211b003",
+      "path": "jars/rhino-1.7.14.jar"
+    },
+    {
+      "version": "3.6.0",
+      "sha256": "bf00ec1015798edd433c3dfadf0c34a12a395b8c010f8f9fd8ec6ff4f44eb94c",
+      "path": "jars/rsyntaxtextarea-3.6.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "124798312e104cf72067c9ce1abc950ceee2bee716e32cda69727c5d3bcfc6df",
+      "path": "jars/s3-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "d55573711d63b6278443bc2fad577f63a3c60a2ee16633741a54ee202185fe95",
+      "path": "jars/scala-asm-9.4.0-scala-1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e6ca607c3fce03e8fa38af3374ce1f8bb098e316e8bf6f6d27331360feddb1c1",
+      "path": "jars/scala-library-2.13.10.jar"
+    },
+    {
+      "version": "3.3.0",
+      "sha256": "783cfb049fc762ecc49fd774197d0ca9f011cfb7aca17a81a2206c4b574c31a7",
+      "path": "jars/scala3-compiler_3-3.3.0.jar"
+    },
+    {
+      "version": "3.3.0",
+      "sha256": "8bc0a975553be0a7d1e0f4dfb864553bdeb1ce03f86d0df8f6d5af09a0dba391",
+      "path": "jars/scala3-interfaces-3.3.0.jar"
+    },
+    {
+      "version": "3.3.0",
+      "sha256": "78add3aaa13701690b73fd90a13d1cae1da32565dedb379e65ade30a16973f6b",
+      "path": "jars/scala3-library_3-3.3.0.jar"
+    },
+    {
+      "version": "0.49.2",
+      "sha256": "71ec5c9dc869f6822ac20647575c331b3aca4dcfc599c4ac4edccec57277d61b",
+      "path": "jars/scifio-0.49.2.jar"
+    },
+    {
+      "version": "4.1.1",
+      "sha256": "5e8218dc252b2c0a230450b46a8c8a68069e0c4e8ca9ce33ef88187a6f998c4d",
+      "path": "jars/scifio-bf-compat-4.1.1.jar"
+    },
+    {
+      "version": "0.6.1",
+      "sha256": "7f345269e77ebb5d53e56ff3ae58602590cf85dfd755dd79f95f42fae8839852",
+      "path": "jars/scifio-cli-0.6.1.jar"
+    },
+    {
+      "version": "0.2.2",
+      "sha256": "1bc9fe2591780846726087c1cfb3085b8cf93865c85a138d4b53ba3e6b8da5b0",
+      "path": "jars/scifio-hdf5-0.2.2.jar"
+    },
+    {
+      "version": "1.1.1",
+      "sha256": "c7f7e4f714bfdc362112e0e457807fb06e5cf0d58c1af31ea12a5b0c95f89f19",
+      "path": "jars/scifio-jai-imageio-1.1.1.jar"
+    },
+    {
+      "version": "0.4.0",
+      "sha256": "124afe420da5624e359dadee13e7888d0d926315ac5d5aea9b8788a9fde24cac",
+      "path": "jars/scifio-labeling-0.4.0.jar"
+    },
+    {
+      "version": "0.9.0",
+      "sha256": "f424019c5a38e14a9401dce6bdbac16840682d397da9854ac2f53b319125aa3c",
+      "path": "jars/scifio-lifesci-0.9.0.jar"
+    },
+    {
+      "version": "0.17.1",
+      "sha256": "db1142cf340e352ff2d9c6c0271ec5889bb842e843f7d7309bfb49cf5c5a3a0d",
+      "path": "jars/scifio-ome-xml-0.17.1.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "803ff303555a17e10932ecd08bab80a99a737ab421c0f27d06333e9ee4aebb14",
+      "path": "jars/scijava-collections-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "2.101.0",
+      "sha256": "815e9842ab75733c6cce6869c07d6170f395eaad9095ecb4cd21f7e1e647ee60",
+      "path": "jars/scijava-common-2.101.0.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "f8de355dfac9f5f2ecc233f7edcc66a8bc1b6d0dc8f8f447748251c457afff0d",
+      "path": "jars/scijava-common3-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "2c1764080a2496887f4722027b0b1e29340f79648aee28241e81d92f37b847e6",
+      "path": "jars/scijava-concurrent-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "2.0.3",
+      "sha256": "7e81837bfab7c804c676bb3985ed6968cf9f15b998915f47efb432dff562ef71",
+      "path": "jars/scijava-config-2.0.3.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "bbcd46627a71e182f48ef47d2856deac62102262983b8f40f16627517bf4c20e",
+      "path": "jars/scijava-desktop-1.0.0.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "39bfd90b7499551274fb3ae7b44bf5baa40441ddf02034eb99ce655d0bdaddcb",
+      "path": "jars/scijava-discovery-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "9825d94dccbb15ab1d43af3019572351aad0d8e5be07a2260cd21e684f4f7993",
+      "path": "jars/scijava-discovery-test-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "bbaa0a27bd097090140353e5fcc06972130e41a9645e1c13fc374d3ee9e7b155",
+      "path": "jars/scijava-function-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "0.3.0",
+      "sha256": "a0d3e3b40f543e2baf9bd388b475e400081e02d4e093578af297e8466bc7beee",
+      "path": "jars/scijava-io-http-0.3.0.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "6b763881e4acf4ed6c991b8e39573d245157f24afa6b2d337144fe5a85d358f1",
+      "path": "jars/scijava-legacy-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.0-beta-3",
+      "sha256": "4bf7e3a963481eb5900197ef1e600831d0669bbff08a9537328d4fa9e1301a66",
+      "path": "jars/scijava-listeners-1.0.0-beta-3.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "28c75c3ddc731eb7d9f45f56301607d2b938673ca4b8c182917400eaa07e53e9",
+      "path": "jars/scijava-meta-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "a4d01a7f000483b5021680a10d8fc59927f9a26a82457d78ba7a893e83b0ac33",
+      "path": "jars/scijava-ops-api-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "a6579f8eef3d4f594fcc8f0426e30fa1050adb57fb3ccb73d9e068536cdd59b5",
+      "path": "jars/scijava-ops-engine-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "65a07272e5bc96bbdd16708339490605307e238d09ae4aa3c4d389750a04d244",
+      "path": "jars/scijava-ops-ext-parser-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "7858d24c370c3755e786ec73e6fb9d9e7be2e42c77466c83e42ecf2bd28dca9d",
+      "path": "jars/scijava-ops-flim-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "2.0.0-SNAPSHOT",
+      "sha256": "7b8f8a3dddc1f21d671f7cbbe34b16f9e4e896b226160f133ec23170976f4bcc",
+      "path": "jars/scijava-ops-image-2.0.0-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "44407592f3c0312ad390025158795a462c4db6cdf3def604a356c30dbbd3eef6",
+      "path": "jars/scijava-ops-indexer-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "8589d1cc44f5195c986f56708888c7f5cf7788d237b734593005ece22e7bffc3",
+      "path": "jars/scijava-ops-opencv-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "8bd1816eb2e5d923124fe4a43c1e160bd28bd65d73f308fa313c41a3eea19894",
+      "path": "jars/scijava-ops-spi-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.2",
+      "sha256": "9f41b9bd4410b593177aa541a710f867118f0817038022c374b5774a779d19b7",
+      "path": "jars/scijava-optional-1.0.2.jar"
+    },
+    {
+      "version": "0.2.0",
+      "sha256": "3432f559ea20f7d5da20e38577dbc610ae1a992681a91f52c06b41dbe5e07f3b",
+      "path": "jars/scijava-plot-0.2.0.jar"
+    },
+    {
+      "version": "0.2.5",
+      "sha256": "1efc81c8d8660d28c0a5872f932e0ebed1acaed28e199161c88c5cd5902b9fed",
+      "path": "jars/scijava-plugins-commands-0.2.5.jar"
+    },
+    {
+      "version": "0.1.3",
+      "sha256": "cf3dfada0776689cc6a48f0e3bb46c00cdbafe120c5b2adf09bb1173227761cd",
+      "path": "jars/scijava-plugins-text-markdown-0.1.3.jar"
+    },
+    {
+      "version": "0.1.4",
+      "sha256": "f40cd5edc18e1b80833a5e0699356468f7ffef18bde488a98f1a9327881caa1c",
+      "path": "jars/scijava-plugins-text-plain-0.1.4.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "c40cc8de5b39bbda1a01f7a1b26ea32839c710b746b13aaaa095fc873a300728",
+      "path": "jars/scijava-priority-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "c741ed64c6666737ecca716226fb9579b90fe68624aaf88985a45defcc5775be",
+      "path": "jars/scijava-progress-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "3.0.2",
+      "sha256": "6dd36a088e0eaad36cddc19cccaec340ba53ae021dc13fc4816d742e8713fe9a",
+      "path": "jars/scijava-search-3.0.2.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "eca3c81d2bb6c8de4c885e2e0ff58356dd76c71ede6f21f6d1209ae7068b8150",
+      "path": "jars/scijava-struct-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.3",
+      "sha256": "b18f303bf087f3bdd8cb0a7311105798249e826b15cbdb94c24a6d861d72fbe3",
+      "path": "jars/scijava-table-1.0.3.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "dc2e50090ee1c4c7d50f665c10eeefae62b6794301d67276de4954b56490435a",
+      "path": "jars/scijava-taglets-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "1.0.1-SNAPSHOT",
+      "sha256": "3e5b656a1dd8be74e2dccbc2d9199c10c8ec49c782500ab2c6df7579433a2dca",
+      "path": "jars/scijava-types-1.0.1-SNAPSHOT.jar"
+    },
+    {
+      "version": "0.1.7",
+      "sha256": "b103b8ea0be62a3d12d11db53c1ab49e34a70d2ff55ab7e8cc57ca41a7fd7fc2",
+      "path": "jars/scijava-ui-awt-0.1.7.jar"
+    },
+    {
+      "version": "1.0.5",
+      "sha256": "140b057bbe52a457f1e1725ae04605e058c1db1f2b2500ab6ab3f0110ac63698",
+      "path": "jars/scijava-ui-swing-1.0.5.jar"
+    },
+    {
+      "version": "",
+      "sha256": "9ff4ede53f0fd6e25dc32f8139640a14f7222bebaae45fc4bced6f51d797b8fd",
+      "path": "jars/scijava-vecmath-1.6.0-scijava-2.jar"
+    },
+    {
+      "version": "1.4.0",
+      "sha256": "ebf7186506cfe360098019a125f6634a5f4959dc8719206b0e417b4eb5c18c9a",
+      "path": "jars/script-editor-1.4.0.jar"
+    },
+    {
+      "version": "1.1.0",
+      "sha256": "7da1e149acc45233b5cbc10e5c326fa86e81588257009e613cef80fc2aa43349",
+      "path": "jars/script-editor-jython-1.1.0.jar"
+    },
+    {
+      "version": "0.2.1",
+      "sha256": "58dc1e5031cf2960790ed314ed1eb98836c0c3ed045a392b898aa5e89846fbf2",
+      "path": "jars/script-editor-scala-0.2.1.jar"
+    },
+    {
+      "version": "0.1.0",
+      "sha256": "a2a89124b06fce9a8b979de8f4a6d57401c2890a25dafb9383e055b7f22ad9fb",
+      "path": "jars/scripting-appose-python-0.1.0.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "317c1b33ffe0a47148e01bcc5f18dbda6e2488e32b000748e10237727a048f51",
+      "path": "jars/scripting-beanshell-1.0.0.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "19ef9715cc09b3099b118dc4bab8d8277abfb2c530226c73b141cdf19c8444c4",
+      "path": "jars/scripting-clojure-1.0.0.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "502fb3aee07b04040dca99567ba153fd654c2645c89d7c55cb1d0ef29b3c9ffd",
+      "path": "jars/scripting-groovy-1.0.0.jar"
+    },
+    {
+      "version": "1.0.1",
+      "sha256": "0752117c03335c1eff2fbe052b0dd396ed7bcd4afd33e533db1135377d680907",
+      "path": "jars/scripting-java-1.0.1.jar"
+    },
+    {
+      "version": "1.0.0",
+      "sha256": "6c8bd0d014c1ac0bdb82b12b20d33ac2ad6e18aa1b5255faaa5a113fc2cd7183",
+      "path": "jars/scripting-javascript-1.0.0.jar"
+    },
+    {
+      "version": "0.3.1",
+      "sha256": "b5c8ea694c47d69881296bf2005613e7bde1459bd63826e07954b65a0bec3c6e",
+      "path": "jars/scripting-jruby-0.3.1.jar"
+    },
+    {
+      "version": "1.0.1",
+      "sha256": "2c61cfdcc3aa10bdc71a9ac7d82da14928d126a8f8b48390e41e642e6aa7deb5",
+      "path": "jars/scripting-jython-1.0.1.jar"
+    },
+    {
+      "version": "0.4.3",
+      "sha256": "ba45d0b7b0b826eafcccf712e88c91edd333a4067f588a44bf7794b75fd97ec8",
+      "path": "jars/scripting-python-0.4.3.jar"
+    },
+    {
+      "version": "0.2.3",
+      "sha256": "0086b568d78a60259f01dd156e776b5d87182532ec1069b06b563a47c0c96675",
+      "path": "jars/scripting-renjin-0.2.3.jar"
+    },
+    {
+      "version": "0.3.2",
+      "sha256": "28495e62f44921a77a04dbca2fde92e0a351f40d8eafa7835bb5ebc88da1f63f",
+      "path": "jars/scripting-scala-0.3.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f4a431a0b2fd9b2a6e343f0b0e21de0c2eec49b887e7c63f22db1a5dc2f74fb5",
+      "path": "jars/sdk-core-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e8f5b4340d3b12a0cfa44ac2db4be4e0639e479ae847df04c4ed8b521734bb4a",
+      "path": "jars/serializer-2.7.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "eea9a3e11db783626cc15dd1835c1ed09f53b70a1fca8c58bf723ce813e9f843",
+      "path": "jars/shared-resourcemapping-0.33.0.jar"
+    },
+    {
+      "version": "2.0.17",
+      "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+      "path": "jars/slf4j-api-2.0.17.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e6682acf1ace77508ef13649cbf4f8d09d2cf5457bdb61d25ffb6ac0233d78dd",
+      "path": "jars/snakeyaml-2.5.jar"
+    },
+    {
+      "version": "",
+      "sha256": "229f049a509cec78df066716bbff82de595b870e9cf67bfc90c090eaaed3b70d",
+      "path": "jars/software.amazon.awssdk.annotations-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "94cd99b6ea639641f37af4860a643b6ed399ee5a8be5d717cff0b663c8d75077",
+      "path": "jars/spec.alpha-0.5.238.jar"
+    },
+    {
+      "version": "6.5.3",
+      "sha256": "a5dd60ddd9732188867435f1ec77464a95c82f95d4aa4547031e48aaa92b59ff",
+      "path": "jars/specification-6.5.3.jar"
+    },
+    {
+      "version": "2.3.5",
+      "sha256": "5653e11f0018486422714a63c05800638c413d8a45c5965c3f6b4d8df11b9a7f",
+      "path": "jars/spim_data-2.3.5.jar"
+    },
+    {
+      "version": "",
+      "sha256": "5c8609d2ca341deb8c6f71778974b5ba4995c7d32d7c7c89d9392a3e72c39291",
+      "path": "jars/sqlite-jdbc-3.49.1.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f927ac384c46d749f8b5ec68972a53aed21e00313509299616edb73bfa15ff33",
+      "path": "jars/ST4-4.3.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "14e58e3988db3e6dde11eadbeaa50ec7473ca510ad4fc3378491f37727161b36",
+      "path": "jars/stats-0.8.1906.jar"
+    },
+    {
+      "version": "4.2.2",
+      "sha256": "a61c48d553efad78bc01fffc4ac528bebbae64cbaec170b2a5e39cf61eb51abe",
+      "path": "jars/stax2-api-4.2.2.jar"
+    },
+    {
+      "version": "1.0.2",
+      "sha256": "79694c92031253a585fac2fe7ebd4cfe6b740e436aab2c58e6b334f5c0a4e60d",
+      "path": "jars/swing-checkbox-tree-1.0.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "8367bc401d38d96ec987ef72502a310599552210dd60cb9e494b58a7c23be1ca",
+      "path": "jars/swing-worker-1.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "ad9e3577517e8b4d08ca58f637338ebed79ef8bd955b734600d95c8ad182840f",
+      "path": "jars/swingx-1.6.1.jar"
+    },
+    {
+      "version": "1.1.4",
+      "sha256": "80efd205a614aa49950b370dbac2b6156f10acf9e22ff32e94c626cc515e6da8",
+      "path": "jars/T2-NIT-1.1.4.jar"
+    },
+    {
+      "version": "1.1.4",
+      "sha256": "02a7a24712cf1709ad7fcae4eb3988012d37f2968909294fd9c9cfddf96c120e",
+      "path": "jars/T2-TreelineGraph-1.1.4.jar"
+    },
+    {
+      "version": "3.3.0",
+      "sha256": "dc88fcb0fc4e766ac681e805ad2fbecfc485e6774d167e5cefdd764840d2f97c",
+      "path": "jars/tasty-core_3-3.3.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e5ab6d9b39c26e2320bfdf043198a7967470a99aa28504f176eeba6f1ce0fa6d",
+      "path": "jars/third-party-jackson-core-2.46.15.jar"
+    },
+    {
+      "version": "1.7.2",
+      "sha256": "541c224d8dcf76271e538416575bb81b933deffd69e17e2314142786e481ecb8",
+      "path": "jars/threetenbp-1.7.2.jar"
+    },
+    {
+      "version": "8.1.6",
+      "sha256": "4adca5067cac8f8f93a27e530946dd62b3585449a70fc2d02c1a660c2166bac9",
+      "path": "jars/TrackMate-8.1.6.jar"
+    },
+    {
+      "version": "1.0.1",
+      "sha256": "09a54d23e788a6a25b3019c99a3dc73679f8d76794dba11b11bed44152e178fd",
+      "path": "jars/trakem2-transform-1.0.1.jar"
+    },
+    {
+      "version": "3.0.3",
+      "sha256": "3c8616203d61a12a7e3487e8b34f3c198c2b5ba9e90da0c7ea32d99cd4958012",
+      "path": "jars/trove4j-3.0.3.jar"
+    },
+    {
+      "version": "8.5.0",
+      "sha256": "aac27e1ec0a2ba78a902335dd692793019ef2bd697911aa9472e0525d6c23914",
+      "path": "jars/turbojpeg-8.5.0.jar"
+    },
+    {
+      "version": "2.3.5",
+      "sha256": "7d75ea1151367fb66287011d9941715f645922932554acba0c5ac3aec67fb01f",
+      "path": "jars/txw2-2.3.5.jar"
+    },
+    {
+      "version": "4.3.18",
+      "sha256": "e392cd6b1829b5726da183f4060b54931bd384ce02ada37517c8b740fa4c41df",
+      "path": "jars/udunits-4.3.18.jar"
+    },
+    {
+      "version": "2.0.8",
+      "sha256": "fe63ff433a9d9f365d27b1fe91fad76d19c90ddaceef89013c36354f56a01965",
+      "path": "jars/ui-behaviour-2.0.8.jar"
+    },
+    {
+      "version": "",
+      "sha256": "16439ffe5fef90db4cd328481b8a60009c7560f54280077856480de8eea3158a",
+      "path": "jars/unsafe-fences-1.0.jar"
+    },
+    {
+      "version": "1.3.0",
+      "sha256": "89028234b4621ac92761676a00e2e47598fcf5232a9bb994a7ed6dee94eb5aa2",
+      "path": "jars/util-interface-1.3.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a699d54f7650e9127f3565d286e650f1969673342bc35fb1889524716b676567",
+      "path": "jars/utils-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "59ab53b80639014652dbe9d73bed3c55f21c68d8e1cca74fe31f4236dc897f28",
+      "path": "jars/utils-lite-2.46.15.jar"
+    },
+    {
+      "version": "",
+      "sha256": "f3e45824fc503d7469c5b02841dad4774358e1378688a6b6a38bb91e87d0b6d0",
+      "path": "jars/vecmath-1.7.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "1b1c6248f1e70c52b8e9c09873350185aad081e70f83649ef85571ff269a71a2",
+      "path": "jars/VectorGraphics2D-0.13.jar"
+    },
+    {
+      "version": "3.0.0",
+      "sha256": "becb962111235db3710dd30fdd7db14f6f0f8ee8e551f07f729360c3633a0271",
+      "path": "jars/VectorString-3.0.0.jar"
+    },
+    {
+      "version": "2.2.0",
+      "sha256": "5c1a9f55c910b764b328c0468feda27b51f2ef4feca559154f741f698afd26d5",
+      "path": "jars/VIB-lib-2.2.0.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "6169b5a4d54bca2c9d0ac2fe6669770e847cb309d0a2f66e88e96f6d56fd457a",
+      "path": "jars/weave_jy2java-2.1.1.jar"
+    },
+    {
+      "version": "",
+      "sha256": "fddae1352375e1518d02ab6e6267e4ab1c9eb04ebc4c3072ea5e9ddd8092d870",
+      "path": "jars/weka-dev-3.9.6.jar"
+    },
+    {
+      "version": "",
+      "sha256": "ec061d4759ca7c19fe53db868c5071b3e71136d18abd5f9ebe305308d15caa2d",
+      "path": "jars/win64/ffmpeg-6.1.1-1.5.10-windows-x86_64.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "6455e6f5e3b6462c854b6e6c21782d1451661ecd55f27b0c3a74d335d559f8e9",
+      "path": "jars/win64/flimlib-2.1.1-natives-windows_64.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "c7c9138606858fed0b1650a2444cc1bc96599cc635a8d879979a37646e8594b1",
+      "path": "jars/win64/gluegen-rt-2.6.0-natives-windows-amd64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "72f8958b4a552fca14ab3628c672f399aa68bbe6b4cd45107fe174b4670c7cb6",
+      "path": "jars/win64/javafx-base-23.0.2-win.jar"
+    },
+    {
+      "version": "",
+      "sha256": "874daf48b0ec01e4eb0caf24cdb85b32d951999837f8e1c285f6d1e1e34870ba",
+      "path": "jars/win64/javafx-controls-23.0.2-win.jar"
+    },
+    {
+      "version": "",
+      "sha256": "bad2d0cb43e329513e86c41fc0c59015d3093d90cfce2dc637d4fdc302fa66de",
+      "path": "jars/win64/javafx-fxml-23.0.2-win.jar"
+    },
+    {
+      "version": "",
+      "sha256": "6b5b3041f2735508a8aad23c5795e745d5bf78a0a6aa920bae43ab41ec22d8c2",
+      "path": "jars/win64/javafx-graphics-23.0.2-win.jar"
+    },
+    {
+      "version": "",
+      "sha256": "eb2ae99397333094172ad73c7689b6a48ae59b2b7a0d80d571521214f4a770ec",
+      "path": "jars/win64/javafx-media-23.0.2-win.jar"
+    },
+    {
+      "version": "",
+      "sha256": "875d14a5c2cf8ce04e5c48c39b5c9a3ff1d794820b8a473ec010af1c631afcb3",
+      "path": "jars/win64/javafx-swing-23.0.2-win.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a18008ae0d3df1b8046a99d44f761dd01cce279ae1539a7e4685263aec2ea5fc",
+      "path": "jars/win64/javafx-web-23.0.2-win.jar"
+    },
+    {
+      "version": "2.6.0",
+      "sha256": "33081ebfac520d7d283830a614f458f728104bef4eff56b52f604ee8c5af90c8",
+      "path": "jars/win64/jogl-all-2.6.0-natives-windows-amd64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "abfdfb1b7cdf4d6453b40d63cefaa0e0fff0b4b382941a824cbeecd954d3d1bb",
+      "path": "jars/win64/openblas-0.3.26-1.5.10-windows-x86_64.jar"
+    },
+    {
+      "version": "",
+      "sha256": "02f38d5894fe69d35ef37b78ac51ad49867bac6ab2f42318218fcf2dd4192222",
+      "path": "jars/win64/opencv-4.9.0-1.5.10-windows-x86_64.jar"
+    },
+    {
+      "version": "7.0.0",
+      "sha256": "eeb3853282c24964a93a6eb4c1bbcb60c8d09fd8e0ffc75ab64ad21045a1fa78",
+      "path": "jars/woodstox-core-7.0.0.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a44bd80e82cb0f4cfac0dac8575746223802514e3cec9dc75235bc0de646af14",
+      "path": "jars/xalan-2.7.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "3175b2e276ab4300fd341623f8337c7555946576fb7ec25b33064aca4eb2f57b",
+      "path": "jars/xchart-3.5.4.jar"
+    },
+    {
+      "version": "",
+      "sha256": "e7069f99fda52b64c714c8d8ccf11d76d9dd903d419b4a38f15da891cf3739af",
+      "path": "jars/xerbla-0.8.jar"
+    },
+    {
+      "version": "",
+      "sha256": "6fc991829af1708d15aea50c66f0beadcd2cfeb6968e0b2f55c1b0909883fe16",
+      "path": "jars/xercesImpl-2.12.2.jar"
+    },
+    {
+      "version": "",
+      "sha256": "a840968176645684bb01aed376e067ab39614885f9eee44abe35a5f20ebe7fad",
+      "path": "jars/xml-apis-1.4.01.jar"
+    },
+    {
+      "version": "",
+      "sha256": "d0b4887dc34d57de49074a58affad439a013d0baffa1a8034f8ef2a5ea191646",
+      "path": "jars/xml-apis-ext-1.3.04.jar"
+    },
+    {
+      "version": "2.11",
+      "sha256": "1a37948ebfedab0cd292cfc5007e65c2fa16a701b94c206152720d3a738561bc",
+      "path": "jars/xmlgraphics-commons-2.11.jar"
+    },
+    {
+      "version": "",
+      "sha256": "b041399902889bef7fa489370d0e8f4d862812938beb14c88d93d250d464fb0d",
+      "path": "jars/xmlunit-1.5.jar"
+    },
+    {
+      "version": "",
+      "sha256": "8f7033c579b99fa0d9d6ddcb9448875b5e4b577c350002278ce46997d678b737",
+      "path": "jars/xmpcore-6.1.11.jar"
+    },
+    {
+      "version": "",
+      "sha256": "0341395a481bb887803957145a6a37879853dd625e9244c2ea2509d9bb7531b9",
+      "path": "jars/xpp3-1.1.4c.jar"
+    },
+    {
+      "version": "1.10",
+      "sha256": "95c63c1a55b22dd6453890a419cc1a640f790bbf7d8ae82db1e30aefefb08888",
+      "path": "jars/xz-1.10.jar"
+    },
+    {
+      "version": "1.5.7-4",
+      "sha256": "e7f064bf1eab83fa785cf587f657f09649e3b0af6f27caa5382416953b5a35f8",
+      "path": "jars/zstd-jni-1.5.7-4.jar"
+    },
+    {
+      "version": "4.0.0",
+      "sha256": "fa8c6074d940bb92c30748dc2aede0e132b15211aa94be9775ef132af5ea9002",
+      "path": "plugins/3D_Blob_Segmentation-4.0.0.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "e5cb0928d46dd76b755d7478b77996b24f4ce569e70b15715c57766824100fef",
+      "path": "plugins/3D_Objects_Counter-2.0.1.jar"
+    },
+    {
+      "version": "5.0.1",
+      "sha256": "da304cb75bdba7d1fffad0bba9e7611a2ee88565e066a66b8adafa3172713f7e",
+      "path": "plugins/3D_Viewer-5.0.1.jar"
+    },
+    {
+      "version": "3.4.2",
+      "sha256": "043f52f936d7fb69500b01fe061b0ab948ed85b68e05bd244e4ba3e40b9961ac",
+      "path": "plugins/AnalyzeSkeleton_-3.4.2.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "5fdca34d9925c7d5ce9c9a78e887b7c72fb9731511fa4b8072fa421f46764a84",
+      "path": "plugins/Anisotropic_Diffusion_2D-2.0.1.jar"
+    },
+    {
+      "version": "0.5.4",
+      "sha256": "bb426b03646e72a737c407984e4c7e74500a0da237dd01dac999de2ed37ff7ef",
+      "path": "plugins/Archipelago_Plugins-0.5.4.jar"
+    },
+    {
+      "version": "2.0.2",
+      "sha256": "6ed543c29f260c1a65c8757ecd2f70aea46f759d5b48ee2557eb633ff2bdb05e",
+      "path": "plugins/Arrow_-2.0.2.jar"
+    },
+    {
+      "version": "1.11.0",
+      "sha256": "b4cc8e4373b06718fec35fb5818def894ef971c5bff3d58309f6cba8589bec30",
+      "path": "plugins/Auto_Local_Threshold-1.11.0.jar"
+    },
+    {
+      "version": "1.18.0",
+      "sha256": "cd13304b65d5451bf873c3263b74e71736ee0d32cfe4a848732857bd1bb5c606",
+      "path": "plugins/Auto_Threshold-1.18.0.jar"
+    },
+    {
+      "version": "3.0.1",
+      "sha256": "1392d8b26acb102d25f12dda8ad82849ffcbe17c67af744d226f2869f8238701",
+      "path": "plugins/BalloonSegmentation_-3.0.1.jar"
+    },
+    {
+      "version": "9.4.0",
+      "sha256": "b372fda039031e9242c8c41942cf66c363f39a3656821c775c24cc17a26b5854",
+      "path": "plugins/bigwarp_fiji-9.4.0.jar"
+    },
+    {
+      "version": "8.5.0",
+      "sha256": "70aafb497e61ff4c61fed0f99ea6913bbaf4bf34be6e39b3e2093db19c0d3f23",
+      "path": "plugins/bio-formats_plugins-8.5.0.jar"
+    },
+    {
+      "version": "2.1.4",
+      "sha256": "3cf8240f16800800216c82840a04966f32124353798ae0114a70cc580694549c",
+      "path": "plugins/blockmatching_-2.1.4.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "3b8c1668a2c0111632fdebf5b4c9d49984567ad367f81edce7caa3679ed6f9b6",
+      "path": "plugins/Bug_Submitter-2.1.1.jar"
+    },
+    {
+      "version": "2.6.13",
+      "sha256": "5f51e606947e0878f0045de7ba5620050314096d4b0fe7de7955f4d678825134",
+      "path": "plugins/bUnwarpJ_-2.6.13.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "2153402f3e678c004137fa9a8e31954e5422bc8e2b6f5f8b2ffb17710f8453ed",
+      "path": "plugins/Calculator_Plus-2.0.1.jar"
+    },
+    {
+      "version": "3.0.0",
+      "sha256": "aeb12efd15238ea349fb572a5bc2cb18888f4c54f0e9be35e94112ffd0bf57e1",
+      "path": "plugins/Cell_Counter-3.0.0.jar"
+    },
+    {
+      "version": "3.1.0",
+      "sha256": "f686c152d99163ccb66e1964665c8c9a69c7fbfd37a687053c51d472b5cba88f",
+      "path": "plugins/Colocalisation_Analysis-3.1.0.jar"
+    },
+    {
+      "version": "2.0.7",
+      "sha256": "c0574af99de2222a58eeb2c71db85f4b5fa607b4e5e16130b55ed2587e026379",
+      "path": "plugins/Color_Histogram-2.0.7.jar"
+    },
+    {
+      "version": "2.5.0",
+      "sha256": "52e359a44914747abb209da4d321433e738bc5f42bc772fd2531cb1dbf8d7ca3",
+      "path": "plugins/Color_Inspector_3D-2.5.0.jar"
+    },
+    {
+      "version": "3.0.3",
+      "sha256": "3f41e7bfb442f711898d0e367d8f002045119e0001bdbc3e967d8334da3c5d50",
+      "path": "plugins/Colour_Deconvolution-3.0.3.jar"
+    },
+    {
+      "version": "2.1.0",
+      "sha256": "65b861ebae641b2aaa235e296f42afdb948d356bbddec92d2808f0c40da1174a",
+      "path": "plugins/CorrectBleach_-2.1.0.jar"
+    },
+    {
+      "version": "2.0.2",
+      "sha256": "688001fbb22e5e5fc53eefc37494fad0c2ab6bfd55eb859a859ff9b53934ba41",
+      "path": "plugins/CPU_Meter-2.0.2.jar"
+    },
+    {
+      "version": "3.0.3",
+      "sha256": "78216b4ac87e9450334d0b03e3bff23eba087565c0bc0072ee00754c96dc2f80",
+      "path": "plugins/Descriptor_based_registration-3.0.3.jar"
+    },
+    {
+      "version": "2.1.2",
+      "sha256": "48db6c467dbab9be41357f2aae54141bb0d2b2cae401262850c8c1e7c5b6b536",
+      "path": "plugins/Dichromacy_-2.1.2.jar"
+    },
+    {
+      "version": "2.3.0",
+      "sha256": "81f916d6e21746c947240a93e1b788e27a6774a8033e439848a142ce3ca71cae",
+      "path": "plugins/Directionality_-2.3.0.jar"
+    },
+    {
+      "version": "2.0.3",
+      "sha256": "dc864336c9bafc041884a4192439975b7781e6f6a906c2f18d59966789b69530",
+      "path": "plugins/Feature_Detection-2.0.3.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "bf7e3ae19d7ec03f48962a64dd555eb08bf2fce2fa452410291a461302638038",
+      "path": "plugins/Fiji_Archipelago-2.0.1.jar"
+    },
+    {
+      "version": "2.0.8",
+      "sha256": "f0f6b2a231d586d7c681c58a016b692dd60be520865750b16b46d21e98decc7b",
+      "path": "plugins/Fiji_Developer-2.0.8.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "00afbf6bbeb5d52b00bbafe0d97d120ff0ba32d4871af5c2bd7ae343ef8eb2ec",
+      "path": "plugins/Fiji_Package_Maker-2.1.1.jar"
+    },
+    {
+      "version": "3.2.0",
+      "sha256": "e9705fc55f2f59f578579e80cdc7c5acb9d3a5f26048a1ceb8ec2b85b11cc882",
+      "path": "plugins/Fiji_Plugins-3.2.0.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "979199df0ba4b2acc72eb1370457f8844bb1e77f47f6467aa6008b5e12315225",
+      "path": "plugins/FlowJ_-2.0.1.jar"
+    },
+    {
+      "version": "2.0.4",
+      "sha256": "92ad3e93a14501b55402116b35e4e6bf0ac996b70653e2cc3937003f102eaccb",
+      "path": "plugins/FS_Align_TrakEM2-2.0.4.jar"
+    },
+    {
+      "version": "1.0.2",
+      "sha256": "892f8bc11023749a3478b318f48eca7fcfa7e9cb8f2a3c6ad8cc621fd8f7aafa",
+      "path": "plugins/Graph_Cut-1.0.2.jar"
+    },
+    {
+      "version": "2.3.5",
+      "sha256": "3bb0f5ccc5d8276f14d11cfa353fb3a3e41a5bd09bd581ceced272780933d67a",
+      "path": "plugins/Gray_Morphology-2.3.5.jar"
+    },
+    {
+      "version": "1.1.5",
+      "sha256": "c1f7a73ef121e8adafeb9b9bcea25f09c1d3430d1da095a2c1d2d3a9692216d0",
+      "path": "plugins/H5J_Loader_Plugin-1.1.5.jar"
+    },
+    {
+      "version": "1.1.1",
+      "sha256": "f1072d69843847a8bc3646c54885c67ec28f1224347f09af58bc5f2c6a67b545",
+      "path": "plugins/HDF5_Vibez-1.1.1.jar"
+    },
+    {
+      "version": "2.0.2",
+      "sha256": "de4ae392208fbe30c7327a0feec477c54791c986d2af51702d5b5c124178ff9d",
+      "path": "plugins/Helmholtz_Analysis-2.0.2.jar"
+    },
+    {
+      "version": "1.4.1",
+      "sha256": "2e1c972ff88d9fa927752713bc3ed91ada22d7b461abfe344f64729b8c5fe1d9",
+      "path": "plugins/ij_ridge_detect-1.4.1.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "2d7ab2237b1766318f661557b460df2c76833bb665498fdb5c48abf72124b195",
+      "path": "plugins/IJ_Robot-2.0.1.jar"
+    },
+    {
+      "version": "2.0.2",
+      "sha256": "74435980496cbf15f0de2cabc1d8a511eefa4acf0e12db6d0bb853c269a2dad6",
+      "path": "plugins/Image_5D-2.0.2.jar"
+    },
+    {
+      "version": "3.0.1",
+      "sha256": "d3a2c45a6a23201d911cb2b9f8ead26409bc9a6a30bdba8fba8d663e68c4572c",
+      "path": "plugins/Image_Expression_Parser-3.0.1.jar"
+    },
+    {
+      "version": "3.0.1",
+      "sha256": "834fc974e917cc053622939d42db3d218f33a89656c4775bc027181f96e79544",
+      "path": "plugins/Interactive_3D_Surface_Plot-3.0.1.jar"
+    },
+    {
+      "version": "4.3.0",
+      "sha256": "530428671fb583bd6d6bfd242f49e9655465036a0edf7253b282be93cdac7d5b",
+      "path": "plugins/IO_-4.3.0.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "ce2cc3cca69629f820bb3930f607bea50f8478c772f839a218eda3aa6c194ecc",
+      "path": "plugins/IsoData_Classifier-2.0.1.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "306e863f9c59424e893d96c9b6c5d1deb2913a7a797abd7f629ea65d383bfea0",
+      "path": "plugins/Kuwahara_Filter-2.0.1.jar"
+    },
+    {
+      "version": "2.0.2",
+      "sha256": "db5f8ef57f108fe3b571734e6ec82b973498b00cd8903945bc0315e19b930d84",
+      "path": "plugins/Lasso_and_Blow_Tool-2.0.2.jar"
+    },
+    {
+      "version": "1.0.2",
+      "sha256": "8db460ed2eb03c412ebc2b28ca549e4be8744c3576dbc117df835f30f7c8b1bf",
+      "path": "plugins/level_sets-1.0.2.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "e51b05aa4431067ed7ef4ad4da245995255f0120a5a7ae77e48952763142c2b0",
+      "path": "plugins/Linear_Kuwahara-2.0.1.jar"
+    },
+    {
+      "version": "5.0.0",
+      "sha256": "938c20145f9cd7d2104e951fd4b22621cfa0a1fcb870da6ef5ec3d38c61582ff",
+      "path": "plugins/LocalThickness_-5.0.0.jar"
+    },
+    {
+      "version": "4.1.2",
+      "sha256": "e4d7dc6091773421c6a985952a709d28c25a2bd93b5c0b72f6a7bfed520c5635",
+      "path": "plugins/LSM_Reader-4.1.2.jar"
+    },
+    {
+      "version": "4.1.2",
+      "sha256": "15a95539b5d3bfba37cee511b90e331e0d77943d98c28ffbf39ee2167ff95e61",
+      "path": "plugins/LSM_Toolbox-4.1.2.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "7760851446cca6b06084421a61295a887bdc92a4cba551f2d0e8dfef9f9e73ff",
+      "path": "plugins/Manual_Tracking-2.1.1.jar"
+    },
+    {
+      "version": "1.6.6",
+      "sha256": "a18fc250b1fd464f6b79855c425e1b23d765974e0b0d2e9fdb03ce2f137406bb",
+      "path": "plugins/mpicbg_-1.6.6.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "7b985c4cb54a2c39b4aaa5dcd6ffa56cad3f35ce0db5d15cecf1f53d019250cb",
+      "path": "plugins/MTrack2_-2.0.1.jar"
+    },
+    {
+      "version": "3.0.1",
+      "sha256": "328ad6acd95e8aaa190e91201f92338d12fa3c0ef7c34e46d2508fa306c13296",
+      "path": "plugins/Multi_Kymograph-3.0.1.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "a8598684f6aeadfcc9fda315353682464b6a98066a8b6fefdaa057be07153de4",
+      "path": "plugins/M_I_P-2.0.1.jar"
+    },
+    {
+      "version": "6.2.0",
+      "sha256": "4f19c804ce3b088d7c3f61dae1e5355d747b2c675edaf3885f0de6d9edefed32",
+      "path": "plugins/n5-viewer_fiji-6.2.0.jar"
+    },
+    {
+      "version": "3.0.2",
+      "sha256": "619b0fdd5ace911edb219af27f6dd6f9fa4f027fdcf9181d12e9d7468b24c737",
+      "path": "plugins/panorama_-3.0.2.jar"
+    },
+    {
+      "version": "2.0.0",
+      "sha256": "6236786ef4ca82c9470a53dd61721b939378505978c8e8d2594be97b7ddef54a",
+      "path": "plugins/PIV_analyser-2.0.0.jar"
+    },
+    {
+      "version": "1.1.2",
+      "sha256": "cfe03a70c7090820a9b66d5cba40b995ebecf858a06daa90fd7d0e6434255baf",
+      "path": "plugins/QuickPALM_-1.1.2.jar"
+    },
+    {
+      "version": "2.0.2",
+      "sha256": "c126c15700cc68e3c273d2ef9ebc542dd0feddf6cd33912d40775bd4b858cee0",
+      "path": "plugins/RATS_-2.0.2.jar"
+    },
+    {
+      "version": "2.0.5",
+      "sha256": "11d899f544c3862ada08ab9ee94d0ced6e42d146f90da42f872331a87952259f",
+      "path": "plugins/Reconstruct_Reader-2.0.5.jar"
+    },
+    {
+      "version": "3.0.8",
+      "sha256": "6992d590b4aaf8c94d1164d10c3ffbe7f24ad72f48ee3606f0f05daaafaecad7",
+      "path": "plugins/register_virtual_stack_slices-3.0.8.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "d19f2fb66a8ea0cfabbbb48fdf1f1a44d328a7207c0d3bcca25f604e8947d89c",
+      "path": "plugins/registration_3d-2.0.1.jar"
+    },
+    {
+      "version": "2.0.3",
+      "sha256": "b73b35026cc4df23e636fc201181a3b8ff6c0247f9efccb6725036725620ddde",
+      "path": "plugins/Samples_-2.0.3.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "f59fdc18ac7331a724f333ea9a990e60beeb82fdfb948945d04dd04dc8551beb",
+      "path": "plugins/Series_Labeler-2.0.1.jar"
+    },
+    {
+      "version": "1.0.5",
+      "sha256": "c415f7f1b5fbcdad698fabefb3046a039f68675c31864e48a0d32a30c10454ec",
+      "path": "plugins/Siox_Segmentation-1.0.5.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "666ae144ec77d5078e9e31174bce7150bdf494c5610ffe4f1a74424fe092d737",
+      "path": "plugins/Skeletonize3D_-2.1.1.jar"
+    },
+    {
+      "version": "2.0.2",
+      "sha256": "d90cd4557c551181d748eb19d8afe734c67f3de5c7d417a0fdd3407b9b86ef42",
+      "path": "plugins/SPIM_Opener-2.0.2.jar"
+    },
+    {
+      "version": "5.0.26",
+      "sha256": "1870298e5136b269c31166427dc35d4c3acd8fb384fa7bbe9e793108f1730617",
+      "path": "plugins/SPIM_Registration-5.0.26.jar"
+    },
+    {
+      "version": "2.0.2",
+      "sha256": "3136c463e0078bc7a52993861f8a08ef08696b153b3cb617207aa0b29d2d98c7",
+      "path": "plugins/SplineDeformationGenerator_-2.0.2.jar"
+    },
+    {
+      "version": "2.1.2",
+      "sha256": "1c91e89a3cae56478434481208e51e3e8c93bc8be903cf4fed05142c32b581b9",
+      "path": "plugins/Stack_Manipulation-2.1.2.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "9a9baa672ecb1952daba170fd3b7b7b3bf113a9baba7229c6153baf36bcba43a",
+      "path": "plugins/Statistical_Region_Merging-2.0.1.jar"
+    },
+    {
+      "version": "3.1.10",
+      "sha256": "e9ceafd1a30c622a77945f1f2b952f9ad68823aaee7abab8c045716e32a45478",
+      "path": "plugins/Stitching_-3.1.10.jar"
+    },
+    {
+      "version": "1.7-fiji4",
+      "sha256": "0cd0ff869244b6c68459206cfeebb853705a414ddba127f46cab4ad52d1cb46b",
+      "path": "plugins/Sync_Win-1.7-fiji4.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "3ec4d45ded6b50ddb9fc1242cfb985a525a7699d0e90d3256c74326764edce26",
+      "path": "plugins/Thread_Killer-2.0.1.jar"
+    },
+    {
+      "version": "2.1.1",
+      "sha256": "6b8497db9a470867d7647cf2c33d56c0d6ded7efee49adc5648c1d4f54fed877",
+      "path": "plugins/Time_Lapse-2.1.1.jar"
+    },
+    {
+      "version": "2.1.0",
+      "sha256": "d615870023d33ab7d51929593696dea1b218e93b9f04eec61acf5f08159731d1",
+      "path": "plugins/Time_Stamper-2.1.0.jar"
+    },
+    {
+      "version": "25.0.2",
+      "sha256": "6e149bb5936c0fa33e569aa38fbf8e916cb55b36c87132f6a2f3464d65f37431",
+      "path": "plugins/ToAST_-25.0.2.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "6200aba0ece382f37c366a926108ac7af95a639f1b10c3d40f14d2438fb455fe",
+      "path": "plugins/TopoJ_-2.0.1.jar"
+    },
+    {
+      "version": "4.0.0",
+      "sha256": "f85a8c764d64b9f52cf4f026d5af7278549c65f304a3f759d33339259d0437f6",
+      "path": "plugins/Trainable_Segmentation-4.0.0.jar"
+    },
+    {
+      "version": "2.0.0",
+      "sha256": "8772e3e3bbbe81d206a96b53ae7079292af6fa4564c349197060932253ec3c49",
+      "path": "plugins/TrakEM2_-2.0.0.jar"
+    },
+    {
+      "version": "2.0.4",
+      "sha256": "7065dded020baf0da52d222ab498906079892e5655d1de795d34a264cd701b01",
+      "path": "plugins/TrakEM2_Archipelago-2.0.4.jar"
+    },
+    {
+      "version": "2.0.0",
+      "sha256": "972da6d5b49be7dcd7ea5276bd21d23f5edbd29e8d5bd6908ff4e870a4b798cc",
+      "path": "plugins/trakem2_tps-2.0.0.jar"
+    },
+    {
+      "version": "2.0.3",
+      "sha256": "1f57560551cedbb66756db7247a28a23957ebcea737ab42e87ed2c52d2166f18",
+      "path": "plugins/Vaa3d_Reader-2.0.3.jar"
+    },
+    {
+      "version": "1.0.3",
+      "sha256": "280aff9e48764add19c965f7186ba3cd6a9686cc4585da1241df4b1ef2b6494d",
+      "path": "plugins/Vaa3d_Writer-1.0.3.jar"
+    },
+    {
+      "version": "4.0.0",
+      "sha256": "af9344c42d41fb233a88bc33af0bd952e5fbb5e8e97f61172571c3750f8b79f6",
+      "path": "plugins/VIB_-4.0.0.jar"
+    },
+    {
+      "version": "2.0.1",
+      "sha256": "aecd41e8337140437fe21bf15a4922ceecbe30038a34a81d82b8486bf17235d6",
+      "path": "plugins/Video_Editing-2.0.1.jar"
+    },
+    {
+      "version": "2.5.6",
+      "sha256": "64ae35d781e926ca097b9094702d4ee4ba63a8abf38d0d5a4fb1f7822ccdab10",
+      "path": "plugins/View5D_-2.5.6.jar"
+    },
+    {
+      "version": "3.0.0",
+      "sha256": "dbadb83713bf4c0a7f5d60881eef543e2409fa84e05f82cbe90bfd4b740352d3",
+      "path": "plugins/Volume_Calculator-3.0.0.jar"
+    },
+    {
+      "version": "2.01.4",
+      "sha256": "9d252be541818a638679f66ef36d486565214c9711659a909233fb3e5d2a7711",
+      "path": "plugins/Volume_Viewer-2.01.4.jar"
+    },
+    {
+      "version": "1.1.3",
+      "sha256": "fce2136459f4d1a950b98ccbdd070f359ec32198d4b63941cecdf5cc3c07d823",
+      "path": "plugins/z_spacing-1.1.3.jar"
+    }
+  ],
+  "updaterIndexSha256": "8b0780ae132a8fc683f6deb29068c05ede357bc50bcca811f071cd916a526d10"
+}

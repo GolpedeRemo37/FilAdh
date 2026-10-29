@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="236" viewBox="0 0 610 236" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="15">
+  <title>Plugins &gt; FilAdh submenu in Fiji with the entries FilAdh and FilAdh Classifier</title>
+  <rect width="610" height="236" fill="#ffffff"/>
+  <!-- Fiji menu bar -->
+  <rect x="0" y="0" width="610" height="30" fill="#f3f3f3"/>
+  <line x1="0" y1="30" x2="610" y2="30" stroke="#d9d9d9"/>
+  <text x="12" y="20" fill="#000">File</text>
+  <text x="52" y="20" fill="#000">Edit</text>
+  <text x="94" y="20" fill="#000">Image</text>
+  <text x="148" y="20" fill="#000">Process</text>
+  <text x="214" y="20" fill="#000">Analyze</text>
+  <rect x="274" y="3" width="66" height="25" fill="#cce4f7"/>
+  <text x="282" y="20" fill="#000">Plugins</text>
+  <text x="352" y="20" fill="#000">Window</text>
+  <text x="414" y="20" fill="#000">Help</text>
+  <!-- Plugins menu (excerpt) -->
+  <rect x="274" y="30" width="170" height="196" fill="#f2f2f2" stroke="#a0a0a0"/>
+  <text x="298" y="58" fill="#6d6d6d">…</text>
+  <text x="298" y="90" fill="#000">Feature Extraction</text>
+  <path d="M430 84 l5 5 l-5 5 z" fill="#000"/>
+  <rect x="276" y="104" width="166" height="30" fill="#0078d7"/>
+  <text x="298" y="124" fill="#ffffff">FilAdh</text>
+  <path d="M430 114 l5 5 l-5 5 z" fill="#ffffff"/>
+  <text x="298" y="158" fill="#000">HDF5</text>
+  <path d="M430 152 l5 5 l-5 5 z" fill="#000"/>
+  <text x="298" y="192" fill="#6d6d6d">…</text>
+  <!-- FilAdh submenu -->
+  <rect x="442" y="104" width="160" height="74" fill="#f2f2f2" stroke="#a0a0a0"/>
+  <text x="456" y="128" fill="#000">FilAdh</text>
+  <text x="456" y="162" fill="#000">FilAdh Classifier</text>
+</svg>

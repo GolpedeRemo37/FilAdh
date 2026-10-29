@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.scijava</groupId><artifactId>pom-scijava</artifactId><version>45.0.0</version><relativePath/>
+  </parent>
+  <groupId>org.filadh</groupId><artifactId>filadh-fiji-plugin</artifactId><version>4.2.0</version>
+  <name>FilAdh</name>
+  <description>Segmentation of focal adhesions and classification of actin filaments in Fiji.</description>
+  <inceptionYear>2026</inceptionYear>
+  <!-- Override the parent's license metadata: no FilAdh license was supplied. -->
+  <licenses><license><name>NOASSERTION - see LICENSING.md</name><distribution>manual</distribution></license></licenses>
+  <properties>
+    <scijava.jvm.version>21</scijava.jvm.version>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Release timestamp fixes ZIP entry times and the inherited manifest date. -->
+    <project.build.outputTimestamp>2026-10-28T00:00:00Z</project.build.outputTimestamp>
+    <package-name>org.filadh.fiji</package-name>
+    <!-- JDLL is not managed by pom-scijava. Pin a released version. -->
+    <jdll.version>0.6.2</jdll.version>
+    <license.skip>true</license.skip>
+    <filadh.buildDirectory>${project.basedir}/target</filadh.buildDirectory>
+  </properties>
+  <repositories>
+    <repository><id>scijava.public</id><url>https://maven.scijava.org/content/groups/public</url><snapshots><enabled>false</enabled></snapshots></repository>
+  </repositories>
+  <dependencies>
+    <dependency><groupId>net.imagej</groupId><artifactId>ij</artifactId><scope>provided</scope></dependency>
+    <dependency><groupId>net.imglib2</groupId><artifactId>imglib2</artifactId><scope>provided</scope></dependency>
+    <dependency><groupId>ome</groupId><artifactId>bio-formats_plugins</artifactId><scope>provided</scope></dependency>
+    <dependency><groupId>io.bioimage</groupId><artifactId>dl-modelrunner</artifactId><version>${jdll.version}</version></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter-api</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter-engine</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build>
+    <directory>${filadh.buildDirectory}</directory>
+    <finalName>FilAdh_Fiji</finalName>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version><configuration><release>21</release></configuration></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-enforcer-plugin</artifactId><executions><execution><id>enforce-rules</id><configuration><rules><requireElements implementation="org.scijava.maven.plugin.enforcer.RequireElements"><elements combine.self="override"><element>name</element><element>description</element></elements></requireElements><requireJavaVersion><version>[21,26)</version></requireJavaVersion><requireMavenVersion><version>[3.9,)</version></requireMavenVersion></rules></configuration></execution></executions></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.4</version><configuration><systemPropertyVariables><filadh.layoutTest>true</filadh.layoutTest></systemPropertyVariables></configuration></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><configuration><archive><manifest><addClasspath>false</addClasspath></manifest><manifestEntries><Implementation-Title>FilAdh Fiji plugin</Implementation-Title><Implementation-Version>${project.version}</Implementation-Version><Implementation-Date>${project.build.outputTimestamp}</Implementation-Date><Implementation-Build>${project.version}</Implementation-Build><Build-Jdk-Spec>21</Build-Jdk-Spec></manifestEntries></archive></configuration></plugin>
+      
+    </plugins>
+  </build>
+  <profiles>
+    <profile>
+      <id>update-site</id>
+      <build><plugins><plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-dependency-plugin</artifactId>
+        <executions><execution><id>filadh-runtime-inputs</id><phase>package</phase><goals><goal>copy-dependencies</goal></goals>
+          <configuration><includeScope>runtime</includeScope><outputDirectory>${project.build.directory}/runtime-dependencies</outputDirectory></configuration>
+        </execution></executions>
+      </plugin></plugins></build>
+    </profile>
+  </profiles>
+</project>
+
+

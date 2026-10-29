@@ -1,0 +1,149 @@
+site_name: FilAdh
+site_description: >-
+  A Fiji/ImageJ plugin for deep-learning segmentation of focal adhesions and
+  actin stress fibres, with calibrated measurements and filament classification.
+site_author: FilAdh project
+copyright: FilAdh documentation — 4.2.0; original algorithm reference
+
+docs_dir: docs
+use_directory_urls: false
+
+theme:
+  name: material
+  language: en
+  # `false` uses the platform's own font stack instead of fetching Roboto from
+  # fonts.googleapis.com. Together with the vendored Mermaid below, this makes
+  # the built site load nothing from the internet.
+  font: false
+  icon:
+    logo: material/microscope
+    repo: fontawesome/brands/git-alt
+  features:
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tooltips
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.keys
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+
+# Mermaid is vendored locally rather than pulled from unpkg.com.
+# Material only fetches its CDN copy when `typeof mermaid === "undefined"`,
+# so loading it here keeps the built site fully self-contained: diagrams
+# render offline, behind a proxy, and on an air-gapped lab machine, and the
+# version cannot drift under us the way the floating `mermaid@11` tag can.
+extra_javascript:
+  - assets/javascripts/mermaid.min.js
+
+extra:
+  generator: false
+
+nav:
+  - Home: index.md
+
+  - FilAdh:
+      - Getting started:
+          - getting-started/index.md
+          - Install FilAdh: getting-started/installation.md
+          - Your first analysis: getting-started/first-run.md
+          - Sample data: getting-started/sample-data.md
+      - User guide:
+          - guide/index.md
+          - The FilAdh window: guide/interface.md
+          - Pixel size and calibration: guide/calibration.md
+          - Choosing parameters: guide/parameters.md
+          - Running batches (S/Z/T): guide/batch.md
+          - Reviewing and curating results: guide/review.md
+          - Understanding your output files: guide/outputs.md
+          - Reporting FilAdh in a paper: guide/reproducibility.md
+      - FilAdh Classifier:
+          - classifier/index.md
+          - Inputs, images and masks: classifier/inputs.md
+          - Running and outputs: classifier/running.md
+          - When the wrong image is chosen: classifier/wrong-image.md
+      - How it works:
+          - algorithms/index.md
+          - Focal adhesion pipeline: algorithms/focal-adhesions.md
+          - Actin filament pipeline: algorithms/filaments.md
+          - Filament classification: algorithms/classification.md
+          - The neural networks: algorithms/models.md
+      - Reference:
+          - reference/index.md
+          - Analysis settings: reference/parameters.md
+          - Measurements (CSV columns): reference/measurements.md
+          - Output files: reference/outputs.md
+          - Run metadata (JSON): reference/metadata.md
+
+  - Help:
+      - help/index.md
+      - Troubleshooting: help/troubleshooting.md
+      - FAQ: help/faq.md
+
+  - Developers:
+      - developer/index.md
+      - Building and testing: developer/build.md
+      - Preparing the Update Site: developer/update-site.md
+      - Dependency versions: developer/dependencies.md
+      - Maven build plugins: developer/build-plugins.md
+      - Architecture: developer/architecture.md
+      - Class and method inventory: developer/class-inventory.md
+      - Java ↔ Python walkthrough: developer/walkthrough.md
+      - Continuous integration: developer/continuous-integration.md
+
+  - About:
+      - about/index.md
+      - Build identity: about/build-identity.md
+      - Validation: about/validation.md
+      - Known issues and limitations: about/known-issues.md

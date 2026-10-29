@@ -1,0 +1,424 @@
+{
+  "name": "FilAdh",
+  "url": "https://sites.imagej.net/FilAdh/",
+  "uploadAccount": "Guillermo_Rey",
+  "version": "4.2.0",
+  "files": [
+    {
+      "path": "plugins/FilAdh_Fiji.jar",
+      "sha256": "19288dce6425f1277b6ef7d796fce59b1123a1203f552089fe5d36dd3c210a9e",
+      "updaterChecksum": "e39c6b25f4c235843735f5cdc12a411a7370337e",
+      "platform": "",
+      "bytes": 395224,
+      "timestamp": 20261028000002,
+      "dependencies": [
+        "jars/commons-codec-1.19.0.jar",
+        "jars/commons-compress-1.28.0.jar",
+        "jars/commons-io-2.20.0.jar",
+        "jars/commons-lang3-3.18.0.jar",
+        "jars/gson-2.14.0.jar",
+        "jars/jackson-annotations-2.19.2.jar",
+        "jars/jackson-core-2.19.2.jar",
+        "jars/jackson-databind-2.19.2.jar",
+        "jars/jna-5.14.0.jar",
+        "jars/jna-platform-5.14.0.jar",
+        "jars/snakeyaml-2.5.jar",
+        "jars/ij-1.54p.jar",
+        "jars/imglib2-8.0.0.jar",
+        "plugins/bio-formats_plugins-8.5.0.jar",
+        "jars/dl-modelrunner-0.6.2.jar",
+        "jars/jackson-dataformat-msgpack-0.9.5.jar",
+        "jars/msgpack-core-0.9.5.jar",
+        "models/FilAdhExact/fa_enhancement_jdll.pt",
+        "models/FilAdhExact/fa_segmentation_jdll.pt",
+        "models/FilAdhExact/filament_classifier_jdll.pt",
+        "models/FilAdhExact/sf_mask_tangent_jdll.pt",
+        "models/FilAdhExact/MODEL_MANIFEST.json",
+        "models/FilAdhExact/SHA256SUMS.txt",
+        "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/api-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/commons-compress-1.22.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/dl-modelrunner-pytorch-0.4.4.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/jna-5.13.0.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/pytorch-engine-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/pytorch-jni-2.0.0-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/slf4j-api-2.0.6.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/api-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/commons-compress-1.22.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/dl-modelrunner-pytorch-0.4.4.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/jna-5.13.0.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/pytorch-engine-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/pytorch-jni-2.0.0-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/slf4j-api-2.0.6.jar",
+        "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/api-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/commons-compress-1.22.jar",
+        "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/dl-modelrunner-pytorch-0.4.4.jar",
+        "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/jna-5.13.0.jar",
+        "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/pytorch-engine-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/pytorch-jni-2.0.0-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/slf4j-api-2.0.6.jar",
+        "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/api-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/commons-compress-1.22.jar",
+        "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/dl-modelrunner-pytorch-0.4.4.jar",
+        "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/jna-5.13.0.jar",
+        "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/pytorch-engine-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/pytorch-jni-2.0.0-0.22.1.jar",
+        "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/slf4j-api-2.0.6.jar"
+      ]
+    },
+    {
+      "path": "jars/dl-modelrunner-0.6.2.jar",
+      "sha256": "8611553a04f728560b1a00d96332f18fc4a064468ea94f534a6809602cc701a5",
+      "updaterChecksum": "7bbf232065848db04c87ba6831360a844b6a51a5",
+      "platform": "",
+      "bytes": 1052014,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "jars/jackson-dataformat-msgpack-0.9.5.jar",
+      "sha256": "33d6e278618226f75ef4c3d9b53672db976b1231533511c30d0258eed0f5d7c7",
+      "updaterChecksum": "f8f14b0343ecff8ea5c4d0a2618bcfc030709b26",
+      "platform": "",
+      "bytes": 34066,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "jars/msgpack-core-0.9.5.jar",
+      "sha256": "e446cef1cd934da5b626fd14a1479445ef368e11c87904b498b7fb43bc8b92c2",
+      "updaterChecksum": "b63ff5947c6dce770c3fe05cd08894adac5164c7",
+      "platform": "",
+      "bytes": 125341,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "models/FilAdhExact/fa_enhancement_jdll.pt",
+      "sha256": "e5d21dd37b09702395e8aab62dead656c8bf36ca62112f81db2a9ec98cefd20b",
+      "updaterChecksum": "1c2ad33978c50f3504ca95385f58095e980dc8e0",
+      "platform": "",
+      "bytes": 30485338,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "models/FilAdhExact/fa_segmentation_jdll.pt",
+      "sha256": "c71222910385a4add9d74b531e7cba22056885dd2cafc312cd920a69bfa22007",
+      "updaterChecksum": "eac224a7bc1890937848e7f601d74677d47525e8",
+      "platform": "",
+      "bytes": 10110519,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "models/FilAdhExact/filament_classifier_jdll.pt",
+      "sha256": "b9899c230fe7d3f616760d9aea582b5d9fe1890bf40db15f177fa476f4f652e6",
+      "updaterChecksum": "e607ebba53b770e775a07a9f4a78a953aec33d98",
+      "platform": "",
+      "bytes": 9768292,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "models/FilAdhExact/sf_mask_tangent_jdll.pt",
+      "sha256": "bce87060cf57898de04b2ec0a751970fd93278a83f5f4efd0bfed60cf9f6568a",
+      "updaterChecksum": "1ed891388e5df7bd1ccf75343963ac8e518759fb",
+      "platform": "",
+      "bytes": 9797388,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "models/FilAdhExact/MODEL_MANIFEST.json",
+      "sha256": "ebc006989ba27644a3b0b64273b5796bd0122f8f0d5de3f31fe5515bfab9ce63",
+      "updaterChecksum": "8583192ec7d5b15e95195b4c20aa2dbd8d7b9df7",
+      "platform": "",
+      "bytes": 5493,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "models/FilAdhExact/SHA256SUMS.txt",
+      "sha256": "0079019060a1feef9551e308ab7c0848d7ccedf801e4093135cbcad61de1065c",
+      "updaterChecksum": "08b7536256b5e05405dd61a190c7cd81faeeea9f",
+      "platform": "",
+      "bytes": 363,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/api-0.22.1.jar",
+      "sha256": "1aa9e0719fa134e5690796c705c35a01641f12925c22725756c7eb7f35cb84eb",
+      "updaterChecksum": "74a82f2a01fd706d027a350270c6d9b72b042d3d",
+      "platform": "linux-arm64",
+      "bytes": 831237,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/commons-compress-1.22.jar",
+      "sha256": "53d04a0efc7223baecaa303bd5d298eb0600e6b82b4076f9cecd558b97ba760b",
+      "updaterChecksum": "e62f8f4a4b0fe5b109f859de28e475442c3a5ba2",
+      "platform": "linux-arm64",
+      "bytes": 1039712,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/dl-modelrunner-pytorch-0.4.4.jar",
+      "sha256": "004633ad168ae3438b2e53a0834c29ca8c2637d4c63c55ad6550b9e068c17933",
+      "updaterChecksum": "b865c03c52cb74595fc27917949ab91799910310",
+      "platform": "linux-arm64",
+      "bytes": 31502,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/jna-5.13.0.jar",
+      "sha256": "66d4f819a062a51a1d5627bffc23fac55d1677f0e0a1feba144aabdd670a64bb",
+      "updaterChecksum": "ea8db6cd105f9c73bc01aa92f34d4dbfe868a9d1",
+      "platform": "linux-arm64",
+      "bytes": 1879325,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/pytorch-engine-0.22.1.jar",
+      "sha256": "ffd646505386188ac085ef07ab24cd24da817fd760ed306b885a9dbce515e627",
+      "updaterChecksum": "f18244bc89e55d18a056daf362c206eddd94a86a",
+      "platform": "linux-arm64",
+      "bytes": 89668,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/pytorch-jni-2.0.0-0.22.1.jar",
+      "sha256": "ccebb78ddeedb9a4b136164caf8bac2d61d0875f40708114b15c0457b1aa57c6",
+      "updaterChecksum": "b0e3740e043ef3d9c74b4db1fc55e2503dd1ba8f",
+      "platform": "linux-arm64",
+      "bytes": 5134206,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-arm64-cpu/slf4j-api-2.0.6.jar",
+      "sha256": "2f2a92d410b268139d7d63b75ed25e21995cfe4100c19bf23577cfdbc8077bda",
+      "updaterChecksum": "a2000bfe201cfc74386db5435a10cd8deeeeb1b2",
+      "platform": "linux-arm64",
+      "bytes": 62531,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/api-0.22.1.jar",
+      "sha256": "1aa9e0719fa134e5690796c705c35a01641f12925c22725756c7eb7f35cb84eb",
+      "updaterChecksum": "74a82f2a01fd706d027a350270c6d9b72b042d3d",
+      "platform": "linux64",
+      "bytes": 831237,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/commons-compress-1.22.jar",
+      "sha256": "53d04a0efc7223baecaa303bd5d298eb0600e6b82b4076f9cecd558b97ba760b",
+      "updaterChecksum": "e62f8f4a4b0fe5b109f859de28e475442c3a5ba2",
+      "platform": "linux64",
+      "bytes": 1039712,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/dl-modelrunner-pytorch-0.4.4.jar",
+      "sha256": "004633ad168ae3438b2e53a0834c29ca8c2637d4c63c55ad6550b9e068c17933",
+      "updaterChecksum": "b865c03c52cb74595fc27917949ab91799910310",
+      "platform": "linux64",
+      "bytes": 31502,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/jna-5.13.0.jar",
+      "sha256": "66d4f819a062a51a1d5627bffc23fac55d1677f0e0a1feba144aabdd670a64bb",
+      "updaterChecksum": "ea8db6cd105f9c73bc01aa92f34d4dbfe868a9d1",
+      "platform": "linux64",
+      "bytes": 1879325,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/pytorch-engine-0.22.1.jar",
+      "sha256": "ffd646505386188ac085ef07ab24cd24da817fd760ed306b885a9dbce515e627",
+      "updaterChecksum": "f18244bc89e55d18a056daf362c206eddd94a86a",
+      "platform": "linux64",
+      "bytes": 89668,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/pytorch-jni-2.0.0-0.22.1.jar",
+      "sha256": "ccebb78ddeedb9a4b136164caf8bac2d61d0875f40708114b15c0457b1aa57c6",
+      "updaterChecksum": "b0e3740e043ef3d9c74b4db1fc55e2503dd1ba8f",
+      "platform": "linux64",
+      "bytes": 5134206,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu/slf4j-api-2.0.6.jar",
+      "sha256": "2f2a92d410b268139d7d63b75ed25e21995cfe4100c19bf23577cfdbc8077bda",
+      "updaterChecksum": "a2000bfe201cfc74386db5435a10cd8deeeeb1b2",
+      "platform": "linux64",
+      "bytes": 62531,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/api-0.22.1.jar",
+      "sha256": "1aa9e0719fa134e5690796c705c35a01641f12925c22725756c7eb7f35cb84eb",
+      "updaterChecksum": "74a82f2a01fd706d027a350270c6d9b72b042d3d",
+      "platform": "macos-arm64",
+      "bytes": 831237,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/commons-compress-1.22.jar",
+      "sha256": "53d04a0efc7223baecaa303bd5d298eb0600e6b82b4076f9cecd558b97ba760b",
+      "updaterChecksum": "e62f8f4a4b0fe5b109f859de28e475442c3a5ba2",
+      "platform": "macos-arm64",
+      "bytes": 1039712,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/dl-modelrunner-pytorch-0.4.4.jar",
+      "sha256": "004633ad168ae3438b2e53a0834c29ca8c2637d4c63c55ad6550b9e068c17933",
+      "updaterChecksum": "b865c03c52cb74595fc27917949ab91799910310",
+      "platform": "macos-arm64",
+      "bytes": 31502,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/jna-5.13.0.jar",
+      "sha256": "66d4f819a062a51a1d5627bffc23fac55d1677f0e0a1feba144aabdd670a64bb",
+      "updaterChecksum": "ea8db6cd105f9c73bc01aa92f34d4dbfe868a9d1",
+      "platform": "macos-arm64",
+      "bytes": 1879325,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/pytorch-engine-0.22.1.jar",
+      "sha256": "ffd646505386188ac085ef07ab24cd24da817fd760ed306b885a9dbce515e627",
+      "updaterChecksum": "f18244bc89e55d18a056daf362c206eddd94a86a",
+      "platform": "macos-arm64",
+      "bytes": 89668,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/pytorch-jni-2.0.0-0.22.1.jar",
+      "sha256": "ccebb78ddeedb9a4b136164caf8bac2d61d0875f40708114b15c0457b1aa57c6",
+      "updaterChecksum": "b0e3740e043ef3d9c74b4db1fc55e2503dd1ba8f",
+      "platform": "macos-arm64",
+      "bytes": 5134206,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-macosx-arm64-cpu/slf4j-api-2.0.6.jar",
+      "sha256": "2f2a92d410b268139d7d63b75ed25e21995cfe4100c19bf23577cfdbc8077bda",
+      "updaterChecksum": "a2000bfe201cfc74386db5435a10cd8deeeeb1b2",
+      "platform": "macos-arm64",
+      "bytes": 62531,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/api-0.22.1.jar",
+      "sha256": "1aa9e0719fa134e5690796c705c35a01641f12925c22725756c7eb7f35cb84eb",
+      "updaterChecksum": "74a82f2a01fd706d027a350270c6d9b72b042d3d",
+      "platform": "win64",
+      "bytes": 831237,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/commons-compress-1.22.jar",
+      "sha256": "53d04a0efc7223baecaa303bd5d298eb0600e6b82b4076f9cecd558b97ba760b",
+      "updaterChecksum": "e62f8f4a4b0fe5b109f859de28e475442c3a5ba2",
+      "platform": "win64",
+      "bytes": 1039712,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/dl-modelrunner-pytorch-0.4.4.jar",
+      "sha256": "004633ad168ae3438b2e53a0834c29ca8c2637d4c63c55ad6550b9e068c17933",
+      "updaterChecksum": "b865c03c52cb74595fc27917949ab91799910310",
+      "platform": "win64",
+      "bytes": 31502,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/jna-5.13.0.jar",
+      "sha256": "66d4f819a062a51a1d5627bffc23fac55d1677f0e0a1feba144aabdd670a64bb",
+      "updaterChecksum": "ea8db6cd105f9c73bc01aa92f34d4dbfe868a9d1",
+      "platform": "win64",
+      "bytes": 1879325,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/pytorch-engine-0.22.1.jar",
+      "sha256": "ffd646505386188ac085ef07ab24cd24da817fd760ed306b885a9dbce515e627",
+      "updaterChecksum": "f18244bc89e55d18a056daf362c206eddd94a86a",
+      "platform": "win64",
+      "bytes": 89668,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/pytorch-jni-2.0.0-0.22.1.jar",
+      "sha256": "ccebb78ddeedb9a4b136164caf8bac2d61d0875f40708114b15c0457b1aa57c6",
+      "updaterChecksum": "b0e3740e043ef3d9c74b4db1fc55e2503dd1ba8f",
+      "platform": "win64",
+      "bytes": 5134206,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    },
+    {
+      "path": "engines/pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu/slf4j-api-2.0.6.jar",
+      "sha256": "2f2a92d410b268139d7d63b75ed25e21995cfe4100c19bf23577cfdbc8077bda",
+      "updaterChecksum": "a2000bfe201cfc74386db5435a10cd8deeeeb1b2",
+      "platform": "win64",
+      "bytes": 62531,
+      "timestamp": 20261028000002,
+      "dependencies": []
+    }
+  ],
+  "suppliedByFiji": [
+    "jars/commons-codec-1.19.0.jar",
+    "jars/commons-compress-1.28.0.jar",
+    "jars/commons-io-2.20.0.jar",
+    "jars/commons-lang3-3.18.0.jar",
+    "jars/gson-2.14.0.jar",
+    "jars/jackson-annotations-2.19.2.jar",
+    "jars/jackson-core-2.19.2.jar",
+    "jars/jackson-databind-2.19.2.jar",
+    "jars/jna-5.14.0.jar",
+    "jars/jna-platform-5.14.0.jar",
+    "jars/snakeyaml-2.5.jar",
+    "jars/ij-1.54p.jar",
+    "jars/imglib2-8.0.0.jar",
+    "plugins/bio-formats_plugins-8.5.0.jar"
+  ],
+  "platformValidation": {
+    "linux-arm64": "packaged, not runtime tested",
+    "macos-arm64": "packaged, not runtime tested",
+    "linux64": "packaged, not runtime tested",
+    "win64": "Windows CPU smoke test required for each release"
+  }
+}
