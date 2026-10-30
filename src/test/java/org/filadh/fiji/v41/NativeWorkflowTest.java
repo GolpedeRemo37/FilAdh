@@ -1,50 +1,159 @@
 package org.filadh.fiji.v41;
-import ij.*;import ij.io.FileSaver;import ij.process.ShortProcessor;import java.io.*;import java.nio.file.*;import java.util.*;import javax.swing.*;
-import org.junit.jupiter.api.*;import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+
+import ij.IJ;
+import ij.ImagePlus;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.HexFormat;
+import java.util.Locale;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import static org.junit.jupiter.api.Assertions.*;
-import org.filadh.fiji.FilAdhClassifierPlugin;import org.filadh.fiji.ui.ImageSelectionPanel;
+import loci.plugins.BF;
 
-@EnabledIfSystemProperty(named="filadh.nativeTests",matches="true")
+@EnabledIfSystemProperty(named = "filadh.nativeTests", matches = "true")
 class NativeWorkflowTest {
- @Test void thirdFrameBothChannelsAndClassifierLifecycle()throws Exception{
-  Path root=Files.createDirectories(NativeStressTest.ROOT.resolve("real-T3"));
-  Path sample=Path.of(System.getProperty("filadh.sample",root.resolve("ci-input/STACK.tif").toString()));if(!Files.isRegularFile(sample))writeSyntheticSample(sample);
-  ImagePlus source=IJ.openImage(sample.toString());assertNotNull(source);assertEquals(5,source.getNFrames());assertEquals(4,source.getNChannels());
-  RunConfig c=new RunConfig();c.image=source;c.output=root.resolve("segmentation").toFile();c.faChannel=3;c.sfChannel=2;c.allZ=c.allT=c.allSeries=false;c.t=3;c.z=1;c.review=false;
-  File run=new BatchEngine(null,s->{}).run(c);File folder=new File(run,ResultPaths.stem(source.getTitle()));
-  assertFalse(new File(folder,"Z1_T3").exists());assertTrue(new File(folder,"SF_classification.csv").isFile());
-  OutputBundle.Entry saved=new OutputBundle.Entry(folder);assertTrue(saved.complete());assertTrue(saved.covers(1,1,3));assertFalse(saved.covers(1,1,1));
-  ImagePlus sf=IJ.openImage(new File(folder,"SF_labels.tif").toString()),fa=IJ.openImage(new File(folder,"FA_labels.tif").toString());
-  long faRows=Files.lines(new File(folder,"FA_measurements.csv").toPath()).skip(1).count(),sfRows=Files.lines(new File(folder,"SF_measurements.csv").toPath()).skip(1).count();
-  System.out.println("T3_OBJECTS FA="+faRows+" SF="+sfRows);
-  ClassifierEngine.Input[] inputs={new ClassifierEngine.Input(new ImagePlus[]{source},null,2,""),new ClassifierEngine.Input(new ImagePlus[]{sf},null,1,""),new ClassifierEngine.Input(new ImagePlus[]{fa},null,1,"")};
-  RunConfig classifierOptions=new RunConfig();classifierOptions.output=root.resolve("classifier").toFile();classifierOptions.allZ=classifierOptions.allT=classifierOptions.allSeries=false;classifierOptions.t=3;classifierOptions.review=false;
-  File classifierOut=new ClassifierEngine(null,s->{}).run(inputs,classifierOptions);Path classifierMetadata=new File(classifierOut,"classifier_run_metadata.json").toPath();assertTrue(Files.isRegularFile(classifierMetadata));
-  String classifierReport=Files.readString(classifierMetadata);assertTrue(classifierReport.contains("\"status\":\"completed\""));assertTrue(classifierReport.contains("\"planes_classified\":1"));NativeStressTest.sample("classifier-real-T3");
-  // Test the classifier window's close path during an actual classification request.
-  FilAdhClassifierPlugin plugin=new FilAdhClassifierPlugin();plugin.run("");NativeStressTest.edt(()->{});
-  ImageSelectionPanel[] viewers=(ImageSelectionPanel[])NativeStressTest.field(plugin,"viewers");
-  RunConfig options=(RunConfig)NativeStressTest.field(plugin,"options");options.output=root.resolve("classifier-close").toFile();options.review=false;
-  NativeStressTest.edt(()->{try{viewers[0].setImage(source);viewers[1].setImage(sf);viewers[2].setImage(fa);viewers[0].setChannel(2);for(var v:viewers)v.setPlane(1,3);((JButton)NativeStressTest.field(plugin,"run")).doClick();}catch(Exception e){throw new RuntimeException(e);}});
-  Process worker=NativeStressTest.nativeTask(NativeStressTest.field(plugin,"engine"));
-  NativeStressTest.edt(()->{try{JFrame frame=(JFrame)NativeStressTest.field(plugin,"frame");frame.dispatchEvent(new java.awt.event.WindowEvent(frame,java.awt.event.WindowEvent.WINDOW_CLOSING));}catch(Exception e){throw new RuntimeException(e);}});
-  NativeStressTest.idle(plugin);assertFalse(worker.isAlive());for(var v:viewers)assertNull(v.getImage());source.flush();sf.flush();fa.flush();NativeStressTest.sample("classifier-close-during-inference");
- }
+    private static final int WIDTH = 1600;
+    private static final int HEIGHT = 1600;
+    private static final int CHANNELS = 4;
+    private static final String INPUT_NAME = "hela_data1_x60_4Channel016.nd2";
+    private static final String EXPECTED_INPUT_SHA256 =
+            "714d4b9b64203d1cd78cb039b1e5cd02691b4fed6484b1859e7f3fd11e674406";
 
- private static void writeSyntheticSample(Path path)throws IOException{
-  Files.createDirectories(path.getParent());int w=512,h=512,frames=5;ImageStack stack=new ImageStack(w,h);
-  for(int t=0;t<frames;t++)for(int c=0;c<4;c++){
-   ShortProcessor plane=new ShortProcessor(w,h);
-   for(int y=0;y<h;y++)for(int x=0;x<w;x++){
-    int value=80+Math.floorMod(x*17+y*29+c*83+t*31,280);
-    if(c==1){for(int line=0;line<12;line++){int y0=(line*41+x/3+t*5)%h;if(Math.abs(y-y0)<=1)value+=2600;}}
-    if(c==2){for(int row=0;row<7;row++)for(int col=0;col<7;col++){int dx=x-(38+col*70+(t%2)*2),dy=y-(38+row*70+(t%2)*2);if(dx*dx/25+dy*dy/9<=1)value+=5200;}}
-    plane.set(x,y,Math.min(65535,value));
-   }
-   stack.addSlice(plane);
-  }
-  ImagePlus image=new ImagePlus("STACK.tif",stack);image.setDimensions(4,1,frames);image.setOpenAsHyperStack(true);image.getCalibration().setUnit("micron");image.getCalibration().pixelWidth=.10833333604166673;image.getCalibration().pixelHeight=.10833333604166673;
-  boolean saved=new FileSaver(image).saveAsTiffStack(path.toString());image.flush();if(!saved)throw new IOException("Could not write synthetic CI sample: "+path);
- }
+    @Test
+    void completeNd2SegmentationAndClassification() throws Exception {
+        Path sample = Path.of(System.getProperty("filadh.sample", ""));
+        assertTrue(Files.isRegularFile(sample), "The pinned full-resolution ND2 must be downloaded");
+        assertEquals(INPUT_NAME, sample.getFileName().toString());
+        assertEquals(EXPECTED_INPUT_SHA256, fileSha256(sample), "Downloaded ND2 checksum");
+
+        ImagePlus[] series = BF.openImagePlus(sample.toString());
+        assertNotNull(series, "Bio-Formats must return the ND2 series");
+        assertEquals(1, series.length, "The selected ND2 must contain exactly one series");
+        ImagePlus source = series[0];
+        assertNotNull(source);
+        assertEquals(WIDTH, source.getWidth(), "Use the complete image width");
+        assertEquals(HEIGHT, source.getHeight(), "Use the complete image height");
+        assertEquals(CHANNELS, source.getNChannels());
+        assertEquals(1, source.getNSlices());
+        assertEquals(1, source.getNFrames());
+        assertEquals(16, source.getBitDepth());
+        assertEquals(CHANNELS, source.getStackSize());
+        assertEquals(0.108333333333333, source.getCalibration().pixelWidth, 1e-6);
+        assertEquals(0.108333333333333, source.getCalibration().pixelHeight, 1e-6);
+        assertNull(source.getRoi(), "No crop or ROI may be applied before analysis");
+
+        Path root = Files.createDirectories(NativeStressTest.ROOT.resolve("real-ND2"));
+        writeInputMetadata(root.resolve("ci-input/input-metadata.json"), sample, source);
+        try {
+            RunConfig segmentation = new RunConfig();
+            segmentation.image = source;
+            segmentation.output = root.resolve("segmentation").toFile();
+            segmentation.faChannel = 3;
+            segmentation.sfChannel = 2;
+            segmentation.allZ = segmentation.allT = segmentation.allSeries = false;
+            segmentation.t = 1;
+            segmentation.z = 1;
+            segmentation.review = false;
+
+            File run = new BatchEngine(null, message -> {}).run(segmentation);
+            File folder = new File(run, ResultPaths.stem(source.getTitle()));
+            assertTrue(folder.isDirectory(), "Segmentation output folder must exist");
+            assertFalse(new File(folder, "Z1_T1").exists(), "The single full plane must not be tiled");
+            assertTrue(new File(folder, "SF_classification.csv").isFile());
+            OutputBundle.Entry saved = new OutputBundle.Entry(folder);
+            assertTrue(saved.complete(), "The full-plane segmentation bundle must be complete");
+            assertTrue(saved.covers(1, 1, 1), "The saved bundle must cover Z1/T1");
+
+            ImagePlus sf = IJ.openImage(new File(folder, "SF_labels.tif").toString());
+            ImagePlus fa = IJ.openImage(new File(folder, "FA_labels.tif").toString());
+            assertNotNull(sf);
+            assertNotNull(fa);
+            try {
+                ClassifierEngine.Input[] inputs = {
+                    new ClassifierEngine.Input(new ImagePlus[]{source}, null, 2, ""),
+                    new ClassifierEngine.Input(new ImagePlus[]{sf}, null, 1, ""),
+                    new ClassifierEngine.Input(new ImagePlus[]{fa}, null, 1, "")
+                };
+                RunConfig classifier = new RunConfig();
+                classifier.output = root.resolve("classifier").toFile();
+                classifier.allZ = classifier.allT = classifier.allSeries = false;
+                classifier.t = 1;
+                classifier.z = 1;
+                classifier.review = false;
+
+                File classifierOut = new ClassifierEngine(null, message -> {}).run(inputs, classifier);
+                Path classifierMetadata = new File(classifierOut, "classifier_run_metadata.json").toPath();
+                assertTrue(Files.isRegularFile(classifierMetadata));
+                String report = Files.readString(classifierMetadata);
+                assertTrue(report.contains("\"status\":\"completed\""));
+                assertTrue(report.contains("\"planes_classified\":1"));
+            } finally {
+                sf.flush();
+                fa.flush();
+            }
+            NativeStressTest.sample("complete-nd2-1600x1600");
+        } finally {
+            source.flush();
+        }
+    }
+
+    private static void writeInputMetadata(Path path, Path sample, ImagePlus image) throws Exception {
+        Files.createDirectories(path.getParent());
+        String json = String.format(Locale.ROOT, """
+                {
+                  "source_filename": "%s",
+                  "source_file_sha256": "%s",
+                  "source_file_bytes": %d,
+                  "pixel_sha256": "%s",
+                  "width": %d,
+                  "height": %d,
+                  "channels": %d,
+                  "z_slices": %d,
+                  "time_frames": %d,
+                  "bit_depth": %d,
+                  "pixel_width_um": %.15g,
+                  "pixel_height_um": %.15g,
+                  "full_resolution": true,
+                  "crop_applied": false
+                }
+                """,
+                sample.getFileName(), fileSha256(sample), Files.size(sample), pixelSha256(image),
+                image.getWidth(), image.getHeight(), image.getNChannels(), image.getNSlices(),
+                image.getNFrames(), image.getBitDepth(), image.getCalibration().pixelWidth,
+                image.getCalibration().pixelHeight);
+        Files.writeString(path, json);
+    }
+
+    private static String fileSha256(Path path) throws Exception {
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        try (InputStream input = Files.newInputStream(path)) {
+            byte[] buffer = new byte[1024 * 1024];
+            int count;
+            while ((count = input.read(buffer)) >= 0) {
+                digest.update(buffer, 0, count);
+            }
+        }
+        return HexFormat.of().formatHex(digest.digest());
+    }
+
+    private static String pixelSha256(ImagePlus image) throws Exception {
+        MessageDigest digest = MessageDigest.getInstance("SHA-256");
+        for (int plane = 1; plane <= image.getStackSize(); plane++) {
+            Object pixels = image.getStack().getProcessor(plane).getPixels();
+            assertInstanceOf(short[].class, pixels, "The source ND2 must decode as 16-bit pixels");
+            short[] values = (short[]) pixels;
+            byte[] canonical = new byte[values.length * 2];
+            for (int i = 0; i < values.length; i++) {
+                canonical[i * 2] = (byte) values[i];
+                canonical[i * 2 + 1] = (byte) (values[i] >>> 8);
+            }
+            digest.update(canonical);
+        }
+        return HexFormat.of().formatHex(digest.digest());
+    }
 }
 

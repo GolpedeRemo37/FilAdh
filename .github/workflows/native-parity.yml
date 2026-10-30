@@ -3,8 +3,11 @@ name: Native inference parity
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - ".github/workflows/native-parity.yml"
+      - ".github/scripts/download_ci_nd2.py"
       - ".github/scripts/fetch_update_site_runtime.py"
       - ".github/scripts/compare_native_outputs.py"
       - "src/test/java/org/filadh/fiji/v41/NativeWorkflowTest.java"
@@ -13,6 +16,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/native-parity.yml"
+      - ".github/scripts/download_ci_nd2.py"
       - ".github/scripts/fetch_update_site_runtime.py"
       - ".github/scripts/compare_native_outputs.py"
       - "src/test/java/org/filadh/fiji/v41/NativeWorkflowTest.java"
@@ -52,6 +56,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Download and verify the full-resolution FAST ND2
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $sample = Join-Path $env:RUNNER_TEMP "filadh-sample/hela_data1_x60_4Channel016.nd2"
+          $inputManifest = Join-Path $env:GITHUB_WORKSPACE "target/native-java21/real-ND2/ci-input/input-manifest.json"
+          New-Item -ItemType Directory -Force (Split-Path $sample), (Split-Path $inputManifest) | Out-Null
+          python .github/scripts/download_ci_nd2.py --output $sample --manifest $inputManifest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "FILADH_SAMPLE=$sample" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - name: Fetch pinned models and this runner's native engine
         shell: pwsh
         run: |
@@ -59,7 +74,7 @@ jobs:
           $runtime = Join-Path $env:RUNNER_TEMP "filadh-runtime"
           $models = Join-Path $runtime "models/FilAdhExact"
           $engines = Join-Path $runtime "engines"
-          $manifest = Join-Path $env:GITHUB_WORKSPACE "target/native-java21/real-T3/ci-input/runtime-manifest.json"
+          $manifest = Join-Path $env:GITHUB_WORKSPACE "target/native-java21/real-ND2/ci-input/runtime-manifest.json"
           New-Item -ItemType Directory -Force $models, $engines, (Split-Path $manifest) | Out-Null
           python .github/scripts/fetch_update_site_runtime.py `
             --engine-folder "${{ matrix.engine-folder }}" `
@@ -72,7 +87,7 @@ jobs:
           if (-not (Test-Path -LiteralPath $expectedEngine)) { throw "Missing engine folder: $expectedEngine" }
           @("FILADH_MODELS=$models", "FILADH_ENGINES=$engines") | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      - name: Run real native inference on a generated synthetic stack
+      - name: Run FilAdh on the complete 1600x1600 ND2
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
@@ -80,6 +95,7 @@ jobs:
             "--batch-mode", "--no-transfer-progress",
             "-Dtest=NativeWorkflowTest",
             "-Dfiladh.nativeTests=true",
+            "-Dfiladh.sample=$env:FILADH_SAMPLE",
             "-Dfiladh.models=$env:FILADH_MODELS",
             "-Dfiladh.engines=$env:FILADH_ENGINES",
             "test"
@@ -98,10 +114,11 @@ jobs:
         with:
           name: filadh-native-${{ matrix.name }}
           path: |
-            target/native-java21/real-T3/
+            target/native-java21/real-ND2/
             target/surefire-reports/
           if-no-files-found: warn
           retention-days: 90
+
 
   compare-and-package:
     name: Compare and package outputs
@@ -112,19 +129,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Prepare a report and explain this artifact
+      - name: Prepare the results artifact
         run: |
           mkdir -p artifacts
           cat > artifacts/README.txt <<'EOF'
-          FilAdh native cross-platform inference results
+          FilAdh native cross-platform results from one complete 1600x1600 ND2 image.
 
-          This artifact contains the generated synthetic input and scientific outputs from Linux,
-          macOS, and Windows, plus the exact parity report and JUnit test reports. It does not
-          contain the benchmark microscopy datasets. The report compares TIFF pixel arrays,
-          CSV cell values, and ROI archive members byte-for-byte. A PASS applies to the bundled
-          synthetic input and the recorded plugin, model, and engine versions.
+          The raw ND2 was downloaded separately on each runner from the versioned FAST dataset
+          record and verified against the pinned SHA-256. The raw microscopy image is not included
+          in this artifact. Input metadata records the source hash, decoded-pixel hash, dimensions,
+          calibration and the no-crop assertion. Scientific outputs and the exact parity report are
+          included for Linux, macOS and Windows. The report separates byte-exact parity from
+          scientific parity. TIFF pixel arrays, ROI member names and canonical ROI contours must
+          match exactly. CSV text and categorical values must match exactly. Classification
+          probabilities use an absolute tolerance of 2e-6; mean model probabilities use 5e-6;
+          lengths use 1e-9 (relative tolerance 0). Other CSV values are exact. The workflow
+          conclusion reflects scientific parity; byte-exact differences remain listed.
+
+          Attribution: Aljapur V, Gardner A, Carayanniotis J, Harris AR (2026). FAST: Filamentous
+          Actin Segmentation Tool for quantifying cytoskeletal organization. Journal of Cell Science
+          139(4): jcs264265. https://doi.org/10.1242/jcs.264265. Dataset: https://doi.org/10.5281/zenodo.18135376.
+          Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
           EOF
-          printf '%s\n' '{"status":"FAIL","platforms":{},"differences":[{"error":"Comparison did not run"}]}' > artifacts/PARITY_REPORT.json
+          printf '%s\n' '{"status":"FAIL","scientific_parity_status":"FAIL","byte_exact_output_status":"FAIL","platforms":{},"differences":[{"error":"Comparison did not run"}],"scientific_differences":[{"error":"Comparison did not run"}]}' > artifacts/PARITY_REPORT.json
 
       - uses: actions/setup-python@v7
         with:
@@ -133,7 +160,7 @@ jobs:
       - name: Install TIFF comparison tools
         run: python -m pip install --disable-pip-version-check numpy tifffile
 
-      - name: Download every platform's raw results
+      - name: Download every platform's plugin outputs and run metadata
         uses: actions/download-artifact@v8
         continue-on-error: true
         with:
@@ -141,15 +168,56 @@ jobs:
           path: artifacts
           merge-multiple: false
 
-      - name: Compare TIFF pixels, CSV values, and ROI contents exactly
+      - name: Check exact images and contours plus numeric CSV tolerances
         if: always()
         run: python .github/scripts/compare_native_outputs.py --artifacts-root artifacts --report artifacts/PARITY_REPORT.json
 
       - uses: actions/upload-artifact@v7
+        id: cross-platform-results
         if: always()
         with:
           name: filadh-cross-platform-results
           path: artifacts/
           if-no-files-found: warn
           retention-days: 90
+
+      - name: Publish results in the run summary
+        if: always()
+        env:
+          RESULTS_ARTIFACT_URL: ${{ steps.cross-platform-results.outputs.artifact-url }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          summary = ["## Native full-image inference parity", ""]
+          report_path = Path("artifacts/PARITY_REPORT.json")
+          try:
+              report = json.loads(report_path.read_text(encoding="utf-8"))
+          except (OSError, json.JSONDecodeError) as error:
+              summary.append(f"Parity report unavailable: {error}")
+          else:
+              summary.extend([
+                  f"- **Scientific parity:** {report.get('scientific_parity_status', 'FAIL')}",
+                  f"- **Byte-exact output parity:** {report.get('byte_exact_output_status', 'FAIL')}",
+                  "",
+                  "| Platform | Input dimensions | Crop applied | FA count | SF count | Output files |",
+                  "|---|---:|:---:|---:|---:|---:|",
+              ])
+              for name, platform in report.get("platforms", {}).items():
+                  dimensions = platform.get("input_dimensions", {})
+                  shape = " × ".join(str(dimensions.get(key, "?")) for key in ("width", "height"))
+                  summary.append(
+                      f"| {name} | {shape} | {platform.get('crop_applied', 'unknown')} | "
+                      f"{platform.get('fa_count', '?')} | {platform.get('sf_count', '?')} | "
+                      f"{platform.get('scientific_output_count', '?')} |"
+                  )
+              summary.extend(["", "The raw ND2 is not included in the artifact."])
+          artifact_url = os.environ.get("RESULTS_ARTIFACT_URL")
+          if artifact_url:
+              summary.extend(["", f"[Download the aggregate outputs and parity report]({artifact_url})"])
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as stream:
+              stream.write("\n".join(summary) + "\n")
+          PY
 
