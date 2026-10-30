@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import java.util.Locale;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import static org.junit.jupiter.api.Assertions.*;
@@ -102,7 +103,7 @@ class NativeWorkflowTest {
 
     private static void writeInputMetadata(Path path, Path sample, ImagePlus image) throws Exception {
         Files.createDirectories(path.getParent());
-        String json = """
+        String json = String.format(Locale.ROOT, """
                 {
                   "source_filename": "%s",
                   "source_file_sha256": "%s",
@@ -119,7 +120,7 @@ class NativeWorkflowTest {
                   "full_resolution": true,
                   "crop_applied": false
                 }
-                """.formatted(
+                """,
                 sample.getFileName(), fileSha256(sample), Files.size(sample), pixelSha256(image),
                 image.getWidth(), image.getHeight(), image.getNChannels(), image.getNSlices(),
                 image.getNFrames(), image.getBitDepth(), image.getCalibration().pixelWidth,
