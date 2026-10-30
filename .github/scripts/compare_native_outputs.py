@@ -17,6 +17,7 @@ import tifffile
 
 
 PLATFORMS = ("linux-x64", "macos-arm64", "windows-x64")
+EXPECTED_INPUT_SHA256 = "714d4b9b64203d1cd78cb039b1e5cd02691b4fed6484b1859e7f3fd11e674406"
 SCIENCE_SUFFIXES = {".tif", ".tiff", ".csv", ".zip"}
 REQUIRED_SEGMENTATION_OUTPUTS = {
     "FA_labels.tif",
@@ -114,6 +115,13 @@ def read_json(path: Path, description: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def locate_one(root: Path, pattern: str, description: str) -> Path:
+    found = list(root.rglob(pattern))
+    if len(found) != 1:
+        raise ValueError(f"Expected one {description} under {root}, found {len(found)}")
+    return found[0]
+
+
 def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
     real_nd2 = artifact_root / "target/native-java21/real-ND2"
     input_manifest = read_json(real_nd2 / "ci-input/input-manifest.json", "ND2 source manifest")
@@ -121,8 +129,12 @@ def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
     runtime_manifest = read_json(real_nd2 / "ci-input/runtime-manifest.json", "runtime manifest")
 
     expected_file_hash = input_manifest["source_file_sha256"]
+    if expected_file_hash != EXPECTED_INPUT_SHA256:
+        raise ValueError(f"{platform}: source manifest does not pin the expected FAST ND2")
     if input_metadata.get("source_file_sha256") != expected_file_hash:
         raise ValueError(f"{platform}: tested input file differs from the pinned source hash")
+    if input_metadata.get("source_file_bytes") != input_manifest["source_file_bytes"]:
+        raise ValueError(f"{platform}: tested input file size differs from the source manifest")
     if input_metadata.get("source_filename") != input_manifest["source_filename"]:
         raise ValueError(f"{platform}: tested input filename differs from the pinned source")
     dimensions = {
@@ -147,10 +159,10 @@ def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
         raise ValueError(f"{platform}: expected 16-bit ND2 pixels")
 
     models = runtime_manifest["models"]
-    segmentation_metadata = read_json(
-        next(iter((real_nd2 / "segmentation").rglob("run_metadata.json"))),
-        "segmentation run metadata",
+    segmentation_metadata_path = locate_one(
+        real_nd2 / "segmentation", "run_metadata.json", "segmentation run metadata"
     )
+    segmentation_metadata = read_json(segmentation_metadata_path, "segmentation run metadata")
     if segmentation_metadata.get("plugin_version") != "4.2.0":
         raise ValueError(f"{platform}: wrong plugin version {segmentation_metadata.get('plugin_version')}")
     if segmentation_metadata.get("status") != "completed":
@@ -165,7 +177,9 @@ def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
     if len(jobs) != 1 or jobs[0].get("z") != 1 or jobs[0].get("t") != 1:
         raise ValueError(f"{platform}: expected segmentation on Z1/T1")
 
-    classifier_metadata_path = next((real_nd2 / "classifier").rglob("classifier_run_metadata.json"))
+    classifier_metadata_path = locate_one(
+        real_nd2 / "classifier", "classifier_run_metadata.json", "classifier run metadata"
+    )
     classifier_metadata = read_json(classifier_metadata_path, "classifier run metadata")
     if classifier_metadata.get("version") != "4.2.0":
         raise ValueError(f"{platform}: wrong classifier version {classifier_metadata.get('version')}")
@@ -225,6 +239,9 @@ def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
         "classifier_planes_saved": classifier_metadata["planes_saved"],
         "classifier_planes_classified": classifier_metadata["planes_classified"],
         "scientific_output_count": len(results),
+        "scientific_outputs": {
+            key: compact_signature(value) for key, value in sorted(results.items())
+        },
     }
     return summary, results
 
