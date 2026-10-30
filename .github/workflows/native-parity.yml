@@ -119,45 +119,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
-      - name: Publish results in the run summary
-        if: always()
-        env:
-          RESULTS_ARTIFACT_URL: ${{ steps.cross-platform-results.outputs.artifact-url }}
-        run: |
-          python - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-
-          summary = ["## Native full-image inference parity", ""]
-          report_path = Path("artifacts/PARITY_REPORT.json")
-          try:
-              report = json.loads(report_path.read_text(encoding="utf-8"))
-          except (OSError, json.JSONDecodeError) as error:
-              summary.append(f"Parity report unavailable: {error}")
-          else:
-              summary.extend([
-                  f"- **Scientific parity:** {report.get('scientific_parity_status', 'FAIL')}",
-                  f"- **Byte-exact output parity:** {report.get('byte_exact_output_status', 'FAIL')}",
-                  "",
-                  "| Platform | Input dimensions | Crop applied | FA count | SF count | Output files |",
-                  "|---|---:|:---:|---:|---:|---:|",
-              ])
-              for name, platform in report.get("platforms", {}).items():
-                  dimensions = platform.get("input_dimensions", {})
-                  shape = " × ".join(str(dimensions.get(key, "?")) for key in ("width", "height"))
-                  summary.append(
-                      f"| {name} | {shape} | {platform.get('crop_applied', 'unknown')} | "
-                      f"{platform.get('fa_count', '?')} | {platform.get('sf_count', '?')} | "
-                      f"{platform.get('scientific_output_count', '?')} |"
-                  )
-              summary.extend(["", "The raw ND2 is not included in the artifact."])
-          artifact_url = os.environ.get("RESULTS_ARTIFACT_URL")
-          if artifact_url:
-              summary.extend(["", f"[Download the aggregate outputs and parity report]({artifact_url})"])
-          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as stream:
-              stream.write("\n".join(summary) + "\n")
-          PY
 
   compare-and-package:
     name: Compare and package outputs
@@ -219,4 +180,44 @@ jobs:
           path: artifacts/
           if-no-files-found: warn
           retention-days: 90
+
+      - name: Publish results in the run summary
+        if: always()
+        env:
+          RESULTS_ARTIFACT_URL: ${{ steps.cross-platform-results.outputs.artifact-url }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          summary = ["## Native full-image inference parity", ""]
+          report_path = Path("artifacts/PARITY_REPORT.json")
+          try:
+              report = json.loads(report_path.read_text(encoding="utf-8"))
+          except (OSError, json.JSONDecodeError) as error:
+              summary.append(f"Parity report unavailable: {error}")
+          else:
+              summary.extend([
+                  f"- **Scientific parity:** {report.get('scientific_parity_status', 'FAIL')}",
+                  f"- **Byte-exact output parity:** {report.get('byte_exact_output_status', 'FAIL')}",
+                  "",
+                  "| Platform | Input dimensions | Crop applied | FA count | SF count | Output files |",
+                  "|---|---:|:---:|---:|---:|---:|",
+              ])
+              for name, platform in report.get("platforms", {}).items():
+                  dimensions = platform.get("input_dimensions", {})
+                  shape = " × ".join(str(dimensions.get(key, "?")) for key in ("width", "height"))
+                  summary.append(
+                      f"| {name} | {shape} | {platform.get('crop_applied', 'unknown')} | "
+                      f"{platform.get('fa_count', '?')} | {platform.get('sf_count', '?')} | "
+                      f"{platform.get('scientific_output_count', '?')} |"
+                  )
+              summary.extend(["", "The raw ND2 is not included in the artifact."])
+          artifact_url = os.environ.get("RESULTS_ARTIFACT_URL")
+          if artifact_url:
+              summary.extend(["", f"[Download the aggregate outputs and parity report]({artifact_url})"])
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as stream:
+              stream.write("\n".join(summary) + "\n")
+          PY
 
