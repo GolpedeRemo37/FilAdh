@@ -139,7 +139,7 @@ jobs:
           included for Linux, macOS and Windows. The report separates byte-exact parity from
           scientific parity. TIFF pixel arrays, ROI member names and canonical ROI contours must
           match exactly. CSV text and categorical values must match exactly; floating-point
-          probabilities and model-probability means use an absolute tolerance of 2e-6, and lengths
+          classification probabilities use an absolute tolerance of 2e-6, mean model probabilities use 5e-6, and lengths
           use an absolute tolerance of 1e-9 (relative tolerance 0). Other CSV values are exact.
           The workflow conclusion reflects scientific parity; byte-exact differences remain listed.
 
