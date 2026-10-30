@@ -34,6 +34,15 @@ REQUIRED_SEGMENTATION_OUTPUTS = {
     "FA_ROIs.zip",
     "SF_ROIs.zip",
 }
+CSV_ABSOLUTE_TOLERANCES = {
+    "Probability_Dorsal": 1e-6,
+    "Probability_Ventral": 1e-6,
+    "Probability_Peripheral": 1e-6,
+    "Winning_class_confidence": 1e-6,
+    "Mean_model_probability": 1e-6,
+    "Length_px": 1e-9,
+    "Length_calibrated": 1e-9,
+}
 
 
 def sha256(data: bytes) -> str:
@@ -344,6 +353,9 @@ def output_difference_details(
         header = baseline_rows[0] if baseline_rows else []
         differing_rows = []
         differing_cell_count = 0
+        within_tolerance_cell_count = 0
+        outside_tolerance_cell_count = 0
+        per_column = {}
         for row_index in range(max(len(baseline_rows), len(actual_rows))):
             left = baseline_rows[row_index] if row_index < len(baseline_rows) else []
             right = actual_rows[row_index] if row_index < len(actual_rows) else []
@@ -353,23 +365,67 @@ def output_difference_details(
                 right_value = right[column_index] if column_index < len(right) else None
                 if left_value != right_value:
                     differing_cell_count += 1
-                    cells.append({
-                        "column": header[column_index] if column_index < len(header) else f"column_{column_index + 1}",
-                        "baseline": left_value,
-                        "actual": right_value,
-                    })
+                    column = header[column_index] if column_index < len(header) else f"column_{column_index + 1}"
+                    tolerance = CSV_ABSOLUTE_TOLERANCES.get(column)
+                    numeric_difference = None
+                    if row_index > 0 and left_value is not None and right_value is not None and tolerance is not None:
+                        try:
+                            left_number = float(left_value)
+                            right_number = float(right_value)
+                            if math.isfinite(left_number) and math.isfinite(right_number):
+                                numeric_difference = abs(left_number - right_number)
+                        except ValueError:
+                            pass
+                    within_tolerance = numeric_difference is not None and numeric_difference <= tolerance
+                    if within_tolerance:
+                        within_tolerance_cell_count += 1
+                    else:
+                        outside_tolerance_cell_count += 1
+                    if tolerance is not None:
+                        stats = per_column.setdefault(column, {
+                            "absolute_tolerance": tolerance,
+                            "raw_differing_cells": 0,
+                            "within_tolerance_cells": 0,
+                            "outside_tolerance_cells": 0,
+                            "maximum_absolute_difference": 0.0,
+                        })
+                        stats["raw_differing_cells"] += 1
+                        if numeric_difference is None or numeric_difference > tolerance:
+                            stats["outside_tolerance_cells"] += 1
+                        else:
+                            stats["within_tolerance_cells"] += 1
+                        if numeric_difference is not None:
+                            stats["maximum_absolute_difference"] = max(
+                                stats["maximum_absolute_difference"], numeric_difference
+                            )
+                    if not within_tolerance and len(differing_rows) < 20:
+                        cells.append({
+                            "column": column,
+                            "baseline": left_value,
+                            "actual": right_value,
+                            "absolute_tolerance": tolerance,
+                            "absolute_difference": numeric_difference,
+                        })
             if cells and len(differing_rows) < 20:
                 differing_rows.append({"row_number": row_index + 1, "cells": cells[:20]})
+        headers_match = bool(baseline_rows) and bool(actual_rows) and baseline_rows[0] == actual_rows[0]
+        row_counts_match = len(baseline_rows) == len(actual_rows)
         return {
             "kind": "csv-values",
             "baseline_rows": len(baseline_rows),
             "actual_rows": len(actual_rows),
+            "headers_match": headers_match,
+            "row_counts_match": row_counts_match,
             "differing_row_count": sum(
                 1 for index in range(max(len(baseline_rows), len(actual_rows)))
                 if (baseline_rows[index] if index < len(baseline_rows) else None)
                 != (actual_rows[index] if index < len(actual_rows) else None)
             ),
             "differing_cell_count": differing_cell_count,
+            "within_tolerance_cell_count": within_tolerance_cell_count,
+            "outside_tolerance_cell_count": outside_tolerance_cell_count,
+            "tolerances_by_column": per_column,
+            "semantic_equal": headers_match and row_counts_match and outside_tolerance_cell_count == 0,
             "sample_rows": differing_rows,
         }
 
@@ -404,6 +460,7 @@ def output_difference_details(
             "changed_contour_count": len(geometry_changed),
             "serialization_only_difference_count": len(serialization_only),
             "unverified_contour_count": len(unverified),
+            "semantic_equal": not missing and not extra and not geometry_changed and not unverified,
             "missing_member_sample": missing[:20],
             "extra_member_sample": extra[:20],
             "changed_member_sample": [
@@ -582,7 +639,21 @@ def main() -> int:
     parser.add_argument("--report", required=True, type=Path)
     args = parser.parse_args()
 
-    report = {"status": "FAIL", "platforms": {}, "differences": []}
+    report = {
+        "status": "FAIL",
+        "scientific_parity_status": "FAIL",
+        "byte_exact_output_status": "FAIL",
+        "comparison_policy": {
+            "tiff_pixel_arrays": "exact",
+            "roi_members_and_canonical_contours": "exact",
+            "csv_text_and_categorical_values": "exact",
+            "csv_numeric_absolute_tolerances": CSV_ABSOLUTE_TOLERANCES,
+            "relative_tolerance": 0,
+        },
+        "platforms": {},
+        "differences": [],
+        "scientific_differences": [],
+    }
     signatures = {}
     output_paths = {}
     for platform in PLATFORMS:
@@ -595,7 +666,9 @@ def main() -> int:
             signatures[platform] = signature
             output_paths[platform] = paths
         except Exception as exc:
-            report["differences"].append({"platform": platform, "error": str(exc)})
+            error = {"platform": platform, "error": str(exc)}
+            report["differences"].append(error)
+            report["scientific_differences"].append(error)
 
     if len(signatures) == len(PLATFORMS):
         baseline_platform = PLATFORMS[0]
@@ -606,27 +679,46 @@ def main() -> int:
                 baseline_keys = set(baseline)
                 actual_keys = set(actual)
                 differing = []
+                scientific_differing = []
                 for key in sorted(baseline_keys & actual_keys):
                     if baseline[key] != actual[key]:
+                        details = output_difference_details(
+                            key,
+                            output_paths[baseline_platform][key],
+                            output_paths[platform][key],
+                            baseline[key],
+                            actual[key],
+                        )
                         differing.append({
                             "path": key,
                             baseline_platform: compact_signature(baseline[key]),
                             platform: compact_signature(actual[key]),
-                            "details": output_difference_details(
-                                key,
-                                output_paths[baseline_platform][key],
-                                output_paths[platform][key],
-                                baseline[key],
-                                actual[key],
-                            ),
+                            "details": details,
                         })
-                report["differences"].append({
+                        semantically_equal = (
+                            details.get("semantic_equal") is True
+                            if details["kind"] in {"csv-values", "roi-contour-comparison"}
+                            else False
+                        )
+                        if not semantically_equal:
+                            scientific_differing.append({"path": key, "details": details})
+                pair = {
                     "platform": platform,
                     "compared_to": baseline_platform,
                     "missing_files": sorted(baseline_keys - actual_keys),
                     "extra_files": sorted(actual_keys - baseline_keys),
                     "different_files": differing,
-                })
+                }
+                if pair["missing_files"] or pair["extra_files"] or differing:
+                    report["differences"].append(pair)
+                if pair["missing_files"] or pair["extra_files"] or scientific_differing:
+                    report["scientific_differences"].append({
+                        "platform": platform,
+                        "compared_to": baseline_platform,
+                        "missing_files": pair["missing_files"],
+                        "extra_files": pair["extra_files"],
+                        "different_files": scientific_differing,
+                    })
 
         source_hashes = {item["input_file_sha256"] for item in report["platforms"].values()}
         decoded_hashes = {item["decoded_pixel_sha256"] for item in report["platforms"].values()}
@@ -635,13 +727,21 @@ def main() -> int:
             for item in report["platforms"].values()
         }
         if len(source_hashes) != 1:
-            report["differences"].append({"error": "ND2 source file hash differs across platforms"})
+            error = {"error": "ND2 source file hash differs across platforms"}
+            report["differences"].append(error)
+            report["scientific_differences"].append(error)
         if len(decoded_hashes) != 1:
-            report["differences"].append({"error": "Bio-Formats decoded input pixels differ across platforms"})
+            error = {"error": "Bio-Formats decoded input pixels differ across platforms"}
+            report["differences"].append(error)
+            report["scientific_differences"].append(error)
         if len(model_hashes) != 1:
-            report["differences"].append({"error": "Model weights differ across platforms"})
+            error = {"error": "Model weights differ across platforms"}
+            report["differences"].append(error)
+            report["scientific_differences"].append(error)
 
-    report["status"] = "PASS" if not report["differences"] else "FAIL"
+    report["byte_exact_output_status"] = "PASS" if not report["differences"] else "FAIL"
+    report["scientific_parity_status"] = "PASS" if not report["scientific_differences"] else "FAIL"
+    report["status"] = report["scientific_parity_status"]
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))

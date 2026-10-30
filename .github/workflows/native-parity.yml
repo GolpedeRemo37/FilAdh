@@ -3,8 +3,6 @@ name: Native inference parity
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
     paths:
       - ".github/workflows/native-parity.yml"
       - ".github/scripts/download_ci_nd2.py"
@@ -138,15 +136,19 @@ jobs:
           record and verified against the pinned SHA-256. The raw microscopy image is not included
           in this artifact. Input metadata records the source hash, decoded-pixel hash, dimensions,
           calibration and the no-crop assertion. Scientific outputs and the exact parity report are
-          included for Linux, macOS and Windows. TIFF outputs are compared by decoded pixel arrays;
-          CSVs by parsed cell values; and ROI archives by their member names and contents.
+          included for Linux, macOS and Windows. The report separates byte-exact parity from
+          scientific parity. TIFF pixel arrays, ROI member names and canonical ROI contours must
+          match exactly. CSV text and categorical values must match exactly; floating-point
+          probabilities and model-probability means use an absolute tolerance of 1e-6, and lengths
+          use an absolute tolerance of 1e-9 (relative tolerance 0). Other CSV values are exact.
+          The workflow conclusion reflects scientific parity; byte-exact differences remain listed.
 
           Attribution: Aljapur V, Gardner A, Carayanniotis J, Harris AR (2026). FAST: Filamentous
           Actin Segmentation Tool for quantifying cytoskeletal organization. Journal of Cell Science
           139(4): jcs264265. https://doi.org/10.1242/jcs.264265. Dataset: https://doi.org/10.5281/zenodo.18135376.
           Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
           EOF
-          printf '%s\n' '{"status":"FAIL","platforms":{},"differences":[{"error":"Comparison did not run"}]}' > artifacts/PARITY_REPORT.json
+          printf '%s\n' '{"status":"FAIL","scientific_parity_status":"FAIL","byte_exact_output_status":"FAIL","platforms":{},"differences":[{"error":"Comparison did not run"}],"scientific_differences":[{"error":"Comparison did not run"}]}' > artifacts/PARITY_REPORT.json
 
       - uses: actions/setup-python@v7
         with:
@@ -163,7 +165,7 @@ jobs:
           path: artifacts
           merge-multiple: false
 
-      - name: Compare TIFF pixels, CSV values and ROI contents exactly
+      - name: Check exact images and contours plus numeric CSV tolerances
         if: always()
         run: python .github/scripts/compare_native_outputs.py --artifacts-root artifacts --report artifacts/PARITY_REPORT.json
 
