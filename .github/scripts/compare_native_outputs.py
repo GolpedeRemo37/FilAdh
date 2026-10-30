@@ -7,7 +7,9 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import re
+import struct
 import sys
 import zipfile
 from pathlib import Path
@@ -64,6 +66,132 @@ def csv_signature(path: Path) -> dict:
     return {"kind": "csv", "rows": len(rows), "values_sha256": sha256(payload)}
 
 
+def _u16(data: bytes, offset: int) -> int:
+    return struct.unpack_from(">H", data, offset)[0]
+
+
+def _u32(data: bytes, offset: int) -> int:
+    return struct.unpack_from(">I", data, offset)[0]
+
+
+def _minimal_rotation(points: list[tuple[int | float, int | float]]) -> tuple:
+    """Return the lexicographically smallest cyclic rotation in linear time."""
+    count = len(points)
+    if count < 2:
+        return tuple(points)
+    doubled = points + points
+    left, right, offset = 0, 1, 0
+    while left < count and right < count and offset < count:
+        a = doubled[left + offset]
+        b = doubled[right + offset]
+        if a == b:
+            offset += 1
+            continue
+        if a > b:
+            left += offset + 1
+            if left <= right:
+                left = right + 1
+        else:
+            right += offset + 1
+            if right <= left:
+                right = left + 1
+        offset = 0
+    start = min(left, right)
+    return tuple(doubled[start:start + count])
+
+
+def _remove_collinear_vertices(points: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Ignore redundant integer points that lie inside a straight contour edge."""
+    points = list(points)
+    while len(points) >= 3:
+        keep = []
+        count = len(points)
+        for index, current in enumerate(points):
+            previous = points[index - 1]
+            following = points[(index + 1) % count]
+            ax, ay = current[0] - previous[0], current[1] - previous[1]
+            bx, by = following[0] - current[0], following[1] - current[1]
+            cross = ax * by - ay * bx
+            between = (current[0] - previous[0]) * (current[0] - following[0]) + (
+                current[1] - previous[1]
+            ) * (current[1] - following[1]) <= 0
+            if cross != 0 or not between:
+                keep.append(current)
+        if len(keep) == len(points) or len(keep) < 3:
+            return keep if len(keep) >= 3 else points
+        points = keep
+    return points
+
+
+def roi_geometry(data: bytes) -> dict:
+    """Decode and canonicalize an ImageJ polygon ROI, excluding display metadata."""
+    if len(data) < 64 or data[:4] != b"Iout":
+        return {"status": "unsupported", "reason": "invalid ImageJ ROI header"}
+
+    version = _u16(data, 4)
+    roi_type = data[6]
+    shape_size = _u32(data, 36)
+    if shape_size:
+        return {"status": "unsupported", "reason": "composite ShapeRoi"}
+    if roi_type not in {0, 7, 8}:
+        return {"status": "unsupported", "reason": f"non-polygon ROI type {roi_type}"}
+
+    top = struct.unpack_from(">h", data, 8)[0]
+    left = struct.unpack_from(">h", data, 10)[0]
+    count = _u16(data, 16)
+    if count == 0:
+        count = _u32(data, 18)
+    if count < 3 or 64 + 4 * count > len(data):
+        return {"status": "unsupported", "reason": f"invalid polygon coordinate count {count}"}
+
+    options = _u16(data, 50)
+    subpixel = version >= 222 and (options & 128) != 0
+    if subpixel:
+        x_offset = 64 + 4 * count
+        y_offset = x_offset + 4 * count
+        if y_offset + 4 * count > len(data):
+            return {"status": "unsupported", "reason": "truncated subpixel coordinates"}
+        points = [
+            (struct.unpack_from(">f", data, x_offset + 4 * i)[0],
+             struct.unpack_from(">f", data, y_offset + 4 * i)[0])
+            for i in range(count)
+        ]
+        if any(not math.isfinite(x) or not math.isfinite(y) for x, y in points):
+            return {"status": "unsupported", "reason": "non-finite subpixel coordinates"}
+    else:
+        x_offset = 64
+        y_offset = x_offset + 2 * count
+        points = []
+        for index in range(count):
+            x = _u16(data, x_offset + 2 * index)
+            y = _u16(data, y_offset + 2 * index)
+            points.append((left + x, top + y))
+        points = _remove_collinear_vertices(points)
+
+    if len(points) > 1 and points[0] == points[-1]:
+        points.pop()
+    if len(set(points)) < 3:
+        return {"status": "unsupported", "reason": "degenerate polygon contour"}
+
+    forward = _minimal_rotation(points)
+    reverse = _minimal_rotation(list(reversed(points)))
+    position = struct.unpack_from(">i", data, 56)[0]
+    hdr2 = _u32(data, 60)
+    czt = (0, 0, 0)
+    if hdr2 and hdr2 + 16 <= len(data):
+        czt = tuple(struct.unpack_from(">i", data, hdr2 + offset)[0] for offset in (4, 8, 12))
+
+    return {
+        "status": "decoded",
+        "roi_type": roi_type,
+        "position": position,
+        "czt_position": list(czt),
+        "subpixel": subpixel,
+        "draw_offset": subpixel and (options & 256) != 0,
+        "contour": [list(point) for point in min(forward, reverse)],
+    }
+
+
 def zip_signature(path: Path) -> dict:
     with zipfile.ZipFile(path) as archive:
         corrupt = archive.testzip()
@@ -75,7 +203,11 @@ def zip_signature(path: Path) -> dict:
                 continue
             if entry.filename in members:
                 raise ValueError(f"{path}: duplicate ZIP member {entry.filename}")
-            members[entry.filename] = sha256(archive.read(entry))
+            payload = archive.read(entry)
+            members[entry.filename] = {
+                "sha256": sha256(payload),
+                "geometry": roi_geometry(payload),
+            }
     return {"kind": "roi-archive", "members": members}
 
 
@@ -105,7 +237,8 @@ def compact_signature(signature: dict) -> dict:
     if signature["kind"] != "roi-archive":
         return signature
     members = signature["members"]
-    canonical = json.dumps(members, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    byte_hashes = {name: member["sha256"] for name, member in members.items()}
+    canonical = json.dumps(byte_hashes, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return {
         "kind": "roi-archive",
         "member_count": len(members),
@@ -164,22 +297,52 @@ def output_difference_details(
         extra = sorted(actual_names - baseline_names)
         changed = [
             name for name in sorted(baseline_names & actual_names)
-            if baseline_members[name] != actual_members[name]
+        if baseline_members[name]["sha256"] != actual_members[name]["sha256"]
         ]
+        geometry_changed = []
+        serialization_only = []
+        unverified = []
+        for name in sorted(baseline_names & actual_names):
+            left_geometry = baseline_members[name]["geometry"]
+            right_geometry = actual_members[name]["geometry"]
+            if left_geometry.get("status") != "decoded" or right_geometry.get("status") != "decoded":
+                unverified.append(name)
+            elif left_geometry != right_geometry:
+                geometry_changed.append(name)
+            elif baseline_members[name]["sha256"] != actual_members[name]["sha256"]:
+                serialization_only.append(name)
         return {
-            "kind": "roi-member-content",
+            "kind": "roi-contour-comparison",
             "missing_member_count": len(missing),
             "extra_member_count": len(extra),
             "changed_member_count": len(changed),
+            "changed_contour_count": len(geometry_changed),
+            "serialization_only_difference_count": len(serialization_only),
+            "unverified_contour_count": len(unverified),
             "missing_member_sample": missing[:20],
             "extra_member_sample": extra[:20],
             "changed_member_sample": [
                 {
                     "name": name,
-                    "baseline_sha256": baseline_members[name],
-                    "actual_sha256": actual_members[name],
+                    "baseline_sha256": baseline_members[name]["sha256"],
+                    "actual_sha256": actual_members[name]["sha256"],
+                    "geometry_status": (
+                        "same-contour" if name in serialization_only
+                        else "changed-contour" if name in geometry_changed
+                        else "unverified"
+                    ),
                 }
                 for name in changed[:20]
+            ],
+            "changed_contour_sample": geometry_changed[:20],
+            "serialization_only_sample": serialization_only[:20],
+            "unverified_contour_sample": [
+                {
+                    "name": name,
+                    "baseline": baseline_members[name]["geometry"],
+                    "actual": actual_members[name]["geometry"],
+                }
+                for name in unverified[:10]
             ],
         }
     return {"kind": "signature-only"}
