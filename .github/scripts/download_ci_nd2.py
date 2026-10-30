@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import urllib.parse
@@ -37,6 +38,70 @@ def download_stream(url: str, destination: Path) -> tuple[int, str]:
     return total, digest.hexdigest()
 
 
+class HTTPRangeReader(io.RawIOBase):
+    """Seekable view of a remote ZIP, fetching only requested byte ranges."""
+
+    def __init__(self, url: str, size: int):
+        self.url = url
+        self.size = size
+        self.position = 0
+
+    def readable(self) -> bool:
+        return True
+
+    def seekable(self) -> bool:
+        return True
+
+    def tell(self) -> int:
+        return self.position
+
+    def seek(self, offset: int, whence: int = io.SEEK_SET) -> int:
+        if whence == io.SEEK_SET:
+            position = offset
+        elif whence == io.SEEK_CUR:
+            position = self.position + offset
+        elif whence == io.SEEK_END:
+            position = self.size + offset
+        else:
+            raise ValueError(f"Unknown seek mode: {whence}")
+        if position < 0:
+            raise ValueError("Negative seek position")
+        self.position = min(position, self.size)
+        return self.position
+
+    def read(self, size: int = -1) -> bytes:
+        if size == 0 or self.position >= self.size:
+            return b""
+        if size is None or size < 0:
+            size = self.size - self.position
+        end = min(self.position + size, self.size) - 1
+        start = self.position
+        request = urllib.request.Request(
+            self.url,
+            headers={
+                "User-Agent": "FilAdh-native-nd2-parity-ci",
+                "Accept-Encoding": "identity",
+                "Range": f"bytes={start}-{end}",
+            },
+        )
+        with urllib.request.urlopen(request, timeout=120) as response:
+            status = getattr(response, "status", response.getcode())
+            content_range = response.headers.get("Content-Range", "")
+            if status != 206 or not content_range.startswith(f"bytes {start}-"):
+                raise RuntimeError(
+                    "Zenodo did not honor HTTP byte-range requests for fast_dataset.zip; "
+                    "refusing to download the full 4.2 GB archive on every runner."
+                )
+            data = response.read()
+        expected = end - start + 1
+        if len(data) != expected:
+            raise RuntimeError(
+                f"Short HTTP range response at {start}: expected {expected} bytes, got {len(data)}"
+            )
+        self.position += len(data)
+        return data
+
+
 def file_url(record_file: dict) -> str:
     links = record_file.get("links", {})
     if links.get("content"):
@@ -45,10 +110,11 @@ def file_url(record_file: dict) -> str:
     return f"{RECORD}/files/{key}?download=1"
 
 
-def extract_nd2(archive_path: Path, output_part: Path) -> tuple[int, str]:
+def extract_nd2(archive_url: str, archive_size: int, output_part: Path) -> tuple[int, str]:
     digest = hashlib.sha256()
     total = 0
-    with zipfile.ZipFile(archive_path) as archive:
+    remote_archive = HTTPRangeReader(archive_url, archive_size)
+    with zipfile.ZipFile(remote_archive) as archive:
         matches = [entry for entry in archive.infolist() if Path(entry.filename).name == FILENAME]
         if len(matches) != 1:
             names = [entry.filename for entry in archive.infolist() if not entry.is_dir()]
@@ -76,7 +142,6 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     partial = args.output.with_name(args.output.name + ".part")
-    archive_path = args.output.with_name("SAMPLE_IMAGES.source.zip")
     source_url = None
     source_archive = None
     try:
@@ -91,23 +156,35 @@ def main() -> None:
             source_url = file_url(direct)
             total, actual = download_stream(source_url, partial)
         else:
+            zip_files = [
+                entry for entry in record_files
+                if Path(entry.get("key", "")).suffix.lower() == ".zip"
+            ]
             archive = next(
-                (
-                    entry for entry in record_files
-                    if Path(entry.get("key", "")).name.lower() == "sample_images.zip"
-                ),
+                (entry for entry in zip_files
+                 if Path(entry.get("key", "")).name.lower() == "sample_images.zip"),
                 None,
             )
             if archive is None:
+                archive = next(
+                    (entry for entry in zip_files
+                     if Path(entry.get("key", "")).name.lower() == "fast_dataset.zip"),
+                    None,
+                )
+            if archive is None and len(zip_files) == 1:
+                archive = zip_files[0]
+            if archive is None:
                 available = [entry.get("key", "") for entry in record_files]
                 raise RuntimeError(
-                    f"Zenodo record does not expose {FILENAME} or SAMPLE_IMAGES.zip. "
+                    f"Zenodo record does not expose {FILENAME} or one supported source ZIP. "
                     f"Available files: {available}"
                 )
             source_url = file_url(archive)
             source_archive = archive["key"]
-            archive_bytes, _ = download_stream(source_url, archive_path)
-            total, actual = extract_nd2(archive_path, partial)
+            archive_size = int(archive.get("size", 0))
+            if archive_size <= 0:
+                raise RuntimeError("Zenodo record metadata does not include the archive size")
+            total, actual = extract_nd2(source_url, archive_size, partial)
         if total != EXPECTED_BYTES:
             raise RuntimeError(f"Unexpected ND2 size: expected {EXPECTED_BYTES}, received {total}")
         if actual != EXPECTED_SHA256:
@@ -116,8 +193,6 @@ def main() -> None:
     except Exception:
         partial.unlink(missing_ok=True)
         raise
-    finally:
-        archive_path.unlink(missing_ok=True)
 
     manifest = {
         "source_record": RECORD,
