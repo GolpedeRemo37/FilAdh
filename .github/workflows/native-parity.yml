@@ -3,6 +3,8 @@ name: Native inference parity
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - ".github/workflows/native-parity.yml"
       - ".github/scripts/download_ci_nd2.py"
@@ -117,6 +119,46 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+      - name: Publish results in the run summary
+        if: always()
+        env:
+          RESULTS_ARTIFACT_URL: ${{ steps.cross-platform-results.outputs.artifact-url }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          summary = ["## Native full-image inference parity", ""]
+          report_path = Path("artifacts/PARITY_REPORT.json")
+          try:
+              report = json.loads(report_path.read_text(encoding="utf-8"))
+          except (OSError, json.JSONDecodeError) as error:
+              summary.append(f"Parity report unavailable: {error}")
+          else:
+              summary.extend([
+                  f"- **Scientific parity:** {report.get('scientific_parity_status', 'FAIL')}",
+                  f"- **Byte-exact output parity:** {report.get('byte_exact_output_status', 'FAIL')}",
+                  "",
+                  "| Platform | Input dimensions | Crop applied | FA count | SF count | Output files |",
+                  "|---|---:|:---:|---:|---:|---:|",
+              ])
+              for name, platform in report.get("platforms", {}).items():
+                  dimensions = platform.get("input_dimensions", {})
+                  shape = " × ".join(str(dimensions.get(key, "?")) for key in ("width", "height"))
+                  summary.append(
+                      f"| {name} | {shape} | {platform.get('crop_applied', 'unknown')} | "
+                      f"{platform.get('fa_count', '?')} | {platform.get('sf_count', '?')} | "
+                      f"{platform.get('scientific_output_count', '?')} |"
+                  )
+              summary.extend(["", "The raw ND2 is not included in the artifact."])
+          artifact_url = os.environ.get("RESULTS_ARTIFACT_URL")
+          if artifact_url:
+              summary.extend(["", f"[Download the aggregate outputs and parity report]({artifact_url})"])
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as stream:
+              stream.write("\n".join(summary) + "\n")
+          PY
+
   compare-and-package:
     name: Compare and package outputs
     if: always()
@@ -138,10 +180,10 @@ jobs:
           calibration and the no-crop assertion. Scientific outputs and the exact parity report are
           included for Linux, macOS and Windows. The report separates byte-exact parity from
           scientific parity. TIFF pixel arrays, ROI member names and canonical ROI contours must
-          match exactly. CSV text and categorical values must match exactly; floating-point
-          classification probabilities use an absolute tolerance of 2e-6, mean model probabilities use 5e-6, and lengths
-          use an absolute tolerance of 1e-9 (relative tolerance 0). Other CSV values are exact.
-          The workflow conclusion reflects scientific parity; byte-exact differences remain listed.
+          match exactly. CSV text and categorical values must match exactly. Classification
+          probabilities use an absolute tolerance of 2e-6; mean model probabilities use 5e-6;
+          lengths use 1e-9 (relative tolerance 0). Other CSV values are exact. The workflow
+          conclusion reflects scientific parity; byte-exact differences remain listed.
 
           Attribution: Aljapur V, Gardner A, Carayanniotis J, Harris AR (2026). FAST: Filamentous
           Actin Segmentation Tool for quantifying cytoskeletal organization. Journal of Cell Science
@@ -157,7 +199,7 @@ jobs:
       - name: Install TIFF comparison tools
         run: python -m pip install --disable-pip-version-check numpy tifffile
 
-      - name: Download every platform's raw results
+      - name: Download every platform's plugin outputs and run metadata
         uses: actions/download-artifact@v8
         continue-on-error: true
         with:
@@ -170,6 +212,7 @@ jobs:
         run: python .github/scripts/compare_native_outputs.py --artifacts-root artifacts --report artifacts/PARITY_REPORT.json
 
       - uses: actions/upload-artifact@v7
+        id: cross-platform-results
         if: always()
         with:
           name: filadh-cross-platform-results
