@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import static org.junit.jupiter.api.Assertions.*;
 import loci.plugins.BF;
-import org.filadh.fiji.*;
 
 @EnabledIfSystemProperty(named = "filadh.nativeTests", matches = "true")
 class NativeWorkflowTest {
@@ -42,6 +41,8 @@ class NativeWorkflowTest {
         assertEquals(1, source.getNFrames());
         assertEquals(16, source.getBitDepth());
         assertEquals(CHANNELS, source.getStackSize());
+        assertEquals(0.108333333333333, source.getCalibration().pixelWidth, 1e-6);
+        assertEquals(0.108333333333333, source.getCalibration().pixelHeight, 1e-6);
         assertNull(source.getRoi(), "No crop or ROI may be applied before analysis");
 
         Path root = Files.createDirectories(NativeStressTest.ROOT.resolve("real-ND2"));
