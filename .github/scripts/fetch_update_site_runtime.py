@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Fetch the pinned FilAdh weights and matching native engine from its update site."""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+
+SITE = "https://sites.imagej.net/FilAdh/"
+MODEL_PREFIX = "models/FilAdhExact/"
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise SystemExit(message)
+
+
+def download(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "FilAdh-native-parity-ci"})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        return response.read()
+
+
+def hash_file(data: bytes, algorithm: str) -> str:
+    return hashlib.new(algorithm, data).hexdigest()
+
+
+def checksum_algorithm(expected: str) -> str:
+    algorithms = {32: "md5", 40: "sha1", 64: "sha256"}
+    require(len(expected) in algorithms, f"Unsupported update-site checksum: {expected}")
+    return algorithms[len(expected)]
+
+
+def current_files(database: bytes) -> dict[str, dict[str, str]]:
+    root = ET.fromstring(gzip.decompress(database))
+    files: dict[str, dict[str, str]] = {}
+    for plugin in root.findall(".//plugin"):
+        filename = plugin.get("filename")
+        version = plugin.find("version")
+        if not filename or version is None:
+            continue
+        timestamp = version.get("timestamp")
+        checksum = version.get("checksum")
+        require(timestamp and checksum, f"Missing version metadata for update-site file {filename}")
+        files[filename] = {"timestamp": timestamp, "checksum": checksum}
+    return files
+
+
+def read_model_checksums(path: Path) -> dict[str, str]:
+    checksums: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) == 2:
+            checksums[parts[1]] = parts[0].lower()
+    require(len(checksums) == 4, f"Expected four pinned model checksums in {path}")
+    return checksums
+
+
+def fetch_one(
+    filename: str,
+    metadata: dict[str, str],
+    destination_root: Path,
+    expected_sha256: str | None = None,
+) -> dict[str, str]:
+    relative_url = urllib.parse.quote(filename, safe="/") + "-" + metadata["timestamp"]
+    url = urllib.parse.urljoin(SITE, relative_url)
+    data = download(url)
+    algorithm = checksum_algorithm(metadata["checksum"])
+    actual_update_hash = hash_file(data, algorithm)
+    require(
+        actual_update_hash == metadata["checksum"].lower(),
+        f"Update-site checksum mismatch for {filename}",
+    )
+    actual_sha256 = hashlib.sha256(data).hexdigest()
+    if expected_sha256 is not None:
+        require(
+            actual_sha256 == expected_sha256,
+            f"Pinned model SHA-256 mismatch for {filename}: {actual_sha256}",
+        )
+    if filename.startswith(MODEL_PREFIX):
+        relative_name = filename[len(MODEL_PREFIX) :]
+    elif filename.startswith("engines/"):
+        relative_name = filename[len("engines/") :]
+    else:
+        raise ValueError(f"Unexpected update-site path: {filename}")
+    destination = destination_root.joinpath(*relative_name.split("/"))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(data)
+    return {
+        "filename": filename,
+        "url": url,
+        "update_site_checksum": actual_update_hash,
+        "sha256": actual_sha256,
+        "bytes": str(len(data)),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--engine-folder", required=True)
+    parser.add_argument("--models-dir", required=True, type=Path)
+    parser.add_argument("--engines-dir", required=True, type=Path)
+    parser.add_argument("--model-checksums", required=True, type=Path)
+    parser.add_argument("--manifest", required=True, type=Path)
+    args = parser.parse_args()
+
+    records = current_files(download(urllib.parse.urljoin(SITE, "db.xml.gz")))
+    model_checksums = read_model_checksums(args.model_checksums)
+    engine_prefix = f"engines/{args.engine_folder}/"
+    wanted = {
+        **{MODEL_PREFIX + name: digest for name, digest in model_checksums.items()},
+    }
+    # An engine bundle can contain native libraries and metadata beside its JARs.
+    # Fetch every active file in the platform directory so the installed bundle is complete.
+    engine_files = sorted(name for name in records if name.startswith(engine_prefix))
+    require(engine_files, f"No native engine files listed for {args.engine_folder}")
+    missing = sorted(set(wanted) - records.keys())
+    require(not missing, f"Pinned model files missing from FilAdh update site: {missing}")
+
+    fetched_models = [
+        fetch_one(name, records[name], args.models_dir, wanted[name]) for name in sorted(wanted)
+    ]
+    fetched_engines = [
+        fetch_one(name, records[name], args.engines_dir) for name in engine_files
+    ]
+    manifest = {
+        "update_site": SITE,
+        "engine_folder": args.engine_folder,
+        "models": {item["filename"].rsplit("/", 1)[-1]: item["sha256"] for item in fetched_models},
+        "engine_files": fetched_engines,
+    }
+    args.manifest.parent.mkdir(parents=True, exist_ok=True)
+    args.manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"Fetched and verified {len(fetched_models)} pinned models and "
+        f"{len(fetched_engines)} native engine files for {args.engine_folder}."
+    )
+
+
+if __name__ == "__main__":
+    main()
+

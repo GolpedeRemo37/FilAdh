@@ -1,0 +1,155 @@
+name: Native inference parity
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/native-parity.yml"
+      - ".github/scripts/fetch_update_site_runtime.py"
+      - ".github/scripts/compare_native_outputs.py"
+      - "src/test/java/org/filadh/fiji/v41/NativeWorkflowTest.java"
+      - "models/FilAdhExact/SHA256SUMS.txt"
+      - "pom.xml"
+  pull_request:
+    paths:
+      - ".github/workflows/native-parity.yml"
+      - ".github/scripts/fetch_update_site_runtime.py"
+      - ".github/scripts/compare_native_outputs.py"
+      - "src/test/java/org/filadh/fiji/v41/NativeWorkflowTest.java"
+      - "models/FilAdhExact/SHA256SUMS.txt"
+      - "pom.xml"
+
+permissions:
+  contents: read
+
+jobs:
+  native-inference:
+    name: Native inference on ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x64
+            runner: ubuntu-24.04
+            engine-folder: pytorch-2.0.0-2.0.0-linux-x86_64-cpu-gpu
+          - name: macos-arm64
+            runner: macos-15
+            engine-folder: pytorch-2.0.0-2.0.0-macosx-arm64-cpu
+          - name: windows-x64
+            runner: windows-2022
+            engine-folder: pytorch-2.0.0-2.0.0-windows-x86_64-cpu-gpu
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Fetch pinned models and this runner's native engine
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $runtime = Join-Path $env:RUNNER_TEMP "filadh-runtime"
+          $models = Join-Path $runtime "models/FilAdhExact"
+          $engines = Join-Path $runtime "engines"
+          $manifest = Join-Path $env:GITHUB_WORKSPACE "target/native-java21/real-T3/ci-input/runtime-manifest.json"
+          New-Item -ItemType Directory -Force $models, $engines, (Split-Path $manifest) | Out-Null
+          python .github/scripts/fetch_update_site_runtime.py `
+            --engine-folder "${{ matrix.engine-folder }}" `
+            --models-dir $models `
+            --engines-dir $engines `
+            --model-checksums models/FilAdhExact/SHA256SUMS.txt `
+            --manifest $manifest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $expectedEngine = Join-Path $engines "${{ matrix.engine-folder }}"
+          if (-not (Test-Path -LiteralPath $expectedEngine)) { throw "Missing engine folder: $expectedEngine" }
+          @("FILADH_MODELS=$models", "FILADH_ENGINES=$engines") | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Run real native inference on a generated synthetic stack
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $mavenArgs = @(
+            "--batch-mode", "--no-transfer-progress",
+            "-Dtest=NativeWorkflowTest",
+            "-Dfiladh.nativeTests=true",
+            "-Dfiladh.models=$env:FILADH_MODELS",
+            "-Dfiladh.engines=$env:FILADH_ENGINES",
+            "test"
+          )
+          if ($IsWindows) {
+            & .\mvnw.cmd @mavenArgs
+          } else {
+            chmod +x ./mvnw
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if ($IsLinux) { & xvfb-run -a ./mvnw @mavenArgs } else { & ./mvnw @mavenArgs }
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: filadh-native-${{ matrix.name }}
+          path: |
+            target/native-java21/real-T3/
+            target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 90
+
+  compare-and-package:
+    name: Compare and package outputs
+    if: always()
+    needs: native-inference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Prepare a report and explain this artifact
+        run: |
+          mkdir -p artifacts
+          cat > artifacts/README.txt <<'EOF'
+          FilAdh native cross-platform inference results
+
+          This artifact contains the generated synthetic input and scientific outputs from Linux,
+          macOS, and Windows, plus the exact parity report and JUnit test reports. It does not
+          contain the benchmark microscopy datasets. The report compares TIFF pixel arrays,
+          CSV cell values, and ROI archive members byte-for-byte. A PASS applies to the bundled
+          synthetic input and the recorded plugin, model, and engine versions.
+          EOF
+          printf '%s\n' '{"status":"FAIL","platforms":{},"differences":[{"error":"Comparison did not run"}]}' > artifacts/PARITY_REPORT.json
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install TIFF comparison tools
+        run: python -m pip install --disable-pip-version-check numpy tifffile
+
+      - name: Download every platform's raw results
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: filadh-native-*
+          path: artifacts
+          merge-multiple: false
+
+      - name: Compare TIFF pixels, CSV values, and ROI contents exactly
+        if: always()
+        run: python .github/scripts/compare_native_outputs.py --artifacts-root artifacts --report artifacts/PARITY_REPORT.json
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: filadh-cross-platform-results
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 90
+
