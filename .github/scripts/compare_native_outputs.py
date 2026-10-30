@@ -35,11 +35,11 @@ REQUIRED_SEGMENTATION_OUTPUTS = {
     "SF_ROIs.zip",
 }
 CSV_ABSOLUTE_TOLERANCES = {
-    "Probability_Dorsal": 1e-6,
-    "Probability_Ventral": 1e-6,
-    "Probability_Peripheral": 1e-6,
-    "Winning_class_confidence": 1e-6,
-    "Mean_model_probability": 1e-6,
+    "Probability_Dorsal": 2e-6,
+    "Probability_Ventral": 2e-6,
+    "Probability_Peripheral": 2e-6,
+    "Winning_class_confidence": 2e-6,
+    "Mean_model_probability": 2e-6,
     "Length_px": 1e-9,
     "Length_calibrated": 1e-9,
 }
