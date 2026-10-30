@@ -63,11 +63,9 @@ def updater_checksum(filename: str, data: bytes) -> str:
                     index += 1
                 contents = bytes(normalized)
             elif name == "META-INF/MANIFEST.MF":
-                # ImageJ's default JAR checksum keeps only Main-Class manifest lines.
-                lines = contents.decode("utf-8").splitlines()
-                contents = "".join(
-                    line + "\n" for line in lines if line.upper().startswith("MAIN-CLASS:")
-                ).encode("utf-8")
+                # Match the current updater implementation exactly: it uppercases the line,
+                # then tests against the mixed-case literal "Main-Class:", so no lines remain.
+                contents = b""
             digest.update(contents)
     return digest.hexdigest()
 
