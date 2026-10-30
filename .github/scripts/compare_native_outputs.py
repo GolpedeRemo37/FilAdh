@@ -123,6 +123,63 @@ def _remove_collinear_vertices(points: list[tuple[int, int]]) -> list[tuple[int,
     return points
 
 
+def _canonical_ring(points: list[tuple[int | float, int | float]], allow_reverse: bool = True) -> tuple | None:
+    if len(points) > 1 and points[0] == points[-1]:
+        points = points[:-1]
+    if len(points) < 3 or len(set(points)) < 3:
+        return None
+    if all(float(value).is_integer() for point in points for value in point):
+        points = _remove_collinear_vertices([(int(x), int(y)) for x, y in points])
+    if len(points) < 3:
+        return None
+    forward = _minimal_rotation(points)
+    if not allow_reverse:
+        return forward
+    return min(forward, _minimal_rotation(list(reversed(points))))
+
+
+def _decode_shape_contours(data: bytes, shape_size: int) -> list[tuple] | None:
+    """Decode ImageJ ShapeRoi paths made from straight polygon segments."""
+    if shape_size < 0 or 64 + shape_size * 4 > len(data):
+        return None
+    values = struct.unpack_from(f">{shape_size}f", data, 64)
+    contours = []
+    points = None
+    index = 0
+    while index < len(values):
+        command_value = values[index]
+        command = int(command_value)
+        if command_value != command:
+            return None
+        index += 1
+        if command == 0:  # SEG_MOVETO
+            if points is not None:
+                return None
+            if index + 2 > len(values):
+                return None
+            points = [(values[index], values[index + 1])]
+            index += 2
+        elif command == 1:  # SEG_LINETO
+            if points is None or index + 2 > len(values):
+                return None
+            points.append((values[index], values[index + 1]))
+            index += 2
+        elif command == 4:  # SEG_CLOSE
+            if points is None:
+                return None
+            ring = _canonical_ring(points, allow_reverse=False)
+            if ring is None:
+                return None
+            contours.append(ring)
+            points = None
+        else:
+            # Curved path segments need curve-aware normalization.
+            return None
+    if points is not None or not contours:
+        return None
+    return contours
+
+
 def roi_geometry(data: bytes) -> dict:
     """Decode and canonicalize an ImageJ polygon ROI, excluding display metadata."""
     if len(data) < 64 or data[:4] != b"Iout":
@@ -131,21 +188,66 @@ def roi_geometry(data: bytes) -> dict:
     version = _u16(data, 4)
     roi_type = data[6]
     shape_size = _u32(data, 36)
-    if shape_size:
-        return {"status": "unsupported", "reason": "composite ShapeRoi"}
-    if roi_type not in {0, 7, 8}:
-        return {"status": "unsupported", "reason": f"non-polygon ROI type {roi_type}"}
-
     top = struct.unpack_from(">h", data, 8)[0]
     left = struct.unpack_from(">h", data, 10)[0]
+    bottom = struct.unpack_from(">h", data, 12)[0]
+    right = struct.unpack_from(">h", data, 14)[0]
+    options = _u16(data, 50)
+    position = struct.unpack_from(">i", data, 56)[0]
+    hdr2 = _u32(data, 60)
+    czt = (0, 0, 0)
+    if hdr2 and hdr2 + 16 <= len(data):
+        czt = tuple(struct.unpack_from(">i", data, hdr2 + offset)[0] for offset in (4, 8, 12))
+
+    common = {
+        "status": "decoded",
+        "position": position,
+        "czt_position": list(czt),
+        "subpixel": False,
+        "draw_offset": False,
+        "corner_arc_size": 0,
+    }
+
+    if shape_size:
+        if roi_type != 1:
+            return {"status": "unsupported", "reason": "composite ShapeRoi with unexpected type"}
+        contours = _decode_shape_contours(data, shape_size)
+        if contours is None:
+            return {"status": "unsupported", "reason": "unsupported composite ShapeRoi path"}
+        # Keep relative ring winding (important for holes), but ignore path order
+        # and a simultaneous reversal of every ring.
+        forward = tuple(sorted(contours))
+        reversed_all = tuple(sorted(_minimal_rotation(list(reversed(ring))) for ring in contours))
+        common["contours"] = [list(map(list, ring)) for ring in min(forward, reversed_all)]
+        return common
+
+    subpixel = version >= 222 and (options & 128) != 0
+    if roi_type == 1:
+        if version >= 223 and subpixel:
+            x, y, width, height = struct.unpack_from(">4f", data, 18)
+            bounds = (x, y, x + width, y + height)
+        else:
+            bounds = (left, top, right, bottom)
+        arc_size = _u16(data, 54)
+        rectangle = _canonical_ring([
+            (bounds[0], bounds[1]), (bounds[2], bounds[1]),
+            (bounds[2], bounds[3]), (bounds[0], bounds[3]),
+        ])
+        if rectangle is None:
+            return {"status": "unsupported", "reason": "degenerate rectangle ROI"}
+        common["contours"] = [list(map(list, rectangle))]
+        common["corner_arc_size"] = arc_size
+        return common
+
+    if roi_type not in {0, 7, 8}:
+        return {"status": "unsupported", "reason": f"non-area ROI type {roi_type}"}
+
     count = _u16(data, 16)
     if count == 0:
         count = _u32(data, 18)
     if count < 3 or 64 + 4 * count > len(data):
         return {"status": "unsupported", "reason": f"invalid polygon coordinate count {count}"}
 
-    options = _u16(data, 50)
-    subpixel = version >= 222 and (options & 128) != 0
     if subpixel:
         x_offset = 64 + 4 * count
         y_offset = x_offset + 4 * count
@@ -166,30 +268,13 @@ def roi_geometry(data: bytes) -> dict:
             x = _u16(data, x_offset + 2 * index)
             y = _u16(data, y_offset + 2 * index)
             points.append((left + x, top + y))
-        points = _remove_collinear_vertices(points)
-
-    if len(points) > 1 and points[0] == points[-1]:
-        points.pop()
-    if len(set(points)) < 3:
+    contour = _canonical_ring(points)
+    if contour is None:
         return {"status": "unsupported", "reason": "degenerate polygon contour"}
-
-    forward = _minimal_rotation(points)
-    reverse = _minimal_rotation(list(reversed(points)))
-    position = struct.unpack_from(">i", data, 56)[0]
-    hdr2 = _u32(data, 60)
-    czt = (0, 0, 0)
-    if hdr2 and hdr2 + 16 <= len(data):
-        czt = tuple(struct.unpack_from(">i", data, hdr2 + offset)[0] for offset in (4, 8, 12))
-
-    return {
-        "status": "decoded",
-        "roi_type": roi_type,
-        "position": position,
-        "czt_position": list(czt),
-        "subpixel": subpixel,
-        "draw_offset": subpixel and (options & 256) != 0,
-        "contour": [list(point) for point in min(forward, reverse)],
-    }
+    common["contours"] = [list(map(list, contour))]
+    common["subpixel"] = subpixel
+    common["draw_offset"] = subpixel and (options & 256) != 0
+    return common
 
 
 def zip_signature(path: Path) -> dict:
