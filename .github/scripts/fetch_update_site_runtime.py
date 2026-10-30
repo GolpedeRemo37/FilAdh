@@ -6,9 +6,11 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import io
 import json
 import urllib.parse
 import urllib.request
+import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -28,14 +30,46 @@ def download(url: str) -> bytes:
         return response.read()
 
 
-def hash_file(data: bytes, algorithm: str) -> str:
-    return hashlib.new(algorithm, data).hexdigest()
+def updater_checksum(filename: str, data: bytes) -> str:
+    """Reproduce ImageJ Updater's SHA-1 for regular files and JAR bundles."""
+    digest = hashlib.sha1()
+    if not filename.lower().endswith(".jar"):
+        digest.update(filename.encode("ascii"))
+        digest.update(data)
+        return digest.hexdigest()
 
-
-def checksum_algorithm(expected: str) -> str:
-    algorithms = {32: "md5", 40: "sha1", 64: "sha256"}
-    require(len(expected) in algorithms, f"Unsupported update-site checksum: {expected}")
-    return algorithms[len(expected)]
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        for entry in sorted(archive.infolist(), key=lambda item: item.filename):
+            name = entry.filename
+            digest.update(name.encode("ascii"))
+            contents = archive.read(entry)
+            if name.endswith(".properties"):
+                # ImageJ ignores generated timestamp comments but retains their line-feed.
+                normalized = bytearray()
+                at_line_start = True
+                index = 0
+                while index < len(contents):
+                    value = contents[index]
+                    if at_line_start and value == ord("#"):
+                        while index < len(contents) and contents[index] != ord("\n"):
+                            index += 1
+                        if index < len(contents):
+                            normalized.append(ord("\n"))
+                            index += 1
+                        at_line_start = True
+                        continue
+                    normalized.append(value)
+                    at_line_start = value == ord("\n")
+                    index += 1
+                contents = bytes(normalized)
+            elif name == "META-INF/MANIFEST.MF":
+                # ImageJ's default JAR checksum keeps only Main-Class manifest lines.
+                lines = contents.decode("utf-8").splitlines()
+                contents = "".join(
+                    line + "\n" for line in lines if line.upper().startswith("MAIN-CLASS:")
+                ).encode("utf-8")
+            digest.update(contents)
+    return digest.hexdigest()
 
 
 def current_files(database: bytes) -> dict[str, dict[str, str]]:
@@ -72,8 +106,11 @@ def fetch_one(
     relative_url = urllib.parse.quote(filename, safe="/") + "-" + metadata["timestamp"]
     url = urllib.parse.urljoin(SITE, relative_url)
     data = download(url)
-    algorithm = checksum_algorithm(metadata["checksum"])
-    actual_update_hash = hash_file(data, algorithm)
+    require(
+        len(metadata["checksum"]) == 40,
+        f"Unsupported ImageJ Updater SHA-1 checksum for {filename}: {metadata['checksum']}",
+    )
+    actual_update_hash = updater_checksum(filename, data)
     actual_sha256 = hashlib.sha256(data).hexdigest()
     if expected_sha256 is not None:
         require(
