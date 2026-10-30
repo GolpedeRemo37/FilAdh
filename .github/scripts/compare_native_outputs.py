@@ -53,9 +53,13 @@ def tiff_signature(path: Path) -> dict:
     }
 
 
-def csv_signature(path: Path) -> dict:
+def read_csv_rows(path: Path) -> list[list[str]]:
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
-        rows = list(csv.reader(stream))
+        return list(csv.reader(stream))
+
+
+def csv_signature(path: Path) -> dict:
+    rows = read_csv_rows(path)
     payload = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return {"kind": "csv", "rows": len(rows), "values_sha256": sha256(payload)}
 
@@ -109,6 +113,78 @@ def compact_signature(signature: dict) -> dict:
     }
 
 
+def output_difference_details(
+    path: str,
+    baseline_path: Path,
+    actual_path: Path,
+    baseline_signature: dict,
+    actual_signature: dict,
+) -> dict:
+    if path.lower().endswith(".csv"):
+        baseline_rows = read_csv_rows(baseline_path)
+        actual_rows = read_csv_rows(actual_path)
+        header = baseline_rows[0] if baseline_rows else []
+        differing_rows = []
+        differing_cell_count = 0
+        for row_index in range(max(len(baseline_rows), len(actual_rows))):
+            left = baseline_rows[row_index] if row_index < len(baseline_rows) else []
+            right = actual_rows[row_index] if row_index < len(actual_rows) else []
+            cells = []
+            for column_index in range(max(len(left), len(right))):
+                left_value = left[column_index] if column_index < len(left) else None
+                right_value = right[column_index] if column_index < len(right) else None
+                if left_value != right_value:
+                    differing_cell_count += 1
+                    cells.append({
+                        "column": header[column_index] if column_index < len(header) else f"column_{column_index + 1}",
+                        "baseline": left_value,
+                        "actual": right_value,
+                    })
+            if cells and len(differing_rows) < 20:
+                differing_rows.append({"row_number": row_index + 1, "cells": cells[:20]})
+        return {
+            "kind": "csv-values",
+            "baseline_rows": len(baseline_rows),
+            "actual_rows": len(actual_rows),
+            "differing_row_count": sum(
+                1 for index in range(max(len(baseline_rows), len(actual_rows)))
+                if (baseline_rows[index] if index < len(baseline_rows) else None)
+                != (actual_rows[index] if index < len(actual_rows) else None)
+            ),
+            "differing_cell_count": differing_cell_count,
+            "sample_rows": differing_rows,
+        }
+
+    if path.lower().endswith(".zip"):
+        baseline_members = baseline_signature["members"]
+        actual_members = actual_signature["members"]
+        baseline_names = set(baseline_members)
+        actual_names = set(actual_members)
+        missing = sorted(baseline_names - actual_names)
+        extra = sorted(actual_names - baseline_names)
+        changed = [
+            name for name in sorted(baseline_names & actual_names)
+            if baseline_members[name] != actual_members[name]
+        ]
+        return {
+            "kind": "roi-member-content",
+            "missing_member_count": len(missing),
+            "extra_member_count": len(extra),
+            "changed_member_count": len(changed),
+            "missing_member_sample": missing[:20],
+            "extra_member_sample": extra[:20],
+            "changed_member_sample": [
+                {
+                    "name": name,
+                    "baseline_sha256": baseline_members[name],
+                    "actual_sha256": actual_members[name],
+                }
+                for name in changed[:20]
+            ],
+        }
+    return {"kind": "signature-only"}
+
+
 def read_json(path: Path, description: str) -> dict:
     if not path.is_file():
         raise ValueError(f"Missing {description}: {path}")
@@ -122,9 +198,7 @@ def locate_one(root: Path, pattern: str, description: str) -> Path:
     return found[0]
 
 
-def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
-    # upload-artifact strips the common target/ prefix when multiple paths
-    # (native results and Surefire reports) are uploaded together.
+def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict, dict]:
     real_nd2_candidates = (
         artifact_root / "target/native-java21/real-ND2",
         artifact_root / "native-java21/real-ND2",
@@ -201,6 +275,7 @@ def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
         raise ValueError(f"{platform}: classifier used the wrong input channels")
 
     results = {}
+    result_paths = {}
     segmentation_dir = real_nd2 / "segmentation"
     classifier_dir = real_nd2 / "classifier"
     if not segmentation_dir.is_dir() or not classifier_dir.is_dir():
@@ -214,6 +289,7 @@ def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
             if key in results:
                 raise ValueError(f"{platform}: duplicate normalized output path {key}")
             results[key] = scientific_signature(path)
+            result_paths[key] = path
             if section == "segmentation":
                 found_segmentation_names.add(path.name)
 
@@ -249,7 +325,7 @@ def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
             key: compact_signature(value) for key, value in sorted(results.items())
         },
     }
-    return summary, results
+    return summary, results, result_paths
 
 
 def main() -> int:
@@ -260,14 +336,16 @@ def main() -> int:
 
     report = {"status": "FAIL", "platforms": {}, "differences": []}
     signatures = {}
+    output_paths = {}
     for platform in PLATFORMS:
         artifact_root = args.artifacts_root / f"filadh-native-{platform}"
         try:
             if not artifact_root.is_dir():
                 raise ValueError(f"Missing native output artifact {artifact_root}")
-            summary, signature = analyze_platform(platform, artifact_root)
+            summary, signature, paths = analyze_platform(platform, artifact_root)
             report["platforms"][platform] = summary
             signatures[platform] = signature
+            output_paths[platform] = paths
         except Exception as exc:
             report["differences"].append({"platform": platform, "error": str(exc)})
 
@@ -286,6 +364,13 @@ def main() -> int:
                             "path": key,
                             baseline_platform: compact_signature(baseline[key]),
                             platform: compact_signature(actual[key]),
+                            "details": output_difference_details(
+                                key,
+                                output_paths[baseline_platform][key],
+                                output_paths[platform][key],
+                                baseline[key],
+                                actual[key],
+                            ),
                         })
                 report["differences"].append({
                     "platform": platform,
