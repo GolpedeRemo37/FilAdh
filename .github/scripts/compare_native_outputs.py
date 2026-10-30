@@ -123,7 +123,13 @@ def locate_one(root: Path, pattern: str, description: str) -> Path:
 
 
 def analyze_platform(platform: str, artifact_root: Path) -> tuple[dict, dict]:
-    real_nd2 = artifact_root / "target/native-java21/real-ND2"
+    # upload-artifact strips the common target/ prefix when multiple paths
+    # (native results and Surefire reports) are uploaded together.
+    real_nd2_candidates = (
+        artifact_root / "target/native-java21/real-ND2",
+        artifact_root / "native-java21/real-ND2",
+    )
+    real_nd2 = next((path for path in real_nd2_candidates if path.is_dir()), real_nd2_candidates[0])
     input_manifest = read_json(real_nd2 / "ci-input/input-manifest.json", "ND2 source manifest")
     input_metadata = read_json(real_nd2 / "ci-input/input-metadata.json", "decoded ND2 metadata")
     runtime_manifest = read_json(real_nd2 / "ci-input/runtime-manifest.json", "runtime manifest")

@@ -3,6 +3,8 @@ name: Native inference parity
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - ".github/workflows/native-parity.yml"
       - ".github/scripts/download_ci_nd2.py"
