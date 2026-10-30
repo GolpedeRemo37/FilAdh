@@ -74,15 +74,26 @@ def fetch_one(
     data = download(url)
     algorithm = checksum_algorithm(metadata["checksum"])
     actual_update_hash = hash_file(data, algorithm)
-    require(
-        actual_update_hash == metadata["checksum"].lower(),
-        f"Update-site checksum mismatch for {filename}",
-    )
     actual_sha256 = hashlib.sha256(data).hexdigest()
     if expected_sha256 is not None:
         require(
             actual_sha256 == expected_sha256,
-            f"Pinned model SHA-256 mismatch for {filename}: {actual_sha256}",
+            f"Pinned model SHA-256 mismatch for {filename}: expected {expected_sha256}, "
+            f"received {actual_sha256} ({len(data)} bytes from {url})",
+        )
+    update_site_checksum_matches = actual_update_hash == metadata["checksum"].lower()
+    # FilAdh weights have independent, source-controlled SHA-256 pins. Those stronger pins
+    # allow a verified model through if the update-site database checksum is stale; all engine
+    # files still require the update site's checksum because they are not pinned in the repo.
+    require(
+        update_site_checksum_matches or expected_sha256 is not None,
+        f"Update-site checksum mismatch for {filename}: expected {metadata['checksum']}, "
+        f"received {actual_update_hash} ({len(data)} bytes from {url}; prefix={data[:16].hex()})",
+    )
+    if not update_site_checksum_matches:
+        print(
+            f"WARNING: update-site checksum metadata did not match {filename}; "
+            "the pinned SHA-256 did match."
         )
     if filename.startswith(MODEL_PREFIX):
         relative_name = filename[len(MODEL_PREFIX) :]
@@ -97,6 +108,7 @@ def fetch_one(
         "filename": filename,
         "url": url,
         "update_site_checksum": actual_update_hash,
+        "update_site_checksum_matches": update_site_checksum_matches,
         "sha256": actual_sha256,
         "bytes": str(len(data)),
     }
