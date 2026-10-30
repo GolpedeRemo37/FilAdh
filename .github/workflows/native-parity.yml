@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - ".github/workflows/native-parity.yml"
+      - ".github/scripts/download_ci_nd2.py"
       - ".github/scripts/fetch_update_site_runtime.py"
       - ".github/scripts/compare_native_outputs.py"
       - "src/test/java/org/filadh/fiji/v41/NativeWorkflowTest.java"
@@ -13,6 +14,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/native-parity.yml"
+      - ".github/scripts/download_ci_nd2.py"
       - ".github/scripts/fetch_update_site_runtime.py"
       - ".github/scripts/compare_native_outputs.py"
       - "src/test/java/org/filadh/fiji/v41/NativeWorkflowTest.java"
@@ -52,6 +54,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Download and verify the full-resolution FAST ND2
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $sample = Join-Path $env:RUNNER_TEMP "filadh-sample/hela_data1_x60_4Channel016.nd2"
+          $inputManifest = Join-Path $env:GITHUB_WORKSPACE "target/native-java21/real-ND2/ci-input/input-manifest.json"
+          New-Item -ItemType Directory -Force (Split-Path $sample), (Split-Path $inputManifest) | Out-Null
+          python .github/scripts/download_ci_nd2.py --output $sample --manifest $inputManifest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "FILADH_SAMPLE=$sample" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - name: Fetch pinned models and this runner's native engine
         shell: pwsh
         run: |
@@ -59,7 +72,7 @@ jobs:
           $runtime = Join-Path $env:RUNNER_TEMP "filadh-runtime"
           $models = Join-Path $runtime "models/FilAdhExact"
           $engines = Join-Path $runtime "engines"
-          $manifest = Join-Path $env:GITHUB_WORKSPACE "target/native-java21/real-T3/ci-input/runtime-manifest.json"
+          $manifest = Join-Path $env:GITHUB_WORKSPACE "target/native-java21/real-ND2/ci-input/runtime-manifest.json"
           New-Item -ItemType Directory -Force $models, $engines, (Split-Path $manifest) | Out-Null
           python .github/scripts/fetch_update_site_runtime.py `
             --engine-folder "${{ matrix.engine-folder }}" `
@@ -72,7 +85,7 @@ jobs:
           if (-not (Test-Path -LiteralPath $expectedEngine)) { throw "Missing engine folder: $expectedEngine" }
           @("FILADH_MODELS=$models", "FILADH_ENGINES=$engines") | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      - name: Run real native inference on a generated synthetic stack
+      - name: Run FilAdh on the complete 1600x1600 ND2
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
@@ -80,6 +93,7 @@ jobs:
             "--batch-mode", "--no-transfer-progress",
             "-Dtest=NativeWorkflowTest",
             "-Dfiladh.nativeTests=true",
+            "-Dfiladh.sample=$env:FILADH_SAMPLE",
             "-Dfiladh.models=$env:FILADH_MODELS",
             "-Dfiladh.engines=$env:FILADH_ENGINES",
             "test"
@@ -98,7 +112,7 @@ jobs:
         with:
           name: filadh-native-${{ matrix.name }}
           path: |
-            target/native-java21/real-T3/
+            target/native-java21/real-ND2/
             target/surefire-reports/
           if-no-files-found: warn
           retention-days: 90
@@ -112,17 +126,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Prepare a report and explain this artifact
+      - name: Prepare the results artifact
         run: |
           mkdir -p artifacts
           cat > artifacts/README.txt <<'EOF'
-          FilAdh native cross-platform inference results
+          FilAdh native cross-platform results from one complete 1600x1600 ND2 image.
 
-          This artifact contains the generated synthetic input and scientific outputs from Linux,
-          macOS, and Windows, plus the exact parity report and JUnit test reports. It does not
-          contain the benchmark microscopy datasets. The report compares TIFF pixel arrays,
-          CSV cell values, and ROI archive members byte-for-byte. A PASS applies to the bundled
-          synthetic input and the recorded plugin, model, and engine versions.
+          The raw ND2 was downloaded separately on each runner from the versioned FAST dataset
+          record and verified against the pinned SHA-256. The raw microscopy image is not included
+          in this artifact. Input metadata records the source hash, decoded-pixel hash, dimensions,
+          calibration and the no-crop assertion. Scientific outputs and the exact parity report are
+          included for Linux, macOS and Windows. TIFF outputs are compared by decoded pixel arrays;
+          CSVs by parsed cell values; and ROI archives by their member names and contents.
+
+          Attribution: Aljapur V, Gardner A, Carayanniotis J, Harris AR (2026). FAST: Filamentous
+          Actin Segmentation Tool for quantifying cytoskeletal organization. Journal of Cell Science
+          139(4): jcs264265. https://doi.org/10.1242/jcs.264265. Dataset: https://doi.org/10.5281/zenodo.18135376.
+          Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/.
           EOF
           printf '%s\n' '{"status":"FAIL","platforms":{},"differences":[{"error":"Comparison did not run"}]}' > artifacts/PARITY_REPORT.json
 
@@ -141,7 +161,7 @@ jobs:
           path: artifacts
           merge-multiple: false
 
-      - name: Compare TIFF pixels, CSV values, and ROI contents exactly
+      - name: Compare TIFF pixels, CSV values and ROI contents exactly
         if: always()
         run: python .github/scripts/compare_native_outputs.py --artifacts-root artifacts --report artifacts/PARITY_REPORT.json
 
