@@ -38,9 +38,21 @@ These images were rendered from the actual 4.2.0 Swing interface using the suppl
 
 ## Installation
 
-FilAdh requires Fiji with Java 21–25. The intended Update Site is `https://sites.imagej.net/FilAdh/`; publication is in preparation. Once published, enable **FilAdh** in **Help → Update… → Manage update sites**, apply changes and restart Fiji. Both commands appear under **Plugins → FilAdh**.
+FilAdh requires Fiji with Java 21–25 and is distributed through the FilAdh Update Site, https://sites.imagej.net/FilAdh/.
 
-The runtime requires the model weights and matching JDLL/PyTorch engine in addition to the plugin JAR. These are distributed through the Update Site. Windows x86-64 CPU has been tested for this distribution. End users do not need Maven or Python.
+1. In Fiji, open **Help → Update… → Manage update sites**.
+2. Enable **FilAdh**. If it is not listed, click **Add unlisted site** and enter the name `FilAdh` and the URL `https://sites.imagej.net/FilAdh/`.
+3. Apply the changes and restart Fiji. Both commands appear under **Plugins → FilAdh**.
+
+The Update Site installs the plugin, the four model weights and the matching JDLL/PyTorch CPU engine. End users do not need Maven or Python. Native libraries may be downloaded the first time the plugin runs. FilAdh has been tested on Windows, macOS and Linux.
+
+## Example data
+
+Example images with expected results are available on Zenodo: **DOI_ZENODO**. The package contains a two-channel quick-start image, the original multichannel files and the output of a reference run (393 focal adhesions and 144 stress fibres). Its `README.md` gives step-by-step instructions for FilAdh and FilAdh Classifier.
+
+## Demonstration videos
+
+Five videos covering the main workflows are available at https://www.youtube.com/playlist?list=PLfjHjNL0ek7s.
 
 ## Build
 
@@ -75,10 +87,16 @@ mvnw, mvnw.cmd           Maven wrapper scripts
 LICENSING.md             Code, dependency and model licensing status
 ```
 
-The four weights are separate [GitHub Release assets](https://github.com/GolpedeRemo37/FilAdh/releases), not build dependencies. See [model instructions](models/FilAdhExact/README.md). Release assets must be attached before they are available for download. Compiled plugins, engine binaries, acquisition data and generated results are excluded from source control.
+The four model weights are distributed through the Update Site and are not build dependencies. See the [model instructions](models/FilAdhExact/README.md) for file names and checksums. Compiled plugins, engine binaries, microscopy data and generated results are not stored in this repository.
 
 ## License
 
 FilAdh plugin code is licensed under **GPL-3.0-or-later**: you may redistribute and modify it under GNU GPL version 3 or, at your option, any later version. See [LICENSE.txt](LICENSE.txt).
 
 The four FilAdh model weights are licensed under **CC-BY-4.0**. Credit the FilAdh authors, link to the license and indicate changes when sharing adapted weights. See the [model license and attribution](models/FilAdhExact/README.md). Third-party components retain their own licenses; see [LICENSING.md](LICENSING.md).
+
+## Citation
+
+If you use FilAdh, please cite:
+
+Rey-Paniagua G, García-López-de-Haro C, Hernández-Martínez M, Lachowski D, Muñoz-Barrutia A (2026). FilAdh: degradation-aware analysis of focal adhesions and actin stress fibers. *bioRxiv*. https://doi.org/10.64898/2026.09.28.755011
