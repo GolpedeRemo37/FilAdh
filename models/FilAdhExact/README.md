@@ -9,15 +9,9 @@ Four TorchScript weights are required for inference:
 | `sf_mask_tangent_jdll.pt` | Actin mask and tangent prediction |
 | `filament_classifier_jdll.pt` | Filament classification |
 
-The model bytes are distributed as `FilAdh-models-4.2.0.zip` in [GitHub Releases](https://github.com/GolpedeRemo37/FilAdh/releases) once the assets are attached. Extract the archive into the Fiji application directory, preserving `models/FilAdhExact/`. Update Site installations receive these resources automatically after publication.
+The weights are installed automatically by the FilAdh Update Site (https://sites.imagej.net/FilAdh/) into `models/FilAdhExact/` inside the Fiji application directory.
 
-`SHA256SUMS.txt` verifies the four original weight files; `MODEL_MANIFEST.json` records their export metadata. That original manifest describes the model export, including its historical Java target; FilAdh 4.2.0 itself requires Java 21–25. Building the Java sources does not require the weights.
-
-With GitHub CLI, after the release exists:
-
-```sh
-gh release download v4.2.0 --repo GolpedeRemo37/FilAdh --pattern "FilAdh-models-4.2.0.zip*"
-```
+`SHA256SUMS.txt` lists the checksums of the four weight files and `MODEL_MANIFEST.json` records their export metadata. Building the Java sources does not require the weights.
 
 ## License and attribution
 
