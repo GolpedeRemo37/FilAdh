@@ -46,10 +46,6 @@ FilAdh requires Fiji with Java 21–25 and is distributed through the FilAdh Upd
 
 The Update Site installs the plugin, the four model weights and the matching JDLL/PyTorch CPU engine. End users do not need Maven or Python. Native libraries may be downloaded the first time the plugin runs. FilAdh has been tested on Windows, macOS and Linux.
 
-## Example data
-
-Example images with expected results are available on Zenodo: **DOI_ZENODO**. The package contains a two-channel quick-start image, the original multichannel files and the output of a reference run (393 focal adhesions and 144 stress fibres). Its `README.md` gives step-by-step instructions for FilAdh and FilAdh Classifier.
-
 ## Demonstration videos
 
 Five videos covering the main workflows are available at https://www.youtube.com/playlist?list=PLfjHjNL0ek7s.
